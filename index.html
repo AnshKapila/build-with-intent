@@ -1,16 +1,1913 @@
-<!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f28c38' stroke-width='2.5'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Build with Intent | D2C Brand Launch Architecture</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-[#fbf7f2] text-[#111111] font-sans antialiased selection:bg-[#f28c38] selection:text-white min-h-screen">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tidewell — Tides in Motion</title>
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2') format('woff2');
+    }
+
+    :root {
+      --bg: #F1ECEA;
+      --ink: #1F2430;
+      --muted: #938B90;
+      --dark: #12141B;
+      --sky1: #C0C9D9;
+      --sky2: #EFCEBE;
+      --peach: #DDAD95;
+      --lavender: #B0AEC6;
+      --harbour: #7DA3BB;
+      --sand: #EBC9AE;
+      --rose: #BF9FA5;
+      --slate: #4C6165;
+      --ice: #BAD9E6;
+      --sub-line: #5B5A62;
+      --sky-grey: #8D8893;
+      --manifesto-grey: #6E7180;
+      --cta-hover: #2E3546;
+
+      /* Dynamic JS Computed Units */
+      --u: 1px;
+      --n: 1px;
+      --hfs: 106px;
+      --ic: 65px;
+      --pfs: 48px;
+      --sfs: 60px;
+      --mfs: 72px;
+      --camw: 270px;
+      --cw: 218px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-weight: 500;
+      overflow-x: hidden;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 1. Fixed Nav */
+    #main-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: calc(86 * var(--n));
+      padding: 0 calc(40 * var(--n));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      pointer-events: none;
+      transition: color 0.4s ease;
+    }
+
+    #main-nav > * {
+      pointer-events: auto;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--ink);
+      width: calc(46 * var(--n));
+      height: calc(46 * var(--n));
+      opacity: 0;
+      transform: translateY(0);
+      transition: opacity 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.4s ease;
+    }
+
+    .nav-logo svg {
+      width: 100%;
+      height: 100%;
+      fill: currentColor;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: calc(28 * var(--n));
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: calc(15 * var(--n));
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      color: var(--muted);
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: color 0.25s ease, opacity 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      height: calc(42 * var(--n));
+      padding: 0 calc(16 * var(--n)) 0 calc(20 * var(--n));
+      border-radius: calc(12 * var(--n));
+      background-color: var(--ink);
+      color: var(--bg);
+      font-size: calc(15 * var(--n));
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: calc(8 * var(--n));
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      clip-path: inset(0 0 0 100% round calc(12 * var(--n)));
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--cta-hover);
+    }
+
+    .nav-cta svg {
+      width: calc(16 * var(--n));
+      height: calc(16 * var(--n));
+      stroke: currentColor;
+      stroke-width: 1.6;
+      fill: none;
+    }
+
+    /* Dark Nav Theme (Manifesto / Zoom end) */
+    body.dark-nav #main-nav .nav-logo {
+      color: #FFFFFF;
+    }
+    body.dark-nav #main-nav .nav-links a {
+      color: #8C8F9A;
+    }
+    body.dark-nav #main-nav .nav-links a:hover,
+    body.dark-nav #main-nav .nav-links a.active {
+      color: #FFFFFF;
+    }
+    body.dark-nav #main-nav .nav-cta {
+      background-color: #FFFFFF;
+      color: var(--ink);
+    }
+    body.dark-nav #main-nav .nav-cta:hover {
+      background-color: #E2DDD9;
+    }
+
+    /* 2. Story Section */
+    #story {
+      position: relative;
+      height: 1600vh;
+      width: 100%;
+    }
+
+    /* Hero Section */
+    #hero {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 9;
+      pointer-events: none;
+    }
+
+    .hero-headline-holder {
+      position: absolute;
+      top: 41%;
+      left: 0;
+      width: 100%;
+      height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--hfs);
+      font-weight: 560;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      color: var(--ink);
+      pointer-events: none;
+    }
+
+    .headline-assembly-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .headline-letters {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .headline-char {
+      display: inline-block;
+      overflow: hidden;
+      clip-path: inset(0 100% 0 0);
+      vertical-align: middle;
+      line-height: 1;
+    }
+
+    .headline-char.space {
+      width: 0.28em;
+    }
+
+    .headline-icons-row {
+      display: inline-flex;
+      align-items: center;
+      margin-left: calc(0.32 * var(--ic));
+      gap: calc(0.2 * var(--ic));
+    }
+
+    .pixel-icon-wrap {
+      width: var(--ic);
+      height: var(--ic);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center;
+      will-change: transform, opacity, filter;
+    }
+
+    .pixel-icon-wrap svg {
+      width: 100%;
+      height: 100%;
+      shape-rendering: crispEdges;
+    }
+
+    /* Paper Plane */
+    #paper-plane {
+      position: absolute;
+      width: calc(62 * var(--u));
+      height: calc(62 * var(--u));
+      pointer-events: none;
+      z-index: 12;
+      opacity: 0;
+      transform-origin: center;
+      will-change: transform, opacity;
+      background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png&w=1200&q=85');
+      background-size: 336.7003% 492.6108%;
+      background-position: 84.495% 76.913%;
+      background-repeat: no-repeat;
+    }
+
+    /* Pinned Stage */
+    #pinned-stage {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background-color: var(--bg);
+    }
+
+    /* Process Block (z: 4) */
+    #process-block {
+      position: absolute;
+      top: 20%;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      padding: 0 16px;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    #process-block > * {
+      pointer-events: auto;
+    }
+
+    .process-headline {
+      font-size: var(--pfs);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .process-headline .grey {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .process-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.35em);
+      filter: blur(6px);
+      transition: opacity 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  filter 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .process-word.revealed {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .process-chip {
+      display: inline-block;
+      width: 1.05em;
+      height: 0.92em;
+      border-radius: 0.16em;
+      vertical-align: -0.12em;
+      margin: 0 0.14em;
+      box-shadow: 0 0.06em 0.18em rgba(31, 36, 48, 0.18);
+      background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061433_df51e37b-d8b8-40b1-9830-01ea6c20c83d.png&w=300&q=85');
+      background-size: 200% 200%;
+      background-position: 100% 0%;
+      background-repeat: no-repeat;
+    }
+
+    .process-subline {
+      font-size: calc(var(--pfs) * 0.27);
+      font-weight: 400;
+      color: var(--sub-line);
+      margin-top: calc(var(--pfs) * 0.42);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .process-subline.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .process-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      height: calc(var(--pfs) * 0.64);
+      font-size: calc(var(--pfs) * 0.25);
+      padding: 0 calc(var(--pfs) * 0.28) 0 calc(var(--pfs) * 0.32);
+      border-radius: calc(var(--pfs) * 0.2);
+      margin-top: calc(var(--pfs) * 0.38);
+      background-color: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: background-color 0.2s ease, opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .process-btn:hover {
+      background-color: var(--cta-hover);
+    }
+
+    .process-btn.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .process-btn svg {
+      width: 1em;
+      height: 1em;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      fill: none;
+    }
+
+    /* Cards Layer (z: 2) */
+    #cards-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--cw);
+      height: calc(var(--cw) * 1.32);
+      border-radius: calc(var(--cw) * 0.075);
+      margin-left: calc(var(--cw) * -0.5);
+      margin-top: calc(var(--cw) * -0.66);
+      box-shadow: 0 calc(var(--cw) * 0.03) calc(var(--cw) * 0.09) rgba(31, 36, 48, 0.16),
+                  inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+      background-size: 200% 200%;
+      background-repeat: no-repeat;
+      overflow: hidden;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    /* Sky Panel (z: 6) */
+    #sky-panel {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      overflow: hidden;
+      display: none;
+      pointer-events: none;
+    }
+
+    .sky-plate {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061434_a222c9d2-715b-44b7-873f-0548d1624211.png&w=2400&q=85');
+      background-size: cover;
+      background-position: center;
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    .sky-video {
+      position: absolute;
+      left: -4%;
+      top: -4%;
+      width: 108%;
+      height: 108%;
+      object-fit: cover;
+      opacity: 0;
+      transform-origin: center;
+      will-change: transform, opacity;
+      transition: opacity 1.2s ease;
+    }
+
+    .sky-video.playing {
+      opacity: 0.78;
+    }
+
+    .sky-words {
+      position: absolute;
+      font-size: var(--sfs);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.1;
+      z-index: 7;
+      pointer-events: none;
+    }
+
+    .sky-words .grey {
+      color: var(--sky-grey);
+    }
+
+    .sky-words-tl {
+      top: calc(104 * var(--n));
+      left: calc(40 * var(--n));
+    }
+
+    .sky-words-br {
+      bottom: calc(46 * var(--n));
+      right: calc(40 * var(--n));
+      text-align: right;
+    }
+
+    .sky-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.3em);
+      filter: blur(6px);
+      transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  filter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .sky-word.revealed {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .camera-wrap {
+      position: absolute;
+      top: 51%;
+      left: 50%;
+      width: var(--camw);
+      aspect-ratio: 1.094;
+      transform: translate(-50%, -50%);
+      transform-origin: 54% 31%;
+      z-index: 8;
+      perspective: 900px;
+      will-change: transform;
+    }
+
+    .camera-inner {
+      width: 100%;
+      height: 100%;
+      background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061547_10365665-40d3-4390-944f-7bcb10dc6d4a.png&w=1400&q=85');
+      background-size: 136.799% 149.701%;
+      background-position: 55.019% 42.470%;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 calc(var(--camw) * 0.12) calc(var(--camw) * 0.08) rgba(60, 52, 70, 0.22));
+      transform-origin: 54% 31%;
+      will-change: transform;
+    }
+
+    /* Blackout Layer (z: 8) */
+    #blackout-layer {
+      position: absolute;
+      inset: 0;
+      background-color: var(--dark);
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    /* 3. Manifesto Section */
+    #manifesto {
+      position: relative;
+      height: 950vh;
+      width: 100%;
+      background-color: var(--dark);
+      color: #FFFFFF;
+    }
+
+    #manifesto-stage {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .manifesto-track {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: calc(var(--mfs) * 0.32);
+      white-space: nowrap;
+      font-size: var(--mfs);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      will-change: transform;
+    }
+
+    .manifesto-track .grey {
+      color: var(--manifesto-grey);
+    }
+
+    /* Manifesto typography & character reveals */
+    .m-item {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      position: relative;
+    }
+
+    .m-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .m-char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.55em) rotate(14deg);
+      transform-origin: bottom left;
+      transition: opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .m-char.revealed {
+      opacity: 1;
+      transform: translateY(0) rotate(0deg);
+    }
+
+    /* Manifesto Stickers & Badges */
+    .m-label {
+      display: inline-block;
+      font-size: 0.42em;
+      padding: 0.28em 0.62em 0.3em;
+      border-radius: 0.16em;
+      color: var(--ink);
+      font-weight: 500;
+      box-shadow: 0 0.12em 0.3em rgba(0, 0, 0, 0.35);
+      line-height: 1.1;
+      opacity: 0;
+      transform: scale(0) rotate(-14deg);
+      transform-origin: center;
+      transition: opacity 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .m-label.revealed {
+      opacity: 1;
+      transform: scale(1) rotate(var(--rot, 0deg));
+    }
+
+    .m-label.small {
+      font-size: 0.24em;
+      padding: 0.3em 0.6em;
+    }
+
+    .m-intro-block {
+      font-size: 0.72em;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.26em;
+      position: relative;
+      margin-right: 0.8em;
+    }
+
+    .m-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2em;
+      vertical-align: middle;
+    }
+
+    .dot-badge::after {
+      content: '';
+      position: absolute;
+      top: -0.12em;
+      right: -0.12em;
+      width: 0.3em;
+      height: 0.3em;
+      border-radius: 50%;
+      background-color: var(--ink);
+    }
+
+    /* Sprites for Manifesto Objects */
+    .m-obj {
+      display: inline-block;
+      vertical-align: middle;
+      opacity: 0;
+      transform: scale(0) rotate(-14deg);
+      transform-origin: center;
+      transition: opacity 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background-repeat: no-repeat;
+    }
+
+    .m-obj.revealed {
+      opacity: 1;
+      transform: scale(1) rotate(var(--rot, 0deg));
+    }
+
+    .sprite-conch {
+      background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png&w=700&q=85');
+      background-size: 311.526% 332.226%;
+      background-position: 16.053% 17.310%;
+      aspect-ratio: 1.066;
+    }
+
+    .sprite-pearl {
+      background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png&w=700&q=85');
+      background-size: 420.168% 411.523%;
+      background-position: 82.021% 20.079%;
+      aspect-ratio: 0.979;
+    }
+
+    .sprite-capsule {
+      background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png&w=700&q=85');
+      background-size: 308.642% 729.927%;
+      background-position: 13.905% 76.014%;
+      aspect-ratio: 2.365;
+    }
+
+    .m-sparkle {
+      display: inline-block;
+      width: 0.34em;
+      height: 0.34em;
+      vertical-align: middle;
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .m-sparkle.revealed {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .m-sparkle svg {
+      width: 100%;
+      height: 100%;
+      fill: #F4E3D3;
+    }
+
+    .manifesto-spacer {
+      display: inline-block;
+      width: 30vw;
+      flex-shrink: 0;
+    }
+
+    /* Mobile rules */
+    @media (max-width: 819px) {
+      .nav-links {
+        display: none !important;
+      }
+      .sky-words-tl {
+        top: 84px !important;
+        left: 16px !important;
+      }
+      .sky-words-br {
+        bottom: 28px !important;
+        right: 16px !important;
+      }
+      #process-block {
+        top: 17% !important;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      #story, #manifesto {
+        height: auto !important;
+      }
+      #pinned-stage, #manifesto-stage {
+        position: relative !important;
+        height: auto !important;
+      }
+      .headline-char {
+        clip-path: none !important;
+      }
+      .pixel-icon-wrap {
+        display: none !important;
+      }
+      .manifesto-track {
+        position: relative !important;
+        transform: none !important;
+        flex-wrap: wrap !important;
+      }
+      .m-char, .m-label, .m-obj, .m-sparkle {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .sky-video {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Fixed Navigation -->
+  <nav id="main-nav">
+    <a href="#" class="nav-logo" aria-label="Tidewell home">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="12.5" r="8.5" />
+        <path d="M6 27c6-5 13-5 18 0s12 5 18 0v6c-6 5-13 5-18 0S12 28 6 33z" />
+        <path d="M10 39c5-3.6 10-3.6 14 0s9 3.6 14 0" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" fill="none" />
+      </svg>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#" data-target="home" class="active">Home</a></li>
+      <li><a href="#process" data-target="process">Our Team</a></li>
+      <li><a href="#process" data-target="cases">Cases</a></li>
+      <li><a href="#product" data-target="features">Features</a></li>
+      <li><a href="#product" data-target="pricing">Pricing</a></li>
+      <li><a href="#manifesto" data-target="contact">Contact</a></li>
+    </ul>
+
+    <a href="#manifesto" class="nav-cta" data-target="contact">
+      <span>View Collections</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" />
+      </svg>
+    </a>
+  </nav>
+
+  <!-- 2. Story Section (1600vh) -->
+  <section id="story">
+    <!-- Hero (100vh) -->
+    <header id="hero">
+      <div class="hero-headline-holder" role="heading" aria-level="1" aria-label="Tides in Motion">
+        <div class="headline-assembly-wrap" id="headline-assembly">
+          <div class="headline-letters" id="headline-letters"></div>
+          <div class="headline-icons-row" id="headline-icons-row"></div>
+        </div>
+      </div>
+      <!-- Flying Paper Plane -->
+      <div id="paper-plane"></div>
+    </header>
+
+    <!-- Pinned Stage (sticky 100vh) -->
+    <div id="pinned-stage">
+      <!-- Process Block -->
+      <div id="process-block">
+        <div class="process-headline" id="process-headline">
+          <div>
+            <span class="process-word grey">From</span>
+            <span class="process-word">shore</span>
+            <span class="process-chip"></span>
+            <span class="process-word grey">to</span>
+            <span class="process-word">product</span>
+          </div>
+          <div>
+            <span class="process-word">built</span>
+            <span class="process-word grey">through</span>
+            <span class="process-word">real</span>
+            <span class="process-word">process</span>
+          </div>
+        </div>
+        <p class="process-subline" id="process-subline">Turning concepts into working digital products.</p>
+        <a href="#manifesto" class="process-btn" id="process-btn">
+          <span>View All Collections</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Cards Layer -->
+      <div id="cards-layer"></div>
+
+      <!-- Sky Panel -->
+      <div id="sky-panel">
+        <div class="sky-plate" id="sky-plate"></div>
+        <video class="sky-video" id="sky-video" muted loop playsinline preload="auto">
+          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261118_065029_a6ae2ebb-cd79-41fd-ae60-6b66fdda04ee.mp4" type="video/mp4">
+        </video>
+
+        <!-- Sky Words -->
+        <div class="sky-words sky-words-tl" id="sky-words-tl">
+          <span class="sky-word grey">Not</span> <span class="sky-word grey">just</span> <span class="sky-word">visuals</span>
+        </div>
+        <div class="sky-words sky-words-br" id="sky-words-br">
+          <span class="sky-word grey">Real</span> <span class="sky-word">products</span> <span class="sky-word grey">that</span> <span class="sky-word">run</span>
+        </div>
+
+        <!-- Camera -->
+        <div class="camera-wrap" id="camera-wrap">
+          <div class="camera-inner" id="camera-inner"></div>
+        </div>
+      </div>
+
+      <!-- Blackout Layer -->
+      <div id="blackout-layer"></div>
+    </div>
+  </section>
+
+  <!-- 3. Manifesto Section (950vh) -->
+  <section id="manifesto">
+    <div id="manifesto-stage">
+      <div class="manifesto-track" id="manifesto-track"></div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      // --- Palette & Tokens ---
+      const ASSETS = {
+        gridA: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061436_77e1a13d-60a0-4746-bf7b-53b2365609f5.png&w=900&q=85',
+        gridB: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061435_8a1828bc-a149-44ea-80fd-c4c33eef7407.png&w=900&q=85',
+        gridC: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061433_df51e37b-d8b8-40b1-9830-01ea6c20c83d.png&w=900&q=85',
+        skyVideo: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261118_065029_a6ae2ebb-cd79-41fd-ae60-6b66fdda04ee.mp4'
+      };
+
+      // 12 Cards configuration
+      const CARD_DEFS = [
+        { grid: ASSETS.gridB, pos: '100% 100%' }, // 0: B-BR lavender dawn sea
+        { grid: ASSETS.gridA, pos: '100% 0%' },   // 1: A-TR shell on lavender
+        { grid: ASSETS.gridA, pos: '0% 100%' },   // 2: A-BL harbour
+        { grid: ASSETS.gridA, pos: '100% 100%' }, // 3: A-BR beach surf
+        { grid: ASSETS.gridB, pos: '0% 0%' },     // 4: B-TL pink lighthouse
+        { grid: ASSETS.gridB, pos: '100% 0%' },   // 5: B-TR crashing wave
+        { grid: ASSETS.gridC, pos: '100% 0%' },   // 6: C-TR sailboat
+        { grid: ASSETS.gridC, pos: '0% 0%' },     // 7: C-TL shell on sand
+        { grid: ASSETS.gridB, pos: '0% 100%' },   // 8: B-BL surfer barrel
+        { grid: ASSETS.gridA, pos: '0% 0%' },     // 9: A-TL sunset lighthouse
+        { grid: ASSETS.gridC, pos: '0% 100%' },   // 10: C-BL slate sea
+        { grid: ASSETS.gridC, pos: '100% 100%' }  // 11: C-BR shallows
+      ];
+
+      // Pixel Icon Matrixes (9x9)
+      const PIXEL_PALETTE = {
+        'k': '#1F2430',
+        'b': '#7DA3BB',
+        'w': '#FFFFFF',
+        'p': '#DDAD95',
+        '.': null
+      };
+
+      const PIXEL_ICONS_DATA = [
+        // 0: plane
+        [
+          "........k",
+          "......kkb",
+          "....kkwkb",
+          "..kkwwkb.",
+          "kkwwwkbb.",
+          "..kkkbb..",
+          "....kb...",
+          "....k....",
+          "........."
+        ],
+        // 1: shell
+        [
+          "...kkk...",
+          "..kbwbk..",
+          ".kbwbwbk.",
+          "kbwbwbwbk",
+          "kwbwbwbwk",
+          ".kbwbwbk.",
+          "..kbbbk..",
+          "...kkk...",
+          "........."
+        ],
+        // 2: boat
+        [
+          "....k....",
+          "....kb...",
+          "....kbb..",
+          "...wkbbb.",
+          "..wwkbbb.",
+          "....k....",
+          "kkkkkkkkk",
+          ".kpppppk.",
+          "..kkkkk.."
+        ],
+        // 3: lighthouse
+        [
+          "...kkk...",
+          "..kbbbk..",
+          "...kwk...",
+          "...kbk...",
+          "...kwk...",
+          "...kbk...",
+          "..kwwwk..",
+          "..kbbbk..",
+          ".kkkkkkk."
+        ],
+        // 4: fish
+        [
+          ".........",
+          "...kkk..k",
+          "..kbbbkkk",
+          ".kbwbbbbk",
+          "kbbbbbkkk",
+          ".kbbbbk.k",
+          "..kkkk...",
+          ".........",
+          "........."
+        ],
+        // 5: wave
+        [
+          ".........",
+          "...kkk...",
+          "..kbbbk..",
+          ".kbwwbbk.",
+          "kbw..kbbk",
+          "kb....kbk",
+          "bbbbbbbbb",
+          "kkkkkkkkk",
+          "........."
+        ],
+        // 6: sun
+        [
+          "....p....",
+          ".p..k..p.",
+          "...kpk...",
+          "..kpppk..",
+          "pkpppppkp",
+          "..kpppk..",
+          "...kpk...",
+          ".p..k..p.",
+          "....p...."
+        ]
+      ];
+
+      function buildPixelIconSVG(matrix) {
+        let rects = '';
+        for (let r = 0; r < 9; r++) {
+          const row = matrix[r];
+          for (let c = 0; c < 9; c++) {
+            const ch = row[c];
+            const color = PIXEL_PALETTE[ch];
+            if (color) {
+              rects += `<rect x="${c}" y="${r}" width="1.02" height="1.02" fill="${color}" />`;
+            }
+          }
+        }
+        return `<svg viewBox="0 0 9 9">${rects}</svg>`;
+      }
+
+      // --- Geometry & Window Metrics ---
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      let isMobile = (W < 820 && W < H * 1.1);
+      let u, n, hfs, ic, pfs, sfs, mfs, camw, cw;
+
+      function updateScalingSystem() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        isMobile = (W < 820 && W < H * 1.1);
+
+        u = Math.min(W / 1440, H / 800);
+        n = isMobile ? Math.min(1, W / 560) : Math.min(1.25, Math.max(0.62, W / 1440));
+        hfs = isMobile ? Math.min(W * 0.12, H * 0.09) : Math.min(W * 0.074, H * 0.135);
+        ic = hfs * 0.62;
+        pfs = isMobile ? Math.min(W * 0.085, 40) : Math.min(W * 0.0335, H * 0.062);
+        sfs = isMobile ? Math.min(W * 0.09, 44) : Math.min(W * 0.042, H * 0.078);
+        mfs = isMobile ? Math.min(W * 0.11, H * 0.075) : Math.min(W * 0.05, H * 0.1);
+        camw = isMobile ? Math.min(W * 0.62, H * 0.34) : Math.min(W * 0.19, H * 0.36);
+        cw = isMobile ? Math.min(W * 0.30, H * 0.20) : Math.min(W / 1440, H / 780) * 218;
+
+        const root = document.documentElement;
+        root.style.setProperty('--u', u + 'px');
+        root.style.setProperty('--n', n);
+        root.style.setProperty('--hfs', hfs + 'px');
+        root.style.setProperty('--ic', ic + 'px');
+        root.style.setProperty('--pfs', pfs + 'px');
+        root.style.setProperty('--sfs', sfs + 'px');
+        root.style.setProperty('--mfs', mfs + 'px');
+        root.style.setProperty('--camw', camw + 'px');
+        root.style.setProperty('--cw', cw + 'px');
+      }
+
+      updateScalingSystem();
+      window.addEventListener('resize', updateScalingSystem);
+
+      // --- DOM Elements Setup ---
+      const headlineLettersEl = document.getElementById('headline-letters');
+      const headlineIconsRowEl = document.getElementById('headline-icons-row');
+      const paperPlaneEl = document.getElementById('paper-plane');
+      const cardsLayerEl = document.getElementById('cards-layer');
+      const skyPanelEl = document.getElementById('sky-panel');
+      const skyPlateEl = document.getElementById('sky-plate');
+      const skyVideoEl = document.getElementById('sky-video');
+      const cameraWrapEl = document.getElementById('camera-wrap');
+      const cameraInnerEl = document.getElementById('camera-inner');
+      const blackoutLayerEl = document.getElementById('blackout-layer');
+      const processBlockEl = document.getElementById('process-block');
+      const processHeadlineEl = document.getElementById('process-headline');
+      const processSublineEl = document.getElementById('process-subline');
+      const processBtnEl = document.getElementById('process-btn');
+      const skyWordsTLEl = document.getElementById('sky-words-tl');
+      const skyWordsBREl = document.getElementById('sky-words-br');
+      const manifestoTrackEl = document.getElementById('manifesto-track');
+      const storySec = document.getElementById('story');
+      const manifestoSec = document.getElementById('manifesto');
+
+      // Create 12 Cards in DOM
+      const cardEls = [];
+      const cardStates = []; // current interpolated poses: {x, y, rot, scale, opacity}
+      const cardTargets = []; // computed target poses: {x, y, rot, scale, opacity}
+
+      for (let i = 0; i < 12; i++) {
+        const c = document.createElement('div');
+        c.className = 'card';
+        c.style.backgroundImage = `url('${CARD_DEFS[i].grid}')`;
+        c.style.backgroundPosition = CARD_DEFS[i].pos;
+        cardsLayerEl.appendChild(c);
+        cardEls.push(c);
+
+        cardStates.push({ x: W * 0.5, y: H * 1.4, rot: 8, scale: 1, opacity: 0 });
+        cardTargets.push({ x: W * 0.5, y: H * 1.4, rot: 8, scale: 1, opacity: 0 });
+      }
+
+      // Create 7 Pixel Icons in Row
+      const iconWraps = [];
+      PIXEL_ICONS_DATA.forEach((mat, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'pixel-icon-wrap';
+        wrap.innerHTML = buildPixelIconSVG(mat);
+        wrap.style.opacity = '0';
+        wrap.style.transform = 'scale(0)';
+        headlineIconsRowEl.appendChild(wrap);
+        iconWraps.push(wrap);
+      });
+
+      // Prepare Headline Characters
+      const HEADLINE_TEXT = "Tides in Motion";
+      const charEls = [];
+      for (let i = 0; i < HEADLINE_TEXT.length; i++) {
+        const span = document.createElement('span');
+        const char = HEADLINE_TEXT[i];
+        if (char === ' ') {
+          span.className = 'headline-char space';
+          span.innerHTML = '&nbsp;';
+        } else {
+          span.className = 'headline-char';
+          span.textContent = char;
+        }
+        headlineLettersEl.appendChild(span);
+        charEls.push(span);
+      }
+
+      // --- Build Manifesto Track DOM ---
+      function buildManifestoTrack() {
+        manifestoTrackEl.innerHTML = `
+          <!-- 1. Intro block -->
+          <div class="m-item m-intro-block">
+            <span class="m-label small" style="--rot:-6deg; top:-0.95em; left:0; background-color:#EFCEBE;">motion studio</span>
+            <span class="m-label small" style="--rot:-4deg; top:-1.1em; left:3.4em; background-color:#EBC9AE;">since the tide turned</span>
+            <span class="m-label small" style="--rot:4deg; bottom:-1em; left:0.6em; background-color:#BAD9E6;">coast to coast</span>
+            <div><span class="m-word grey" data-split="Designing">Designing</span> <span class="m-word" data-split="motion">motion</span></div>
+            <div><span class="m-word" data-split="that">that</span> <span class="m-word" data-split="moves">moves</span> <span class="m-word grey" data-split="people.">people.</span></div>
+          </div>
+
+          <!-- 2. Conch shell object (1.25em wide, -12deg) -->
+          <div class="m-item">
+            <span class="m-obj sprite-conch" style="--rot:-12deg; width:1.25em;"></span>
+          </div>
+
+          <!-- 3. Crafting -->
+          <div class="m-item">
+            <span class="m-word grey" data-split="Crafting">Crafting</span>
+          </div>
+
+          <!-- 4. Vertical Stack: tidal over and immersive -->
+          <div class="m-item m-stack">
+            <span class="m-label dot-badge" style="--rot:-8deg; background-color:#DDAD95;">tidal</span>
+            <span class="m-label small" style="--rot:6deg; background-color:#B0AEC6;">and immersive</span>
+          </div>
+
+          <!-- 5. animation experiences. -->
+          <div class="m-item">
+            <span class="m-word grey" data-split="animation">animation</span>
+          </div>
+          <div class="m-item">
+            <span class="m-word" data-split="experiences.">experiences.</span>
+          </div>
+
+          <!-- 6. Sparkle + Pearl -->
+          <div class="m-item">
+            <span class="m-sparkle">
+              <svg viewBox="0 0 20 20"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10 6.4-1.4 9.2-4.4 10-10z"/></svg>
+            </span>
+          </div>
+          <div class="m-item">
+            <span class="m-obj sprite-pearl" style="--rot:0deg; width:0.8em;"></span>
+          </div>
+
+          <!-- 7. The ocean - is a -->
+          <div class="m-item"><span class="m-word" data-split="The">The</span></div>
+          <div class="m-item"><span class="m-word" data-split="ocean">ocean</span></div>
+          <div class="m-item"><span class="m-word grey" data-split="–">–</span></div>
+          <div class="m-item"><span class="m-word grey" data-split="is">is</span></div>
+          <div class="m-item"><span class="m-word grey" data-split="a">a</span></div>
+
+          <!-- 8. Label tidal, conch, pearl, sparkle, coastal -->
+          <div class="m-item"><span class="m-label" style="--rot:-8deg; background-color:#EFCEBE;">tidal</span></div>
+          <div class="m-item"><span class="m-obj sprite-conch" style="--rot:10deg; width:1.05em;"></span></div>
+          <div class="m-item"><span class="m-obj sprite-pearl" style="--rot:0deg; width:0.5em;"></span></div>
+          <div class="m-item">
+            <span class="m-sparkle">
+              <svg viewBox="0 0 20 20"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10 6.4-1.4 9.2-4.4 10-10z"/></svg>
+            </span>
+          </div>
+          <div class="m-item"><span class="m-label" style="--rot:3deg; background-color:#B0AEC6;">coastal</span></div>
+
+          <!-- 9. and a, drift, capsule -->
+          <div class="m-item"><span class="m-word grey" data-split="and">and</span></div>
+          <div class="m-item"><span class="m-word grey" data-split="a">a</span></div>
+          <div class="m-item"><span class="m-label" style="--rot:-10deg; background-color:#BAD9E6;">drift</span></div>
+          <div class="m-item"><span class="m-obj sprite-capsule" style="--rot:-8deg; width:1.05em;"></span></div>
+
+          <!-- 10. Long statement -->
+          <div class="m-item"><span class="m-word" data-split="atelier">atelier</span></div>
+          <div class="m-item"><span class="m-word" data-split="that">that</span></div>
+          <div class="m-item"><span class="m-word" data-split="brings">brings</span></div>
+          <div class="m-item"><span class="m-word" data-split="brands,">brands,</span></div>
+          <div class="m-item"><span class="m-word" data-split="stories,">stories,</span></div>
+          <div class="m-item"><span class="m-word grey" data-split="and">and</span></div>
+          <div class="m-item"><span class="m-word" data-split="experiences">experiences</span></div>
+          <div class="m-item"><span class="m-word grey" data-split="to">to</span></div>
+          <div class="m-item"><span class="m-word grey" data-split="life">life</span></div>
+          <div class="m-item"><span class="m-word grey" data-split="through">through</span></div>
+          <div class="m-item"><span class="m-word" data-split="art,">art,</span></div>
+          <div class="m-item"><span class="m-word" data-split="design,">design,</span></div>
+          <div class="m-item"><span class="m-word grey" data-split="and">and</span></div>
+          <div class="m-item"><span class="m-word" data-split="technology.">technology.</span></div>
+          <div class="manifesto-spacer"></div>
+        `;
+
+        // Split text into individual character spans
+        manifestoTrackEl.querySelectorAll('.m-word').forEach(wordEl => {
+          const text = wordEl.getAttribute('data-split');
+          let html = '';
+          for (let i = 0; i < text.length; i++) {
+            html += `<span class="m-char">${text[i]}</span>`;
+          }
+          wordEl.innerHTML = html;
+        });
+      }
+
+      buildManifestoTrack();
+
+      // --- Easings ---
+      function eInOut(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+      function eOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+      function eBackOut(t, overshoot = 1.15) {
+        const c1 = overshoot + 0.70158;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+      }
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      // --- Catmull-Rom Spline for Paper Plane ---
+      const PLANE_KEYS = [
+        { t: 0.33, x: -0.03, y: 0.73 },
+        { t: 0.45, x: 0.04, y: 0.71 },
+        { t: 0.60, x: 0.13, y: 0.65 },
+        { t: 0.70, x: 0.22, y: 0.55 },
+        { t: 0.80, x: 0.31, y: 0.44 },
+        { t: 0.87, x: 0.325, y: 0.475 },
+        { t: 0.93, x: 0.26, y: 0.48 },
+        { t: 1.00, x: 0.215, y: 0.45 },
+        { t: 1.07, x: 0.225, y: 0.515 },
+        { t: 1.15, x: 0.27, y: 0.52 },
+        { t: 1.27, x: 0, y: 0 } // Computed dynamically at runtime (first icon slot)
+      ];
+
+      function getPlanePos(tNorm) {
+        // First icon target slot in viewport px
+        const headlineRect = headlineIconsRowEl.getBoundingClientRect();
+        const firstIconX = headlineRect.left + ic * 0.5;
+        const firstIconY = headlineRect.top + ic * 0.5;
+        PLANE_KEYS[PLANE_KEYS.length - 1].x = firstIconX / W;
+        PLANE_KEYS[PLANE_KEYS.length - 1].y = firstIconY / H;
+
+        // Find segment
+        let i = 0;
+        while (i < PLANE_KEYS.length - 1 && PLANE_KEYS[i + 1].t < tNorm) {
+          i++;
+        }
+        if (i >= PLANE_KEYS.length - 1) {
+          return { x: firstIconX, y: firstIconY, angle: 18 };
+        }
+
+        const p0 = PLANE_KEYS[Math.max(0, i - 1)];
+        const p1 = PLANE_KEYS[i];
+        const p2 = PLANE_KEYS[i + 1];
+        const p3 = PLANE_KEYS[Math.min(PLANE_KEYS.length - 1, i + 2)];
+
+        const segT = (tNorm - p1.t) / (p2.t - p1.t);
+        const u = clamp(segT, 0, 1);
+        const u2 = u * u;
+        const u3 = u2 * u;
+
+        // Catmull-Rom formula
+        const xF = 0.5 * ((2 * p1.x) + (-p0.x + p2.x) * u + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * u2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * u3);
+        const yF = 0.5 * ((2 * p1.y) + (-p0.y + p2.y) * u + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * u2 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * u3);
+
+        // Derivative for angle
+        const dx = 0.5 * ((-p0.x + p2.x) + 2 * (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * u + 3 * (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * u2);
+        const dy = 0.5 * ((-p0.y + p2.y) + 2 * (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * u + 3 * (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * u2);
+        const angle = Math.atan2(dy * H, dx * W) * (180 / Math.PI) + 18;
+
+        return { x: xF * W, y: yF * H, angle };
+      }
+
+      // --- Smooth Scrolling Engine (Desktop Fine Pointer) ---
+      let sy = window.scrollY;
+      let ty = window.scrollY;
+      let isWheelActive = false;
+      let wheelTimeout = null;
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+      if (isFinePointer) {
+        window.addEventListener('wheel', (e) => {
+          isWheelActive = true;
+          clearTimeout(wheelTimeout);
+          wheelTimeout = setTimeout(() => {
+            isWheelActive = false;
+            ty = window.scrollY;
+          }, 250);
+
+          const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+          ty = clamp(ty + delta * 0.75, 0, document.documentElement.scrollHeight - H);
+          window.scrollTo(0, ty);
+          e.preventDefault();
+        }, { passive: false });
+      }
+
+      // Nav Links Smooth Scroll
+      document.querySelectorAll('#main-nav a[data-target]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = a.getAttribute('data-target');
+          const storyHeight = storySec.offsetHeight;
+          if (target === 'home') {
+            ty = 0;
+          } else if (target === 'process' || target === 'cases') {
+            ty = storySec.offsetTop + (storyHeight - H) * 0.20;
+          } else if (target === 'features' || target === 'pricing') {
+            ty = storySec.offsetTop + (storyHeight - H) * 0.74;
+          } else if (target === 'contact') {
+            ty = manifestoSec.offsetTop;
+          }
+          window.scrollTo(0, ty);
+        });
+      });
+
+      // --- Card Poses Computation ---
+      function computeCardPoses(p) {
+        // Step helper
+        const step = (R) => 2 * Math.asin((1.05 * cw) / (2 * R));
+
+        // 1. Fan (hero)
+        const fanPoses = [];
+        if (!isMobile) {
+          const R = (1250 * W) / 1440;
+          const st = step(R);
+          const cx = W * 0.55;
+          const cy = H * 0.86 + R;
+          for (let i = 0; i < 12; i++) {
+            if (i < 6) {
+              const theta = (i - 2.5) * st;
+              const x = cx + R * Math.sin(theta) - W * 0.02;
+              const y = cy - R * Math.cos(theta);
+              const rot = theta * (180 / Math.PI);
+              fanPoses.push({ x, y, rot, scale: 1, opacity: 1 });
+            } else {
+              fanPoses.push({ x: W * 0.5, y: H * 1.4, rot: 8, scale: 1, opacity: 0 });
+            }
+          }
+        } else {
+          const R = W * 1.35;
+          const st = step(R);
+          const cx = W * 0.5;
+          const cy = H * 0.86 + R;
+          for (let i = 0; i < 12; i++) {
+            if (i < 6) {
+              const theta = (i - 2.5) * st;
+              const x = cx + R * Math.sin(theta);
+              const y = cy - R * Math.cos(theta) + cw * 0.2;
+              const rot = theta * (180 / Math.PI);
+              fanPoses.push({ x, y, rot, scale: 1, opacity: 1 });
+            } else {
+              fanPoses.push({ x: W * 0.5, y: H * 1.4, rot: 8, scale: 1, opacity: 0 });
+            }
+          }
+        }
+
+        // 2. Scatter
+        const scatterPoses = [];
+        const scatterDataDesktop = [
+          [0.08, 0.46, -20],
+          [0.20, 0.86, -12],
+          [0.80, 0.84, 14],
+          [0.38, 1.04, -8],
+          [0.92, 0.42, 16],
+          [0.62, 1.04, 9]
+        ];
+        const scatterDataMobile = [
+          [0.06, 0.60, -20],
+          [0.45, 0.66, 12],
+          [0.94, 0.60, 16],
+          [0.22, 0.93, -14],
+          [0.72, 0.96, 9],
+          [0.50, 1.30, 0]
+        ];
+        const scatterSource = isMobile ? scatterDataMobile : scatterDataDesktop;
+
+        for (let i = 0; i < 12; i++) {
+          if (i < 6) {
+            let [xf, yf, r] = scatterSource[i];
+            if (H < 500 && yf < 0.1) yf += 0.08;
+            scatterPoses.push({ x: xf * W, y: yf * H, rot: r, scale: 1, opacity: 1 });
+          } else {
+            scatterPoses.push({ x: W * 0.5, y: H * 1.4, rot: 8, scale: 1, opacity: 0 });
+          }
+        }
+
+        // 3. Pile
+        const pilePoses = [];
+        for (let i = 0; i < 12; i++) {
+          const x = W * 0.5 + ((i % 3) - 1) * cw * 0.08;
+          const y = H * 0.62 + (((i * 7) % 5) - 2) * cw * 0.04;
+          const rot = (i % 2 === 0 ? 1 : -1) * (4 + i * 1.3);
+          pilePoses.push({ x, y, rot, scale: 1, opacity: 1 });
+        }
+
+        // 4. Wheel
+        const wheelPoses = [];
+        const R = isMobile ? (W * 1.2) : ((900 * W) / 1440);
+        const st = step(R);
+        const cx = W * 0.5;
+        const cy = isMobile ? (H * 0.76 + R) : (H * 0.82 + R);
+
+        // Turn progress during p in [0.41, 0.57]
+        let rotAmount = 0;
+        if (p < 0.41) {
+          rotAmount = 0;
+        } else if (p <= 0.57) {
+          rotAmount = -3 * eInOut((p - 0.41) / 0.16);
+        } else {
+          rotAmount = -3;
+        }
+
+        for (let i = 0; i < 12; i++) {
+          let slot = ((i + rotAmount) % 12);
+          if (slot < 0) slot += 12;
+          slot -= 5.5;
+
+          const angleRad = slot * st;
+          const angleDeg = angleRad * (180 / Math.PI);
+          const x = cx + R * Math.sin(angleRad);
+          const y = cy - R * Math.cos(angleRad);
+          const isVisible = Math.abs(angleDeg) < 62;
+          const opacity = isVisible ? (Math.abs(angleDeg) > 54 ? 1 - (Math.abs(angleDeg) - 54) / 8 : 1) : 0;
+
+          wheelPoses.push({ x, y, rot: angleDeg, scale: 1, opacity });
+        }
+
+        // Blend according to scroll progress p
+        const resultPoses = [];
+        for (let i = 0; i < 12; i++) {
+          if (p <= 0.004) {
+            resultPoses.push(fanPoses[i]);
+          } else if (p < 0.085) {
+            // Fan -> Scatter
+            const k = eInOut((p - 0.004) / 0.081);
+            resultPoses.push(lerpPose(fanPoses[i], scatterPoses[i], k));
+          } else if (p < 0.21) {
+            // Stay Scatter
+            resultPoses.push(scatterPoses[i]);
+          } else if (p < 0.31) {
+            // Scatter -> Pile (cards 6-11 fade in)
+            const k = eInOut((p - 0.21) / 0.10);
+            const pose = lerpPose(scatterPoses[i], pilePoses[i], k);
+            if (i >= 6) {
+              pose.opacity = k;
+            }
+            resultPoses.push(pose);
+          } else if (p < 0.41) {
+            // Pile -> Wheel
+            const k = eInOut((p - 0.31) / 0.10);
+            resultPoses.push(lerpPose(pilePoses[i], wheelPoses[i], k));
+          } else {
+            // Wheel
+            resultPoses.push(wheelPoses[i]);
+          }
+        }
+
+        return resultPoses;
+      }
+
+      function lerpPose(a, b, k) {
+        return {
+          x: a.x + (b.x - a.x) * k,
+          y: a.y + (b.y - a.y) * k,
+          rot: a.rot + (b.rot - a.rot) * k,
+          scale: a.scale + (b.scale - a.scale) * k,
+          opacity: a.opacity + (b.opacity - a.opacity) * k
+        };
+      }
+
+      // --- Main Render / Animation Loop ---
+      let startTime = null;
+      let lastTime = null;
+      let processRevealed = false;
+      let skyRevealed = false;
+      let skyProgress = 0;
+      let skyGateAllowed = false;
+
+      function renderFrame(now) {
+        if (!startTime) startTime = now;
+        if (!lastTime) lastTime = now;
+        const dt = Math.min(now - lastTime, 64);
+        lastTime = now;
+
+        const tSec = (now - startTime) / 1000;
+
+        // Smooth scroll interpolation
+        if (isFinePointer) {
+          if (!isWheelActive) {
+            ty = window.scrollY;
+          }
+          sy += (ty - sy) * (1 - Math.pow(1 - 0.06, dt / 16.67));
+        } else {
+          sy = window.scrollY;
+        }
+
+        // Story & Manifesto progress calculations
+        const storyTop = storySec.offsetTop;
+        const storyHeight = storySec.offsetHeight;
+        const p = clamp((sy - storyTop) / (storyHeight - H), 0, 1);
+
+        const manifestoTop = manifestoSec.offsetTop;
+        const manifestoHeight = manifestoSec.offsetHeight;
+        const mp = clamp((sy - manifestoTop) / (manifestoHeight - H), 0, 1);
+
+        // ==========================================
+        // 1. Time-Based Load Sequence (Hero Entrance)
+        // ==========================================
+
+        // Logo fade in: 0.15 - 0.35s
+        const navLogo = document.querySelector('.nav-logo');
+        if (tSec >= 0.15) {
+          const lk = clamp((tSec - 0.15) / 0.20, 0, 1);
+          navLogo.style.opacity = eOutCubic(lk);
+        }
+
+        // Nav links rise: 0.20 + i*0.03 -> 0.42 + i*0.03
+        const navLinks = document.querySelectorAll('.nav-links a');
+        navLinks.forEach((link, idx) => {
+          const start = 0.20 + idx * 0.03;
+          if (tSec >= start) {
+            const lk = clamp((tSec - start) / 0.22, 0, 1);
+            link.style.opacity = eOutCubic(lk);
+            link.style.transform = `translateY(${(1 - eOutCubic(lk)) * 6}px)`;
+          }
+        });
+
+        // "View Collections" button wipe open: 0.23 - 0.42s
+        const navCta = document.querySelector('.nav-cta');
+        if (tSec >= 0.23) {
+          const bk = clamp((tSec - 0.23) / 0.19, 0, 1);
+          const wipePct = (1 - eOutCubic(bk)) * 100;
+          navCta.style.clipPath = `inset(0 0 0 ${wipePct}% round calc(12 * var(--n)))`;
+        }
+
+        // Paper Plane Flight (0.33 - 1.27s) & Shrink (1.27 - 1.33s)
+        if (tSec >= 0.33 && tSec <= 1.33) {
+          paperPlaneEl.style.display = 'block';
+          if (tSec <= 1.27) {
+            paperPlaneEl.style.opacity = '1';
+            const planePos = getPlanePos(tSec);
+            paperPlaneEl.style.transform = `translate3d(${planePos.x - 31 * u}px, ${planePos.y - 31 * u}px, 0) rotate(${planePos.angle}deg)`;
+          } else {
+            // 1.27 - 1.33: shrink to 0.6 and fade out
+            const sk = clamp((tSec - 1.27) / 0.06, 0, 1);
+            const planePos = getPlanePos(1.27);
+            paperPlaneEl.style.opacity = (1 - sk).toString();
+            paperPlaneEl.style.transform = `translate3d(${planePos.x - 31 * u}px, ${planePos.y - 31 * u}px, 0) rotate(${planePos.angle}deg) scale(${1 - 0.4 * sk})`;
+          }
+        } else {
+          paperPlaneEl.style.opacity = '0';
+          paperPlaneEl.style.display = 'none';
+        }
+
+        // Hero initial rising cards: 0.53, 0.60, 0.63, 0.70, 0.80, 0.86 (order: 5, 2, 0, 1, 3, 4)
+        const riseSchedule = [
+          { idx: 5, t: 0.53 },
+          { idx: 2, t: 0.60 },
+          { idx: 0, t: 0.63 },
+          { idx: 1, t: 0.70 },
+          { idx: 3, t: 0.80 },
+          { idx: 4, t: 0.86 }
+        ];
+
+        // Pixel Icons pop-in: 1.27 + (0.03 + j*0.07) for j = 0..5
+        iconWraps.forEach((wrap, j) => {
+          if (j === 0) {
+            // Plane icon takes over at 1.27s
+            if (tSec >= 1.27) {
+              const ik = clamp((tSec - 1.27) / 0.12, 0, 1);
+              wrap.style.opacity = ik.toString();
+              wrap.style.transform = `scale(${eBackOut(ik, 1.15)})`;
+            }
+          } else {
+            const start = 1.27 + 0.03 + (j - 1) * 0.07;
+            if (tSec >= start) {
+              const ik = clamp((tSec - start) / 0.32, 0, 1);
+              const fk = clamp((tSec - start) / 0.12, 0, 1);
+              wrap.style.opacity = fk.toString();
+              wrap.style.transform = `scale(${eBackOut(ik, 1.15)})`;
+            }
+          }
+        });
+
+        // Icon-to-Letter Morph (1.9s -> ~5.2s, 0.22s per char)
+        if (tSec >= 1.9) {
+          const morphElapsed = tSec - 1.9;
+          const stepIndex = Math.floor(morphElapsed / 0.22);
+          const currentStep = clamp(stepIndex, 0, HEADLINE_TEXT.length - 1);
+          const stepProgress = clamp((morphElapsed - currentStep * 0.22) / 0.22, 0, 1);
+
+          // Reveal characters
+          for (let c = 0; c < HEADLINE_TEXT.length; c++) {
+            if (c < currentStep) {
+              charEls[c].style.clipPath = 'inset(0 0% 0 0)';
+            } else if (c === currentStep) {
+              if (stepProgress < 0.32) {
+                charEls[c].style.clipPath = 'inset(0 100% 0 0)';
+              } else if (stepProgress <= 0.90) {
+                const wipe = (stepProgress - 0.32) / 0.58;
+                charEls[c].style.clipPath = `inset(0 ${(1 - wipe) * 100}% 0 0)`;
+              } else {
+                charEls[c].style.clipPath = 'inset(0 0% 0 0)';
+              }
+            } else {
+              charEls[c].style.clipPath = 'inset(0 100% 0 0)';
+            }
+          }
+
+          // Remaining icons logic
+          const lettersLeft = Math.max(0, HEADLINE_TEXT.length - 1 - currentStep);
+          const iconsLeftCount = Math.min(7, Math.ceil((7 * lettersLeft) / 13));
+
+          iconWraps.forEach((wrap, i) => {
+            if (i >= iconsLeftCount) {
+              wrap.style.display = 'none';
+            } else {
+              wrap.style.display = 'inline-flex';
+            }
+          });
+
+          // Leftmost remaining icon squashes into ink stroke
+          if (iconsLeftCount > 0 && iconsLeftCount <= 7) {
+            const activeIcon = iconWraps[0];
+            if (stepProgress <= 0.45) {
+              const sq = stepProgress / 0.45;
+              const sy = 1 - 0.84 * sq; // 1 -> 0.16
+              const sx = 1 + 0.25 * sq; // 1 -> 1.25
+              const r = -28 * sq;
+              const bright = 1 - sq;
+              activeIcon.style.transform = `scale(${sx}, ${sy}) rotate(${r}deg)`;
+              activeIcon.style.filter = `brightness(${bright})`;
+              activeIcon.style.opacity = '1';
+            } else {
+              const fq = (stepProgress - 0.45) / 0.55;
+              const r = -28 - 62 * fq; // -28 -> -90
+              activeIcon.style.transform = `scale(1.25, 0.16) rotate(${r}deg)`;
+              activeIcon.style.filter = 'brightness(0)';
+              activeIcon.style.opacity = (1 - fq).toString();
+            }
+          }
+
+          if (tSec >= 5.2) {
+            iconWraps.forEach(wrap => wrap.style.display = 'none');
+          }
+        }
+
+        // ==========================================
+        // 2. Scroll Choreography
+        // ==========================================
+
+        // Hero Headline scroll-away (p: 0 -> 0.06)
+        const heroEl = document.getElementById('hero');
+        const headlineHolder = document.querySelector('.hero-headline-holder');
+        const navHeight = 86 * n;
+        const hTopStart = navHeight + 1.9 * hfs;
+        const hTopEnd = navHeight + 0.55 * hfs;
+
+        if (p < 0.06) {
+          const hk = clamp(p / 0.06, 0, 1);
+          headlineHolder.style.opacity = (1 - hk).toString();
+          headlineHolder.style.top = `${hTopStart - (hTopStart - hTopEnd) * hk}px`;
+          heroEl.style.transform = `translate3d(0, ${-sy}px, 0)`;
+        } else {
+          headlineHolder.style.opacity = '0';
+          heroEl.style.transform = `translate3d(0, ${-sy}px, 0)`;
+        }
+
+        // Process block reveal (p > 0.05 fade in; words at p > 0.078)
+        if (p >= 0.05 && p <= 0.65) {
+          const pk = clamp((p - 0.05) / 0.025, 0, 1);
+          processBlockEl.style.opacity = pk.toString();
+
+          if (p > 0.078 && !processRevealed) {
+            processRevealed = true;
+            const words = processHeadlineEl.querySelectorAll('.process-word');
+            words.forEach((w, wi) => {
+              setTimeout(() => w.classList.add('revealed'), wi * 110);
+            });
+            setTimeout(() => processSublineEl.classList.add('revealed'), 700);
+            setTimeout(() => processBtnEl.classList.add('revealed'), 850);
+          }
+        } else if (p < 0.05) {
+          processBlockEl.style.opacity = '0';
+          if (processRevealed) {
+            processRevealed = false;
+            processHeadlineEl.querySelectorAll('.process-word').forEach(w => w.classList.remove('revealed'));
+            processSublineEl.classList.remove('revealed');
+            processBtnEl.classList.remove('revealed');
+          }
+        } else {
+          processBlockEl.style.opacity = '0';
+        }
+
+        // Compute Cards Target Poses
+        const targetPoses = computeCardPoses(p);
+
+        // Apply Card Rising Animation on Page Load
+        for (let i = 0; i < 12; i++) {
+          cardTargets[i] = targetPoses[i];
+        }
+
+        if (p < 0.001) {
+          riseSchedule.forEach(r => {
+            if (tSec < r.t) {
+              cardTargets[r.idx] = { x: W * 0.5, y: H + cw * 1.2, rot: 8, scale: 1, opacity: 0 };
+            } else if (tSec < r.t + 0.7) {
+              const rk = clamp((tSec - r.t) / 0.7, 0, 1);
+              const startY = H + cw * 1.2;
+              const targetY = targetPoses[r.idx].y;
+              const y = startY - (startY - targetY) * eBackOut(rk, 1.15);
+              const rot = 8 + (targetPoses[r.idx].rot - 8) * eBackOut(rk, 1.15);
+              cardTargets[r.idx] = { x: targetPoses[r.idx].x, y, rot, scale: 1, opacity: 1 };
+            }
+          });
+        }
+
+        // Apply Card Inertia & Check Settled
+        let cardsSettled = true;
+        for (let i = 0; i < 12; i++) {
+          const wInertia = 0.055 + (i % 4) * 0.008;
+          const kInertia = p < 0.001 ? 1 : 1 - Math.pow(1 - wInertia, dt / 16.67);
+
+          cardStates[i].x += (cardTargets[i].x - cardStates[i].x) * kInertia;
+          cardStates[i].y += (cardTargets[i].y - cardStates[i].y) * kInertia;
+          cardStates[i].rot += (cardTargets[i].rot - cardStates[i].rot) * kInertia;
+          cardStates[i].scale += (cardTargets[i].scale - cardStates[i].scale) * kInertia;
+          cardStates[i].opacity += (cardTargets[i].opacity - cardStates[i].opacity) * kInertia;
+
+          // Check settling for cards
+          const dist = Math.hypot(cardTargets[i].x - cardStates[i].x, cardTargets[i].y - cardStates[i].y);
+          const rotDiff = Math.abs(cardTargets[i].rot - cardStates[i].rot);
+          if (dist > 3 || rotDiff > 1) {
+            cardsSettled = false;
+          }
+
+          // Apply to DOM
+          cardEls[i].style.transform = `translate3d(${cardStates[i].x}px, ${cardStates[i].y}px, 0) rotate(${cardStates[i].rot}deg) scale(${cardStates[i].scale})`;
+          cardEls[i].style.opacity = cardStates[i].opacity.toString();
+        }
+
+        // ==========================================
+        // 3. Sky Panel & Camera Choreography
+        // ==========================================
+        // Gate check: p >= 0.57 and cards settled
+        if (p >= 0.57 && cardsSettled) {
+          skyGateAllowed = true;
+        } else if (p < 0.50) {
+          skyGateAllowed = false;
+        }
+
+        const skyTargetProgress = (skyGateAllowed && p >= 0.62) ? clamp((p - 0.62) / 0.12, 0, 1) : 0;
+        skyProgress += (skyTargetProgress - skyProgress) * (1 - Math.pow(1 - 0.09, dt / 16.67));
+
+        if (skyProgress > 0.001) {
+          skyPanelEl.style.display = 'block';
+
+          // Grow from rounded window to full bleed
+          const ep = eInOut(skyProgress);
+
+          // Initial window bounds
+          const initW = isMobile ? (0.42 * W) : (0.17 * W);
+          const initH = isMobile ? (0.16 * H) : (0.20 * H);
+          const cyFrac = isMobile ? (0.50 - 0.06) : (0.50 - 0.12);
+          const initTop = cyFrac * H - initH * 0.5;
+          const initBottom = H - (cyFrac * H + initH * 0.5);
+          const initLeft = W * 0.5 - initW * 0.5;
+          const initRight = initLeft;
+
+          const topInset = initTop * (1 - ep);
+          const bottomInset = initBottom * (1 - ep);
+          const leftInset = initLeft * (1 - ep);
+          const rightInset = initRight * (1 - ep);
+          const radius = (1 - ep) * 14;
+
+          skyPanelEl.style.clipPath = `inset(${topInset}px ${rightInset}px ${bottomInset}px ${leftInset}px round ${radius}px)`;
+
+          // Scale plate and video 1.18 -> 1
+          const plateScale = 1.18 - 0.18 * ep;
+          skyPlateEl.style.transform = `scale(${plateScale})`;
+          skyVideoEl.style.transform = `scale(${plateScale})`;
+
+          // Scale camera 0.5 -> 1 with panel
+          const camScaleBase = 0.5 + 0.5 * ep;
+
+          // Video play state
+          if (skyVideoEl.paused) {
+            skyVideoEl.playbackRate = 0.6;
+            skyVideoEl.play().then(() => {
+              skyVideoEl.classList.add('playing');
+            }).catch(() => {});
+          }
+
+          // Sky words reveal once panel is full (ep >= 0.98)
+          if (ep >= 0.98 && !skyRevealed) {
+            skyRevealed = true;
+            const tlWords = skyWordsTLEl.querySelectorAll('.sky-word');
+            const brWords = skyWordsBREl.querySelectorAll('.sky-word');
+
+            // "Not", "just", "visuals" at 0, 0.12, 0.24s
+            tlWords.forEach((w, wi) => setTimeout(() => w.classList.add('revealed'), wi * 120));
+            // "Real", "products", "that", "run" at 0.45, 0.57, 0.69, 0.81s
+            brWords.forEach((w, wi) => setTimeout(() => w.classList.add('revealed'), 450 + wi * 120));
+          }
+
+          // Camera Yaw & Bob (p: 0.74 -> 0.88)
+          let yaw = 0;
+          let bob = 0;
+          if (p >= 0.74 && p < 0.88) {
+            const yk = (p - 0.74) / 0.14;
+            yaw = -10 + 20 * yk;
+            bob = Math.sin(tSec * 1.6) * 6 * n;
+          } else if (p >= 0.88) {
+            yaw = 10;
+          } else {
+            yaw = -10;
+          }
+
+          // Camera Lens Zoom (p: 0.88 -> 0.97)
+          let zoomScale = 1;
+          let blackoutOpacity = 0;
+          if (p >= 0.88) {
+            const q = Math.pow((p - 0.88) / 0.09, 1.6) * (ep >= 0.90 ? 1 : ep);
+            zoomScale = 1 + q * q * 28;
+
+            if (q >= 0.45) {
+              blackoutOpacity = clamp((q - 0.45) / 0.40, 0, 1);
+            }
+          }
+
+          cameraWrapEl.style.transform = `translate(-50%, calc(-50% + ${bob}px)) scale(${camScaleBase * zoomScale}) rotateY(${yaw}deg)`;
+          blackoutLayerEl.style.opacity = blackoutOpacity.toString();
+
+        } else {
+          skyPanelEl.style.display = 'none';
+          if (!skyVideoEl.paused) {
+            skyVideoEl.pause();
+            skyVideoEl.classList.remove('playing');
+          }
+          skyRevealed = false;
+          skyWordsTLEl.querySelectorAll('.sky-word').forEach(w => w.classList.remove('revealed'));
+          skyWordsBREl.querySelectorAll('.sky-word').forEach(w => w.classList.remove('revealed'));
+        }
+
+        // Dark nav switch at p > 0.985 or in manifesto
+        if (p > 0.985 || sy >= manifestoTop - 100) {
+          document.body.classList.add('dark-nav');
+        } else {
+          document.body.classList.remove('dark-nav');
+        }
+
+        // ==========================================
+        // 4. Manifesto Section Horizontal Track
+        // ==========================================
+        if (sy >= manifestoTop - H * 1.2) {
+          const trackWidth = manifestoTrackEl.scrollWidth;
+          const startX = W * (isMobile ? 0.08 : 0.06);
+          const endX = -(trackWidth - W * 0.90);
+          const currentX = startX + (endX - startX) * mp;
+
+          manifestoTrackEl.style.transform = `translate3d(${currentX}px, -50%, 0)`;
+
+          // Item reveals as its left edge passes threshold
+          const thresholdX = W * (isMobile ? 0.92 : 0.86);
+          const isManifestoActive = (sy >= manifestoTop - H * 0.2);
+
+          if (isManifestoActive) {
+            manifestoTrackEl.querySelectorAll('.m-item').forEach(item => {
+              const rect = item.getBoundingClientRect();
+              if (rect.left <= thresholdX && !item.classList.contains('active-revealed')) {
+                item.classList.add('active-revealed');
+
+                // Reveal characters staggered by 35ms
+                const chars = item.querySelectorAll('.m-char');
+                chars.forEach((ch, chi) => {
+                  setTimeout(() => ch.classList.add('revealed'), chi * 35);
+                });
+
+                // Reveal labels & objects with 120ms delay
+                const labels = item.querySelectorAll('.m-label, .m-obj, .m-sparkle');
+                labels.forEach(lb => {
+                  setTimeout(() => lb.classList.add('revealed'), 120);
+                });
+              }
+            });
+          }
+        }
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      requestAnimationFrame(renderFrame);
+    })();
+  </script>
+</body>
 </html>
