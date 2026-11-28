@@ -21,11 +21,11 @@ export const Storefront: React.FC = () => {
 
   const clientLogos = [
     { name: 'HALCYON', font: 'font-serif tracking-widest' },
-    { name: 'BRAMBLE', font: 'font-mono font-bold tracking-wider' },
+    { name: 'BRAMBLE', font: 'font-sans font-bold tracking-wider' },
     { name: 'FORMA', font: 'font-sans font-black tracking-widest' },
     { name: 'JUNIPER & CO', font: 'font-serif italic tracking-wide' },
     { name: 'VELA STUDIO', font: 'font-sans font-semibold tracking-widest' },
-    { name: 'ZENO', font: 'font-mono font-black tracking-widest' },
+    { name: 'ZENO', font: 'font-sans font-black tracking-widest' },
     { name: 'FURRYTAIL', font: 'font-sans font-bold tracking-tight' }
   ];
 
@@ -98,9 +98,7 @@ export const Storefront: React.FC = () => {
           <div className="text-center max-w-4xl mx-auto">
             <h1 className="text-4xl sm:text-6xl lg:text-7xl text-[#111111] tracking-tight leading-[1.08] font-sans font-bold">
               D2C brand architecture <br />
-              <span className="font-serif italic font-normal text-[#111111]">
-                that gets you <span className="text-[#f28c38]">seen & ordered</span>
-              </span>
+              that gets you <span className="text-[#f28c38]">seen & ordered</span>
             </h1>
 
             <p className="mt-6 text-base sm:text-lg text-[#555555] max-w-2xl mx-auto leading-relaxed font-light">
@@ -128,7 +126,7 @@ export const Storefront: React.FC = () => {
                   <span>🥰</span>
                   <span>😮</span>
                 </span>
-                <span className="font-mono text-[11px] font-semibold text-[#1e3a29]">+12.4K</span>
+                <span className="text-[11px] font-semibold text-[#1e3a29]">+12.4K</span>
               </div>
             </div>
 
@@ -164,7 +162,7 @@ export const Storefront: React.FC = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
 
                   {/* Top Pill on Card */}
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between text-[10px] font-mono font-bold text-white">
+                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between text-[10px] font-bold text-white">
                     <span className="bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
                       {card.metric}
                     </span>
@@ -175,11 +173,11 @@ export const Storefront: React.FC = () => {
 
                   {/* Bottom Handle & Views on Card */}
                   <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <span className="text-[10px] uppercase font-mono text-[#f28c38] font-semibold block tracking-wider">
+                    <span className="text-[10px] uppercase text-[#f28c38] font-semibold block tracking-wider">
                       {card.category}
                     </span>
                     <div className="text-sm font-bold truncate mt-0.5">{card.handle}</div>
-                    <div className="text-xs text-white/80 font-mono mt-0.5">{card.views}</div>
+                    <div className="text-xs text-white/80 mt-0.5">{card.views}</div>
                   </div>
                 </div>
               ))}
@@ -188,7 +186,7 @@ export const Storefront: React.FC = () => {
             <div className="text-center mt-6">
               <button 
                 onClick={() => setActiveTab('proof')}
-                className="text-xs font-semibold text-[#111111] hover:text-[#f28c38] underline transition font-mono"
+                className="text-xs font-semibold text-[#111111] hover:text-[#f28c38] underline transition"
               >
                 See the results →
               </button>
@@ -202,7 +200,7 @@ export const Storefront: React.FC = () => {
           ========================================================================= */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-6">
-          <p className="text-xs font-mono text-[#888888] uppercase tracking-widest font-semibold">
+          <p className="text-xs text-[#888888] uppercase tracking-widest font-semibold">
             Trusted by 140+ high-growth D2C founders & category leaders
           </p>
         </div>
@@ -221,12 +219,12 @@ export const Storefront: React.FC = () => {
           ========================================================================= */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-mono uppercase pill-mint px-3 py-1 rounded-full font-bold mb-3 inline-block">
+          <span className="text-xs uppercase pill-mint px-3 py-1 rounded-full font-bold mb-3 inline-block">
             Growth
           </span>
           <h2 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
             Growth you can measure, <br />
-            <span className="font-serif italic font-normal text-[#f28c38]">not just likes</span>
+            <span className="text-[#f28c38]">not just likes</span>
           </h2>
           <p className="text-sm text-[#555555] mt-3 font-light leading-relaxed">
             Every number comes from a real client account and lands in your report each month.
@@ -236,32 +234,32 @@ export const Storefront: React.FC = () => {
         {/* 4 Large Result Metric Cards */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div className="taffy-card p-6 text-center">
-            <span className="block font-serif italic text-4xl sm:text-5xl text-[#111111]">2.4B</span>
-            <span className="text-xs font-mono text-[#111111] font-bold uppercase mt-2 block">organic views</span>
+            <span className="block font-bold text-4xl sm:text-5xl text-[#111111]">2.4B</span>
+            <span className="text-xs text-[#111111] font-bold uppercase mt-2 block">organic views</span>
             <span className="text-[11px] text-[#6f6f6f] mt-1 block">across client accounts in 2025</span>
           </div>
 
           <div className="taffy-card p-6 text-center">
-            <span className="block font-serif italic text-4xl sm:text-5xl text-[#f28c38]">+140</span>
-            <span className="text-xs font-mono text-[#111111] font-bold uppercase mt-2 block">brands launched</span>
+            <span className="block font-bold text-4xl sm:text-5xl text-[#f28c38]">+140</span>
+            <span className="text-xs text-[#111111] font-bold uppercase mt-2 block">brands launched</span>
             <span className="text-[11px] text-[#6f6f6f] mt-1 block">zero scope creep or disputes</span>
           </div>
 
           <div className="taffy-card p-6 text-center">
-            <span className="block font-serif italic text-4xl sm:text-5xl text-[#1e3a29]">3.1×</span>
-            <span className="text-xs font-mono text-[#111111] font-bold uppercase mt-2 block">average ROAS</span>
+            <span className="block font-bold text-4xl sm:text-5xl text-[#1e3a29]">3.1×</span>
+            <span className="text-xs text-[#111111] font-bold uppercase mt-2 block">average ROAS</span>
             <span className="text-[11px] text-[#6f6f6f] mt-1 block">on Meta Reels & paid creator ads</span>
           </div>
 
           <div className="taffy-card p-6 text-center">
-            <span className="block font-serif italic text-4xl sm:text-5xl text-[#111111]">100%</span>
-            <span className="text-xs font-mono text-[#111111] font-bold uppercase mt-2 block">Scope Contracts</span>
+            <span className="block font-bold text-4xl sm:text-5xl text-[#111111]">100%</span>
+            <span className="text-xs text-[#111111] font-bold uppercase mt-2 block">Scope Contracts</span>
             <span className="text-[11px] text-[#6f6f6f] mt-1 block">locked in writing before starting</span>
           </div>
         </div>
 
         {/* Result Chips Strip (Taffy Result Chips) */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs">
           <span className="pill-mint px-3.5 py-1.5 rounded-full font-semibold">+212K followers gained</span>
           <span className="pill-peach px-3.5 py-1.5 rounded-full font-semibold">3.1× ROAS on Reels</span>
           <span className="pill-blue px-3.5 py-1.5 rounded-full font-semibold">+38% sales from social</span>
@@ -276,12 +274,12 @@ export const Storefront: React.FC = () => {
       <section id="services" className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
-            <span className="text-xs font-mono uppercase pill-peach px-3 py-1 rounded-full font-bold mb-3 inline-block">
+            <span className="text-xs uppercase pill-peach px-3 py-1 rounded-full font-bold mb-3 inline-block">
               Services
             </span>
             <h2 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
               Everything your brand needs, <br />
-              <span className="font-serif italic font-normal text-[#f28c38]">under one roof</span>
+              <span className="text-[#f28c38]">under one roof</span>
             </h2>
             <p className="text-sm text-[#555555] max-w-xl mt-3 font-light leading-relaxed">
               Strategy, 3D packaging, storefront engineering, creator ads and retention from one team that answers for the numbers.
@@ -302,13 +300,9 @@ export const Storefront: React.FC = () => {
           {/* Bento Card 1: Large Featured Storefront (Col Span 2) */}
           <div className="taffy-card p-6 sm:p-8 md:col-span-2 flex flex-col justify-between taffy-card-hover bg-gradient-to-br from-white to-[#faf8f5]">
             <div>
-              <div className="flex items-center justify-between text-xs font-mono mb-4">
-                <span className="pill-peach px-3 py-1 rounded-full font-semibold">
-                  3 Weeks · Full Build
-                </span>
-                <span className="text-[#1e3a29] font-bold flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-[#3bb273]"></span>
-                  ▶ 1.2M Orders Tested
+              <div className="mb-4">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#6f6f6f]">
+                  Flagship Architecture
                 </span>
               </div>
 
@@ -320,7 +314,7 @@ export const Storefront: React.FC = () => {
               </p>
 
               {/* Service Visual Preview / Deliverable Chips */}
-              <div className="mt-6 flex flex-wrap gap-2 text-xs font-mono">
+              <div className="mt-6 flex flex-wrap gap-2 text-xs">
                 <span className="bg-[#fafaf8] border border-[rgba(17,17,17,0.08)] px-3 py-1 rounded-full text-[#111111] font-medium">✓ 1-Click Mobile UPI Checkout</span>
                 <span className="bg-[#fafaf8] border border-[rgba(17,17,17,0.08)] px-3 py-1 rounded-full text-[#111111] font-medium">✓ Sub-2s Mobile Speed Guarantee</span>
                 <span className="bg-[#fafaf8] border border-[rgba(17,17,17,0.08)] px-3 py-1 rounded-full text-[#111111] font-medium">✓ In-Cart Upsell Drawer</span>
@@ -330,8 +324,8 @@ export const Storefront: React.FC = () => {
 
             <div className="mt-8 pt-6 border-t border-[rgba(17,17,17,0.06)] flex items-center justify-between">
               <div>
-                <span className="text-xs text-[#888888] block font-mono">Scope Contract Price:</span>
-                <span className="text-base font-bold font-mono text-[#111111]">₹45,000 – ₹65,000</span>
+                <span className="text-xs text-[#888888] block">Scope Contract Price:</span>
+                <span className="text-base font-bold text-[#111111]">₹45,000 – ₹65,000</span>
               </div>
 
               <button
@@ -350,40 +344,91 @@ export const Storefront: React.FC = () => {
             </div>
           </div>
 
-          {/* Bento Card 2: Hook Testing UGC Ad Reels (Taffy's Exact Hook Test Card!) */}
-          <div className="taffy-card p-6 flex flex-col justify-between taffy-card-hover">
+          {/* Bento Card 2: High-Hook UGC Ad Reels (Chat App Message Component Design) */}
+          <div className="taffy-card p-6 flex flex-col justify-between taffy-card-hover bg-[#ffffff]">
             <div>
-              <div className="flex items-center justify-between text-xs font-mono mb-4">
-                <span className="pill-pink px-2.5 py-0.5 rounded-full font-semibold">
-                  Hook test · 3 variants
-                </span>
-                <span className="text-[#888]">Week 2</span>
-              </div>
-
-              {/* Hook Testing Results (Directly Inspired by Taffy's Hook UI) */}
-              <div className="space-y-2 mb-4">
-                <div className="p-3 bg-[#fdf2f4] border border-[#f8ccd3] rounded-xl text-xs">
-                  <div className="flex justify-between font-mono font-bold text-[#6b2432]">
-                    <span>“I tried 5 serums so you don’t have to”</span>
-                    <span className="text-[#3bb273]">4.8% CTR (Winner)</span>
+              {/* Chat App Header Bar (like WhatsApp / Instagram DM) */}
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[rgba(17,17,17,0.06)]">
+                <div className="flex items-center gap-2.5">
+                  <div className="relative">
+                    <img 
+                      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" 
+                      alt="Creative Strategist" 
+                      className="w-8 h-8 rounded-full object-cover ring-1 ring-[rgba(17,17,17,0.1)]" 
+                    />
+                    <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-[#3bb273] rounded-full ring-2 ring-white"></span>
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-[#111111] leading-tight">Ananya (Creative Lead)</div>
+                    <div className="text-[10px] text-[#6f6f6f] flex items-center gap-1">
+                      <span>Intent Creative DM</span> · <span className="text-[#3bb273] font-medium">Active now</span>
+                    </div>
                   </div>
                 </div>
-                <div className="p-2.5 bg-[#fafaf8] border border-[rgba(17,17,17,0.06)] rounded-xl text-[11px] text-[#6f6f6f] flex justify-between font-mono">
-                  <span>“Stop scrolling if your skin feels tight”</span>
-                  <span>3.1% CTR</span>
+                <span className="text-[10px] font-semibold bg-[#faf8f5] border border-[rgba(17,17,17,0.07)] px-2.5 py-0.5 rounded-full text-[#555555]">
+                  Meta Ad DM
+                </span>
+              </div>
+
+              {/* Chat Message Bubble UI */}
+              <div className="space-y-2.5 mb-4">
+                {/* Incoming Message Bubble */}
+                <div className="relative bg-[#f5f4ef] border border-[rgba(17,17,17,0.06)] rounded-2xl rounded-tl-xs p-3 text-xs shadow-xs">
+                  <p className="text-[#111111] leading-relaxed">
+                    Hey team! Just wrapped the 0–3s hook tests on Meta for <span className="font-semibold text-[#111111]">@halcyonskin</span>. Hook 1 crushed it with a 4.8% CTR — here’s the winning cut 👇
+                  </p>
+
+                  {/* Embedded Ad Video Thumbnail inside the message bubble */}
+                  <div className="mt-2.5 relative rounded-xl overflow-hidden aspect-[16/10] bg-black/5 border border-black/5 group cursor-pointer">
+                    <img 
+                      src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80" 
+                      alt="Hook video preview" 
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-300" 
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-full bg-white/95 text-[#111111] flex items-center justify-center shadow-md group-hover:scale-110 transition">
+                        <span className="text-xs font-bold pl-0.5">▶</span>
+                      </div>
+                    </div>
+                    <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-white text-[10px]">
+                      <span className="font-medium bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded-full">Hook A · Macro Pour</span>
+                      <span className="bg-[#3bb273] text-white px-2 py-0.5 rounded-full font-bold">4.8% CTR</span>
+                    </div>
+                  </div>
+
+                  {/* Timestamp and Delivery Checkmarks */}
+                  <div className="flex items-center justify-end gap-1 mt-2 text-[10px] text-[#888888]">
+                    <span>11:42 AM</span>
+                    <span className="text-[#3b82f6] font-bold">✓✓</span>
+                  </div>
+
+                  {/* Reaction badge on bubble */}
+                  <div className="absolute -bottom-2 -right-1 bg-white border border-[rgba(17,17,17,0.08)] rounded-full px-1.5 py-0.5 shadow-xs flex items-center gap-0.5 text-[10px]">
+                    <span>❤️</span>
+                    <span className="font-bold text-[#111111] text-[9px]">1</span>
+                  </div>
                 </div>
-                <div className="p-2.5 bg-[#fafaf8] border border-[rgba(17,17,17,0.06)] rounded-xl text-[11px] text-[#6f6f6f] flex justify-between font-mono">
-                  <span>“POV: your morning routine, but faster”</span>
-                  <span>2.2% CTR</span>
+
+                {/* Outgoing Founder Message Bubble */}
+                <div className="bg-[#111111] text-white rounded-2xl rounded-tr-xs p-2.5 text-xs ml-auto max-w-[90%] shadow-xs">
+                  <p className="leading-snug">
+                    Insane CTR. That cuts our acquisition cost by 34%! Let's scale budget on Hook A today 🚀
+                  </p>
+                  <div className="flex items-center justify-end gap-1 mt-1 text-[9px] text-white/60">
+                    <span>11:43 AM</span>
+                    <span className="text-[#3b82f6] font-bold">✓✓</span>
+                  </div>
                 </div>
               </div>
 
               <h3 className="text-xl font-bold text-[#111111]">High-Hook UGC Ad Reels</h3>
-              <p className="text-xs text-[#555555] mt-1 font-light">4 Scripted 9:16 vertical reels built specifically to lower customer acquisition cost on Meta.</p>
+              <p className="text-xs text-[#555555] mt-1 font-light leading-relaxed">
+                Scripted 9:16 vertical reels built specifically to stop the scroll, lower customer acquisition cost on Meta, and prove winning creative before scaling budget.
+              </p>
             </div>
 
             <div className="mt-6 pt-4 border-t border-[rgba(17,17,17,0.06)] flex items-center justify-between">
-              <span className="text-sm font-bold font-mono text-[#f28c38]">₹25,000 – ₹40,000</span>
+              <span className="text-sm font-bold text-[#f28c38]">₹25,000 – ₹40,000</span>
               <button
                 onClick={() => {
                   const s = SERVICES.find(srv => srv.id === 'srv-video-ads');
@@ -394,7 +439,7 @@ export const Storefront: React.FC = () => {
                 }}
                 className="taffy-btn-dark px-4 py-2 text-xs font-semibold"
               >
-                + Add
+                + Add to Bag
               </button>
             </div>
           </div>
@@ -402,11 +447,10 @@ export const Storefront: React.FC = () => {
           {/* Bento Card 3: 3D Packaging & Label Dieline System */}
           <div className="taffy-card p-6 flex flex-col justify-between taffy-card-hover">
             <div>
-              <div className="flex items-center justify-between text-xs font-mono mb-4">
-                <span className="pill-blue px-2.5 py-0.5 rounded-full font-semibold">
-                  Factory Spec
+              <div className="mb-4">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#6f6f6f]">
+                  Packaging & Print
                 </span>
-                <span className="text-[#6f6f6f]">2 Weeks</span>
               </div>
 
               <h3 className="text-xl font-bold text-[#111111]">Packaging & 3D Texture Lab</h3>
@@ -422,7 +466,7 @@ export const Storefront: React.FC = () => {
             </div>
 
             <div className="mt-6 pt-4 border-t border-[rgba(17,17,17,0.06)] flex items-center justify-between">
-              <span className="text-sm font-bold font-mono text-[#111111]">₹28,000 – ₹42,000</span>
+              <span className="text-sm font-bold text-[#111111]">₹28,000 – ₹42,000</span>
               <button
                 onClick={() => {
                   const s = SERVICES.find(srv => srv.id === 'srv-packaging');
@@ -433,7 +477,7 @@ export const Storefront: React.FC = () => {
                 }}
                 className="taffy-btn-dark px-4 py-2 text-xs font-semibold"
               >
-                + Add
+                + Add to Bag
               </button>
             </div>
           </div>
@@ -441,11 +485,10 @@ export const Storefront: React.FC = () => {
           {/* Bento Card 4: WhatsApp Retention & COD Recovery */}
           <div className="taffy-card p-6 flex flex-col justify-between taffy-card-hover">
             <div>
-              <div className="flex items-center justify-between text-xs font-mono mb-4">
-                <span className="pill-mint px-2.5 py-0.5 rounded-full font-semibold">
-                  ROAS 4.1× ▲
+              <div className="mb-4">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#6f6f6f]">
+                  Retention Systems
                 </span>
-                <span className="text-[#6f6f6f]">4 Days</span>
               </div>
 
               <h3 className="text-xl font-bold text-[#111111]">WhatsApp Retention Engine</h3>
@@ -453,13 +496,13 @@ export const Storefront: React.FC = () => {
                 Automate order verification, COD RTO courier reduction, and abandoned cart recovery where Indians actually chat.
               </p>
 
-              <div className="mt-4 p-3 bg-[#fafaf8] border border-[rgba(17,17,17,0.06)] rounded-xl text-xs font-mono text-[#1e3a29]">
+              <div className="mt-4 p-3 bg-[#fafaf8] border border-[rgba(17,17,17,0.06)] rounded-xl text-xs text-[#1e3a29]">
                 ✓ Recovered ₹1.8L dropped carts in month one for @zenoathleisure
               </div>
             </div>
 
             <div className="mt-6 pt-4 border-t border-[rgba(17,17,17,0.06)] flex items-center justify-between">
-              <span className="text-sm font-bold font-mono text-[#f28c38]">₹15,000 – ₹24,000</span>
+              <span className="text-sm font-bold text-[#f28c38]">₹15,000 – ₹24,000</span>
               <button
                 onClick={() => {
                   const s = SERVICES.find(srv => srv.id === 'srv-whatsapp-ret');
@@ -470,7 +513,7 @@ export const Storefront: React.FC = () => {
                 }}
                 className="taffy-btn-dark px-4 py-2 text-xs font-semibold"
               >
-                + Add
+                + Add to Bag
               </button>
             </div>
           </div>
@@ -478,11 +521,10 @@ export const Storefront: React.FC = () => {
           {/* Bento Card 5: Brand Pivot & Vector Mark Sprint */}
           <div className="taffy-card p-6 flex flex-col justify-between taffy-card-hover">
             <div>
-              <div className="flex items-center justify-between text-xs font-mono mb-4">
-                <span className="pill-amber px-2.5 py-0.5 rounded-full font-semibold">
-                  98/100 Brand Score
+              <div className="mb-4">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#6f6f6f]">
+                  Visual Identity
                 </span>
-                <span className="text-[#6f6f6f]">7 Days</span>
               </div>
 
               <h3 className="text-xl font-bold text-[#111111]">Identity Sprint & Vector Tokens</h3>
@@ -498,7 +540,7 @@ export const Storefront: React.FC = () => {
             </div>
 
             <div className="mt-6 pt-4 border-t border-[rgba(17,17,17,0.06)] flex items-center justify-between">
-              <span className="text-sm font-bold font-mono text-[#111111]">₹22,000 – ₹32,000</span>
+              <span className="text-sm font-bold text-[#111111]">₹22,000 – ₹32,000</span>
               <button
                 onClick={() => {
                   const s = SERVICES.find(srv => srv.id === 'srv-logo-quick');
@@ -509,7 +551,7 @@ export const Storefront: React.FC = () => {
                 }}
                 className="taffy-btn-dark px-4 py-2 text-xs font-semibold"
               >
-                + Add
+                + Add to Bag
               </button>
             </div>
           </div>
@@ -521,12 +563,12 @@ export const Storefront: React.FC = () => {
           ========================================================================= */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-8">
-          <span className="text-xs font-mono uppercase text-[#f28c38] tracking-widest font-semibold block mb-1">
+          <span className="text-xs uppercase text-[#f28c38] tracking-widest font-semibold block mb-1">
             ✦ Comparison
           </span>
           <h2 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
             Why brands switch <br />
-            <span className="font-serif italic font-normal text-[#f28c38]">to Intent</span>
+            <span className="text-[#f28c38]">to Intent</span>
           </h2>
         </div>
 
@@ -615,12 +657,12 @@ export const Storefront: React.FC = () => {
           ========================================================================= */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-mono uppercase pill-pink px-3 py-1 rounded-full font-bold mb-3 inline-block">
+          <span className="text-xs uppercase pill-pink px-3 py-1 rounded-full font-bold mb-3 inline-block">
             Reviews
           </span>
           <h2 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
             Brands that stopped <br />
-            <span className="font-serif italic font-normal text-[#f28c38]">the scroll</span>
+            <span className="text-[#f28c38]">the scroll</span>
           </h2>
           <p className="text-sm text-[#555555] mt-3 font-light leading-relaxed">
             Real founders who scaled without bloated agency retainers.
@@ -653,7 +695,7 @@ export const Storefront: React.FC = () => {
                         <Star key={i} className="w-3.5 h-3.5 fill-[#f28c38]" />
                       ))}
                     </div>
-                    <span className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full font-semibold ${metricPillClass}`}>
+                    <span className={`text-[10px] px-2.5 py-0.5 rounded-full font-semibold ${metricPillClass}`}>
                       {rev.metricBadge}
                     </span>
                   </div>
@@ -680,7 +722,7 @@ export const Storefront: React.FC = () => {
                         <span className="text-xs font-bold text-[#111111]">{rev.author}</span>
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#3bb273]" />
                       </div>
-                      <span className="text-[11px] text-[#6f6f6f] font-mono block">
+                      <span className="text-[11px] text-[#6f6f6f] block">
                         {rev.role} • {rev.handle}
                       </span>
                     </div>
@@ -689,7 +731,7 @@ export const Storefront: React.FC = () => {
                   {/* Like Button */}
                   <button
                     onClick={() => toggleReviewLike(rev.id)}
-                    className={`flex items-center gap-1 text-[11px] font-mono px-3 py-1 rounded-full border transition ${
+                    className={`flex items-center gap-1 text-[11px] px-3 py-1 rounded-full border transition ${
                       isLiked 
                         ? 'pill-peach font-bold' 
                         : 'bg-[#fafaf8] text-[#6f6f6f] border-[rgba(17,17,17,0.08)] hover:text-[#111111]'
@@ -710,11 +752,11 @@ export const Storefront: React.FC = () => {
           ========================================================================= */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-8">
-          <span className="text-xs font-mono uppercase pill-blue px-3 py-1 rounded-full font-bold mb-3 inline-block">
+          <span className="text-xs uppercase pill-blue px-3 py-1 rounded-full font-bold mb-3 inline-block">
             FAQ
           </span>
           <h2 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
-            Questions, <span className="font-serif italic font-normal text-[#f28c38]">answered</span>
+            Questions, <span className="text-[#f28c38]">answered</span>
           </h2>
         </div>
 
@@ -754,13 +796,13 @@ export const Storefront: React.FC = () => {
       <section className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="taffy-card p-8 sm:p-14 text-center bg-gradient-to-b from-white via-[#faf8f4] to-[#f7f5ef] relative overflow-hidden">
           <div className="max-w-2xl mx-auto space-y-6">
-            <span className="text-xs font-mono uppercase pill-peach px-3.5 py-1 rounded-full font-bold inline-block">
+            <span className="text-xs uppercase pill-peach px-3.5 py-1 rounded-full font-bold inline-block">
               Get Started
             </span>
 
             <h2 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight leading-tight">
               Your next launch could be the one <br />
-              <span className="font-serif italic font-normal text-[#f28c38]">they stop for.</span>
+              <span className="text-[#f28c38]">they stop for.</span>
             </h2>
 
             <p className="text-sm sm:text-base text-[#555555] font-light leading-relaxed">

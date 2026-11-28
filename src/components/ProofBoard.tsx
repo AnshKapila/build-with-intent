@@ -11,10 +11,10 @@ export const ProofBoard: React.FC = () => {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-16">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto">
-        <span className="text-xs font-mono uppercase text-[#1e3a29] tracking-widest font-semibold block mb-1">
+        <span className="text-xs font-sans uppercase text-[#1e3a29] tracking-widest font-semibold block mb-1">
           ✦ Verified Proof & Evidence
         </span>
-        <h1 className="text-3xl sm:text-5xl font-serif italic text-[#111111] tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
           Proof Board & <span className="text-[#f28c38]">Before/After</span>
         </h1>
         <p className="text-sm text-[#6f6f6f] mt-2 font-light">
@@ -29,7 +29,7 @@ export const ProofBoard: React.FC = () => {
             <h3 className="text-xl font-bold text-[#111111]">Visual Conversion Shift</h3>
             <p className="text-xs text-[#6f6f6f] mt-0.5 font-light">Drag slider to compare amateur DIY template vs. Intent Studios Conversion Redesign</p>
           </div>
-          <span className="text-xs font-mono pill-peach px-3 py-1 rounded-full font-semibold">
+          <span className="text-xs font-sans pill-peach px-3 py-1 rounded-full font-semibold">
             Interactive Slider
           </span>
         </div>
@@ -42,7 +42,7 @@ export const ProofBoard: React.FC = () => {
             alt="After Intent Studios" 
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute top-4 right-4 bg-white/95 text-[#1e3a29] text-[10px] font-mono uppercase font-bold px-3 py-1 rounded-full border border-[rgba(17,17,17,0.08)] shadow-lg">
+          <div className="absolute top-4 right-4 bg-white/95 text-[#1e3a29] text-[10px] font-sans uppercase font-bold px-3 py-1 rounded-full border border-[rgba(17,17,17,0.08)] shadow-lg">
             Intent Studios Redesign (After)
           </div>
 
@@ -57,7 +57,7 @@ export const ProofBoard: React.FC = () => {
               className="absolute inset-0 w-full h-full object-cover grayscale brightness-50"
               style={{ width: '100%', maxWidth: 'none' }}
             />
-            <div className="absolute top-4 left-4 bg-black/80 text-white text-[10px] font-mono uppercase font-bold px-3 py-1 rounded-full border border-white/20">
+            <div className="absolute top-4 left-4 bg-black/80 text-white text-[10px] font-sans uppercase font-bold px-3 py-1 rounded-full border border-white/20">
               DIY Cluttered Store (Before)
             </div>
           </div>
@@ -83,7 +83,7 @@ export const ProofBoard: React.FC = () => {
           />
         </div>
 
-        <p className="text-[11px] text-center text-[#888888] mt-3 font-mono">
+        <p className="text-[11px] text-center text-[#888888] mt-3 font-sans">
           Drag horizontally across the preview to inspect typographic and layout hierarchy upgrades.
         </p>
       </div>
@@ -98,7 +98,7 @@ export const ProofBoard: React.FC = () => {
               <div>
                 <div className="h-48 overflow-hidden relative">
                   <img src={cs.image} alt={cs.client} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-[10px] font-mono text-[#111111] px-2.5 py-0.5 rounded-full uppercase border border-[rgba(17,17,17,0.06)] font-semibold shadow-sm">
+                  <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-[10px] font-sans text-[#111111] px-2.5 py-0.5 rounded-full uppercase border border-[rgba(17,17,17,0.06)] font-semibold shadow-sm">
                     {cs.category}
                   </span>
                 </div>
@@ -107,7 +107,7 @@ export const ProofBoard: React.FC = () => {
                   <p className="text-xs text-[#555555] mt-1.5 leading-relaxed font-light">{cs.challenge}</p>
                   
                   <div className="mt-3 pt-3 border-t border-[rgba(17,17,17,0.06)]">
-                    <span className="text-[11px] font-mono text-[#1e3a29] font-bold block">{cs.outcome}</span>
+                    <span className="text-[11px] font-sans text-[#1e3a29] font-bold block">{cs.outcome}</span>
                   </div>
                 </div>
               </div>

@@ -33,7 +33,7 @@ export const Workspace: React.FC = () => {
       {/* Top Demo Simulation Switcher */}
       <div className="taffy-card p-4 flex flex-col sm:flex-row items-center justify-between gap-3 !rounded-2xl">
         <div className="flex items-center gap-2 text-xs">
-          <span className="font-mono text-[#f28c38] uppercase font-bold tracking-wider">Demo Time Machine:</span>
+          <span className="font-sans text-[#f28c38] uppercase font-bold tracking-wider">Demo Time Machine:</span>
           <span className="text-[#6f6f6f] font-light">Simulate client lifecycle progression</span>
         </div>
 
@@ -69,10 +69,10 @@ export const Workspace: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-mono uppercase pill-peach px-2.5 py-0.5 rounded-full font-bold">
+                <span className="text-[11px] font-sans uppercase pill-peach px-2.5 py-0.5 rounded-full font-bold">
                   Your Move
                 </span>
-                <span className="text-xs text-[#c96210] font-mono font-medium">Action Required to Unblock Production</span>
+                <span className="text-xs text-[#c96210] font-sans font-medium">Action Required to Unblock Production</span>
               </div>
               <h3 className="text-xl font-bold text-[#111111] mt-1">
                 Upload Primary Packaging Dielines for {projectDetails.brandName}
@@ -97,10 +97,10 @@ export const Workspace: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-mono uppercase pill-mint px-2.5 py-0.5 rounded-full font-bold">
+                <span className="text-[11px] font-sans uppercase pill-mint px-2.5 py-0.5 rounded-full font-bold">
                   Your Move: Approvals
                 </span>
-                <span className="text-xs text-[#1e3a29] font-mono font-medium">1 Milestone Awaiting Client Decision</span>
+                <span className="text-xs text-[#1e3a29] font-sans font-medium">1 Milestone Awaiting Client Decision</span>
               </div>
               <h3 className="text-xl font-bold text-[#111111] mt-1">
                 Brand Identity & Monocarton Packaging v1.2 Ready for Sign-off
@@ -190,10 +190,10 @@ export const Workspace: React.FC = () => {
                           <span className={`text-xs font-semibold block ${isDone ? 'line-through text-[#999]' : 'text-[#111111]'}`}>
                             {t.title}
                           </span>
-                          <span className="text-[10px] text-[#888888] font-mono">{t.category}</span>
+                          <span className="text-[10px] text-[#888888] font-sans">{t.category}</span>
                         </div>
                       </div>
-                      <span className={`text-[11px] font-mono ${isDone ? 'text-[#888]' : 'text-[#f28c38] font-semibold'}`}>
+                      <span className={`text-[11px] font-sans ${isDone ? 'text-[#888]' : 'text-[#f28c38] font-semibold'}`}>
                         {isDone ? 'Done' : t.due}
                       </span>
                     </div>
@@ -208,11 +208,11 @@ export const Workspace: React.FC = () => {
               <div className="space-y-3 text-xs">
                 <div className="border-l-2 border-[#3bb273] pl-3 py-1">
                   <span className="text-[#111111] font-semibold block">Ansh Kapila locked Brand Identity tokens</span>
-                  <span className="text-[11px] text-[#888888] font-mono">Yesterday at 4:32 PM</span>
+                  <span className="text-[11px] text-[#888888] font-sans">Yesterday at 4:32 PM</span>
                 </div>
                 <div className="border-l-2 border-[#f28c38] pl-3 py-1">
                   <span className="text-[#111111] font-semibold block">Uploaded Packaging Monocarton v1.2 proofs</span>
-                  <span className="text-[11px] text-[#888888] font-mono">Today at 11:15 AM</span>
+                  <span className="text-[11px] text-[#888888] font-sans">Today at 11:15 AM</span>
                 </div>
               </div>
             </div>
@@ -221,7 +221,7 @@ export const Workspace: React.FC = () => {
           {/* Project Summary Card (Right 1 column) */}
           <div className="space-y-4">
             <div className="taffy-card p-6 space-y-4">
-              <h4 className="text-xs font-bold text-[#111111] uppercase tracking-wider font-mono">
+              <h4 className="text-xs font-bold text-[#111111] uppercase tracking-wider font-sans">
                 Project Profile
               </h4>
               <div className="space-y-2 text-xs">
@@ -231,7 +231,7 @@ export const Workspace: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-[#888888] block text-[11px]">Target Launch Window</span>
-                  <span className="text-[#111111] font-semibold font-mono">{projectDetails.targetDays} Days Sprint</span>
+                  <span className="text-[#111111] font-semibold font-sans">{projectDetails.targetDays} Days Sprint</span>
                 </div>
                 <div>
                   <span className="text-[#888888] block text-[11px]">Studio Contact</span>
@@ -240,12 +240,12 @@ export const Workspace: React.FC = () => {
               </div>
 
               <div className="pt-3 border-t border-[rgba(17,17,17,0.06)]">
-                <span className="text-[11px] text-[#6f6f6f] block mb-2 uppercase font-mono tracking-wider font-semibold">Active Services:</span>
+                <span className="text-[11px] text-[#6f6f6f] block mb-2 uppercase font-sans tracking-wider font-semibold">Active Services:</span>
                 <div className="space-y-1.5 text-xs text-[#333333]">
                   {cart.map(c => (
                     <div key={c.service.id} className="flex justify-between items-center text-[11.5px]">
                       <span className="truncate pr-2">• {c.service.name}</span>
-                      <span className="text-[10px] font-mono pill-mint px-2 py-0.5 rounded-full font-bold">Active</span>
+                      <span className="text-[10px] font-sans pill-mint px-2 py-0.5 rounded-full font-bold">Active</span>
                     </div>
                   ))}
                 </div>
@@ -260,7 +260,7 @@ export const Workspace: React.FC = () => {
         <div className="taffy-card p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-[rgba(17,17,17,0.06)]">
             <div>
-              <span className="text-[11px] font-mono uppercase pill-peach px-2.5 py-0.5 rounded-full font-semibold">
+              <span className="text-[11px] font-sans uppercase pill-peach px-2.5 py-0.5 rounded-full font-semibold">
                 Milestone 1 Deliverable
               </span>
               <h2 className="text-2xl font-bold text-[#111111] mt-1">Brand Identity & Monocarton Packaging Proof (v1.2)</h2>
@@ -268,7 +268,7 @@ export const Workspace: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2">
-              <span className={`text-xs font-mono uppercase font-bold px-3 py-1 rounded-full ${
+              <span className={`text-xs font-sans uppercase font-bold px-3 py-1 rounded-full ${
                 approvalStatus === 'approved' ? 'pill-mint' :
                 approvalStatus === 'revision' ? 'pill-pink' :
                 'pill-peach'
@@ -285,8 +285,8 @@ export const Workspace: React.FC = () => {
                 <FileText className="w-8 h-8" />
               </div>
               <h4 className="font-serif italic text-2xl text-[#111111]">Aura Botanicals</h4>
-              <p className="text-xs font-mono text-[#6f6f6f] mt-1">Monocarton Dieline • Spot UV Foil Specification</p>
-              <span className="text-[10px] text-[#999] font-mono mt-3">PDF Vector Export • 300 DPI CMYK</span>
+              <p className="text-xs font-sans text-[#6f6f6f] mt-1">Monocarton Dieline • Spot UV Foil Specification</p>
+              <span className="text-[10px] text-[#999] font-sans mt-3">PDF Vector Export • 300 DPI CMYK</span>
             </div>
           </div>
 
@@ -310,7 +310,7 @@ export const Workspace: React.FC = () => {
             </div>
           ) : approvalStatus === 'revision' ? (
             <div className="bg-[#fde7ea]/40 border border-[#f8ccd3] rounded-2xl p-4 space-y-3">
-              <h4 className="text-xs font-bold text-[#6b2432] uppercase tracking-wider font-mono">
+              <h4 className="text-xs font-bold text-[#6b2432] uppercase tracking-wider font-sans">
                 Provide Revision Feedback (Round 1 of 2 Included):
               </h4>
               <textarea
@@ -350,7 +350,7 @@ export const Workspace: React.FC = () => {
                 <FileText className="w-5 h-5 text-[#f28c38]" />
                 <div>
                   <span className="text-xs font-semibold text-[#111111] block">Aura_Brand_Bible_v1.pdf</span>
-                  <span className="text-[10px] text-[#888888] font-mono">14.2 MB • Vector Guidelines</span>
+                  <span className="text-[10px] text-[#888888] font-sans">14.2 MB • Vector Guidelines</span>
                 </div>
               </div>
               <button className="text-[#888] hover:text-[#111111] p-1.5 rounded-full hover:bg-white transition shadow-sm" title="Download">
@@ -363,7 +363,7 @@ export const Workspace: React.FC = () => {
                 <FileText className="w-5 h-5 text-[#3bb273]" />
                 <div>
                   <span className="text-xs font-semibold text-[#111111] block">Monocarton_Print_Dieline.ai</span>
-                  <span className="text-[10px] text-[#888888] font-mono">32.8 MB • CMYK 300DPI</span>
+                  <span className="text-[10px] text-[#888888] font-sans">32.8 MB • CMYK 300DPI</span>
                 </div>
               </div>
               <button className="text-[#888] hover:text-[#111111] p-1.5 rounded-full hover:bg-white transition shadow-sm" title="Download">
@@ -388,7 +388,7 @@ export const Workspace: React.FC = () => {
             ].map((item, idx) => (
               <div key={idx} className="flex items-center justify-between p-4 bg-[#fafaf8] border border-[rgba(17,17,17,0.06)] rounded-2xl text-xs shadow-sm">
                 <span className="text-[#333333] font-medium">• {item.title}</span>
-                <span className="text-[11px] font-mono text-[#f28c38] font-bold">{item.status}</span>
+                <span className="text-[11px] font-sans text-[#f28c38] font-bold">{item.status}</span>
               </div>
             ))}
           </div>

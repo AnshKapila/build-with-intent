@@ -41,14 +41,14 @@ export const App: React.FC = () => {
             <div className="space-y-3 md:col-span-1">
               <div className="flex items-center gap-2">
                 <span className="font-bold text-[#111111] text-base tracking-tight">Intent Commerce</span>
-                <span className="text-[10px] font-mono uppercase pill-peach px-2 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] font-sans uppercase pill-peach px-2 py-0.5 rounded-full font-bold">
                   v2.0
                 </span>
               </div>
               <p className="text-xs text-[#555555] leading-relaxed font-light">
                 Productised brand architecture for ambitious D2C and modern consumer brands. Built for conversion clarity and zero scope surprises.
               </p>
-              <div className="flex items-center gap-2 text-[11px] text-[#1e3a29] font-mono font-medium">
+              <div className="flex items-center gap-2 text-[11px] text-[#1e3a29] font-sans font-medium">
                 <span className="w-2 h-2 rounded-full bg-[#3bb273]"></span>
                 Accepting Q1 Cohort Sprints
               </div>
@@ -56,7 +56,7 @@ export const App: React.FC = () => {
 
             {/* Col 2: E-Commerce Navigation */}
             <div>
-              <span className="font-mono text-[11px] text-[#111111] uppercase tracking-wider font-bold block mb-3">
+              <span className="font-sans text-[11px] text-[#111111] uppercase tracking-wider font-bold block mb-3">
                 Storefront
               </span>
               <ul className="space-y-2 text-xs">
@@ -69,7 +69,7 @@ export const App: React.FC = () => {
 
             {/* Col 3: Client Hub & Trust */}
             <div>
-              <span className="font-mono text-[11px] text-[#111111] uppercase tracking-wider font-bold block mb-3">
+              <span className="font-sans text-[11px] text-[#111111] uppercase tracking-wider font-bold block mb-3">
                 Client Workspace
               </span>
               <ul className="space-y-2 text-xs">
@@ -82,7 +82,7 @@ export const App: React.FC = () => {
 
             {/* Col 4: Direct Inquiries */}
             <div>
-              <span className="font-mono text-[11px] text-[#111111] uppercase tracking-wider font-bold block mb-3">
+              <span className="font-sans text-[11px] text-[#111111] uppercase tracking-wider font-bold block mb-3">
                 Direct Sprint Inquiry
               </span>
               <p className="text-xs text-[#555555] mb-3 leading-relaxed font-light">
@@ -103,7 +103,7 @@ export const App: React.FC = () => {
           {/* Bottom Copyright */}
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-[11px] text-[#888888]">
             <p>© 2026 Intent Studios & Build with Intent. All rights reserved.</p>
-            <p className="font-mono">Taffy Light Mode Architecture • Built with Zero Paid AI APIs</p>
+            <p className="font-sans">Taffy Light Mode Architecture • Built with Zero Paid AI APIs</p>
           </div>
         </div>
       </footer>

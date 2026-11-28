@@ -96,11 +96,11 @@ export const Navbar: React.FC = () => {
             aria-label="Open Cart Bag"
           >
             <ShoppingBag className="w-4 h-4 text-[#f28c38]" />
-            <span className="hidden md:inline font-mono text-[11px] font-semibold">
+            <span className="hidden md:inline font-sans text-[11px] font-semibold">
               {itemCount === 0 ? 'Bag' : `₹${(total.min / 1000).toFixed(0)}k–${(total.max / 1000).toFixed(0)}k`}
             </span>
             {itemCount > 0 && (
-              <span className="bg-[#111111] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center font-mono">
+              <span className="bg-[#111111] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center font-sans">
                 {itemCount}
               </span>
             )}

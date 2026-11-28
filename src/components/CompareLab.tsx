@@ -99,10 +99,10 @@ export const CompareLab: React.FC = () => {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-12">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto">
-        <span className="text-xs font-mono uppercase text-[#f28c38] tracking-widest font-semibold block mb-1">
+        <span className="text-xs font-sans uppercase text-[#f28c38] tracking-widest font-semibold block mb-1">
           ✦ Transparent Package Architecture
         </span>
-        <h1 className="text-3xl sm:text-5xl font-serif italic text-[#111111] tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
           Compare Launch Packages
         </h1>
         <p className="text-sm text-[#6f6f6f] mt-2 font-light">
@@ -122,25 +122,25 @@ export const CompareLab: React.FC = () => {
             }`}
           >
             {t.badge && (
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 taffy-btn-dark text-[10px] font-bold font-mono uppercase px-4 py-1 shadow-md">
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 taffy-btn-dark text-[10px] font-bold font-sans uppercase px-4 py-1 shadow-md">
                 {t.badge}
               </span>
             )}
 
             <div>
-              <div className="flex items-center justify-between text-xs font-mono text-[#6f6f6f] mb-2">
+              <div className="flex items-center justify-between text-xs font-sans text-[#6f6f6f] mb-2">
                 <span className="uppercase text-[#f28c38] font-semibold">{t.turnaround} Sprint</span>
                 <span className="text-[#1e3a29] font-medium">Fixed Scope</span>
               </div>
 
               <h3 className="text-2xl font-bold text-[#111111]">{t.name}</h3>
-              <p className="text-sm font-mono text-[#f28c38] font-bold mt-1">{t.price}</p>
+              <p className="text-sm font-sans text-[#f28c38] font-bold mt-1">{t.price}</p>
               <p className="text-xs text-[#555555] mt-3 leading-relaxed font-light">{t.tagline}</p>
 
               {/* Included Services Tags */}
               <div className="mt-4 pt-3 border-t border-[rgba(17,17,17,0.06)] flex flex-wrap gap-1.5">
                 {t.services.map((srv, idx) => (
-                  <span key={idx} className="text-[10px] font-mono bg-[#f4f3f0] text-[#111111] border border-[rgba(17,17,17,0.06)] px-2.5 py-0.5 rounded-full font-medium">
+                  <span key={idx} className="text-[10px] font-sans bg-[#f4f3f0] text-[#111111] border border-[rgba(17,17,17,0.06)] px-2.5 py-0.5 rounded-full font-medium">
                     {srv}
                   </span>
                 ))}

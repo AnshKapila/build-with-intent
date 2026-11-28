@@ -58,11 +58,11 @@ export const Diagnostic: React.FC = () => {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
       {/* Header */}
       <div className="text-center mb-10">
-        <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase pill-peach px-3.5 py-1 rounded-full mb-3 font-semibold">
+        <div className="inline-flex items-center gap-1.5 text-xs font-sans uppercase pill-peach px-3.5 py-1 rounded-full mb-3 font-semibold">
           <Compass className="w-3.5 h-3.5 text-[#f28c38]" />
           D2C Launch Diagnostic & Profile Scanner
         </div>
-        <h1 className="text-3xl sm:text-5xl font-serif italic text-[#111111] tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
           Where Is Your Brand <span className="text-[#f28c38]">Leaking Orders?</span>
         </h1>
         <p className="text-sm text-[#555555] mt-2 max-w-xl mx-auto font-light leading-relaxed">
@@ -73,7 +73,7 @@ export const Diagnostic: React.FC = () => {
       {!showRoadmap ? (
         <div className="space-y-6">
           {/* Diagnostic Progress Stepper */}
-          <div className="taffy-card p-4 flex items-center justify-between text-xs font-mono text-[#6f6f6f]">
+          <div className="taffy-card p-4 flex items-center justify-between text-xs font-sans text-[#6f6f6f]">
             <span className="text-[#111111] font-semibold">
               Category {currentStepIndex + 1} of {DIAGNOSTIC_QUESTIONS.length}: <span className="text-[#f28c38] uppercase font-bold">{currentQ.category}</span>
             </span>
@@ -116,7 +116,7 @@ export const Diagnostic: React.FC = () => {
                       <span className={`text-sm font-semibold block ${isSelected ? 'text-[#111111]' : 'text-[#333333]'}`}>
                         {opt.label}
                       </span>
-                      {opt.hint && <span className="text-xs text-[#888888] mt-0.5 block font-mono">{opt.hint}</span>}
+                      {opt.hint && <span className="text-xs text-[#888888] mt-0.5 block font-sans">{opt.hint}</span>}
                     </div>
                     <div className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
                       isSelected ? 'bg-[#f28c38] border-[#f28c38] text-white font-bold' : 'border-[#ccc]'
@@ -132,10 +132,10 @@ export const Diagnostic: React.FC = () => {
             {currentStepIndex === 0 && (
               <div className="mt-8 pt-6 border-t border-[rgba(17,17,17,0.06)]">
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-bold text-[#111111] uppercase tracking-wider font-mono">
+                  <label className="text-xs font-bold text-[#111111] uppercase tracking-wider font-sans">
                     Audit Instagram Bio & DM Leaks
                   </label>
-                  <span className="text-[10px] text-[#1e3a29] font-mono pill-mint px-2 py-0.5 rounded-full font-bold">In-Browser Terminal</span>
+                  <span className="text-[10px] text-[#1e3a29] font-sans pill-mint px-2 py-0.5 rounded-full font-bold">In-Browser Terminal</span>
                 </div>
                 
                 <div className="flex gap-2">
@@ -158,7 +158,7 @@ export const Diagnostic: React.FC = () => {
 
                 {/* Terminal Output */}
                 {(isScanning || scanLogs.length > 0) && (
-                  <div className="mt-3 bg-[#111114] border border-[#222228] rounded-2xl p-4 font-mono text-xs text-[#3bb273] space-y-1 shadow-md">
+                  <div className="mt-3 bg-[#111114] border border-[#222228] rounded-2xl p-4 font-sans text-xs text-[#3bb273] space-y-1 shadow-md">
                     {scanLogs.map((log, idx) => (
                       <div key={idx} className="leading-relaxed">
                         {log}
@@ -209,10 +209,10 @@ export const Diagnostic: React.FC = () => {
           <div className="taffy-card p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-[rgba(17,17,17,0.06)]">
               <div>
-                <span className="text-[11px] font-mono uppercase pill-mint px-2.5 py-0.5 rounded-full font-semibold">
+                <span className="text-[11px] font-sans uppercase pill-mint px-2.5 py-0.5 rounded-full font-semibold">
                   Diagnostic Verified
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-serif italic text-[#111111] mt-1.5">Your 3-Phase D2C Launch Roadmap</h2>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111] mt-1.5">Your 3-Phase D2C Launch Roadmap</h2>
                 <p className="text-xs text-[#6f6f6f] mt-0.5 font-light">Deterministic sequencing based on your channel friction and brand maturity.</p>
               </div>
 
@@ -248,7 +248,7 @@ export const Diagnostic: React.FC = () => {
 
                 return (
                   <div key={phaseNum} className="border border-[rgba(17,17,17,0.07)] bg-[#fafaf8] rounded-2xl p-5 shadow-sm">
-                    <h3 className="text-sm font-bold text-[#111111] font-mono uppercase tracking-wider mb-3 flex items-center justify-between">
+                    <h3 className="text-sm font-bold text-[#111111] font-sans uppercase tracking-wider mb-3 flex items-center justify-between">
                       <span>{phaseTitles[phaseNum]}</span>
                       <span className="text-[10px] text-[#1e3a29] pill-mint px-2.5 py-0.5 rounded-full font-semibold">Sprint {phaseNum}</span>
                     </h3>
@@ -268,7 +268,7 @@ export const Diagnostic: React.FC = () => {
                             >
                               <div className="space-y-1">
                                 <div className="flex items-center gap-2">
-                                  <span className={`text-[10px] font-mono uppercase font-bold px-2.5 py-0.5 rounded-full ${
+                                  <span className={`text-[10px] font-sans uppercase font-bold px-2.5 py-0.5 rounded-full ${
                                     rec.tier === 'BUY_NOW' ? 'pill-mint' :
                                     rec.tier === 'BUY_LATER' ? 'pill-peach' :
                                     'bg-[#e8e6e2] text-[#6f6f6f]'
@@ -281,8 +281,8 @@ export const Diagnostic: React.FC = () => {
                               </div>
 
                               <div className="text-right shrink-0">
-                                <span className="font-mono text-xs text-[#f28c38] font-bold block">{s.priceRange}</span>
-                                <span className="text-[11px] text-[#888888] font-mono">{s.turnaround}</span>
+                                <span className="font-sans text-xs text-[#f28c38] font-bold block">{s.priceRange}</span>
+                                <span className="text-[11px] text-[#888888] font-sans">{s.turnaround}</span>
                               </div>
                             </div>
                           );

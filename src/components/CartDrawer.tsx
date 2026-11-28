@@ -62,7 +62,7 @@ export const CartDrawer: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="font-bold text-base text-[#111111] tracking-tight">Your Launch Bag</h3>
-                <span className="text-[11px] font-mono pill-mint px-2.5 py-0.5 rounded-full font-semibold">
+                <span className="text-[11px] font-sans pill-mint px-2.5 py-0.5 rounded-full font-semibold">
                   {cart.length} Services
                 </span>
               </div>
@@ -114,11 +114,11 @@ export const CartDrawer: React.FC = () => {
                 <div key={service.id} className="bg-[#fafaf8] border border-[rgba(17,17,17,0.07)] rounded-2xl p-4 transition hover:border-[rgba(17,17,17,0.15)] shadow-sm">
                   <div className="flex justify-between items-start">
                     <div>
-                      <span className="text-[10px] font-mono uppercase pill-mint px-2 py-0.5 rounded-full font-semibold">
+                      <span className="text-[10px] font-sans uppercase pill-mint px-2 py-0.5 rounded-full font-semibold">
                         {service.category} • {service.turnaround}
                       </span>
                       <h4 className="font-bold text-sm text-[#111111] mt-1.5">{service.name}</h4>
-                      <p className="text-xs font-mono text-[#f28c38] font-bold mt-0.5">{service.priceRange}</p>
+                      <p className="text-xs font-sans text-[#f28c38] font-bold mt-0.5">{service.priceRange}</p>
                     </div>
                     <button
                       onClick={() => removeFromCart(service.id)}
@@ -132,7 +132,7 @@ export const CartDrawer: React.FC = () => {
                   {/* Addons Section */}
                   {service.addons.length > 0 && (
                     <div className="mt-3 pt-3 border-t border-[rgba(17,17,17,0.06)]">
-                      <span className="text-[10px] font-mono font-semibold text-[#888888] block mb-2 uppercase tracking-wider">
+                      <span className="text-[10px] font-sans font-semibold text-[#888888] block mb-2 uppercase tracking-wider">
                         Available Add-ons:
                       </span>
                       <div className="space-y-1.5">
@@ -156,7 +156,7 @@ export const CartDrawer: React.FC = () => {
                                 </div>
                                 <span className={isChecked ? 'text-[#111111] font-medium' : 'text-[#555]'}>{addon.name}</span>
                               </div>
-                              <span className="font-mono text-[11px] text-[#f28c38] font-semibold shrink-0">
+                              <span className="font-sans text-[11px] text-[#f28c38] font-semibold shrink-0">
                                 +₹{addon.price.toLocaleString()}
                               </span>
                             </div>
@@ -176,14 +176,14 @@ export const CartDrawer: React.FC = () => {
               <div className="space-y-1.5">
                 <div className="flex justify-between items-center text-xs text-[#6f6f6f]">
                   <span>Total Scope Estimate:</span>
-                  <span className="text-[#111111] font-mono font-semibold">
+                  <span className="text-[#111111] font-sans font-semibold">
                     ₹{total.min.toLocaleString()} – ₹{total.max.toLocaleString()}
                   </span>
                 </div>
                 {addonTotal > 0 && (
                   <div className="flex justify-between items-center text-xs text-[#6f6f6f]">
                     <span>Selected Add-ons:</span>
-                    <span className="text-[#1e3a29] font-mono font-semibold">
+                    <span className="text-[#1e3a29] font-sans font-semibold">
                       +₹{addonTotal.toLocaleString()}
                     </span>
                   </div>
@@ -194,7 +194,7 @@ export const CartDrawer: React.FC = () => {
                     <span className="text-[10px] text-[#888]">Locked Scope • No Hourly Surprise</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-lg font-mono font-bold text-[#f28c38]">
+                    <span className="text-lg font-sans font-bold text-[#f28c38]">
                       ₹{total.min.toLocaleString()} – ₹{total.max.toLocaleString()}
                     </span>
                   </div>

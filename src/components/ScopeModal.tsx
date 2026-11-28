@@ -31,16 +31,16 @@ export const ScopeModal: React.FC = () => {
         {/* Header */}
         <div className="mb-6">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-[11px] font-mono uppercase pill-peach px-3 py-0.5 rounded-full font-semibold">
+            <span className="text-[11px] font-sans uppercase pill-peach px-3 py-0.5 rounded-full font-semibold">
               Locked Scope Contract
             </span>
-            <span className="text-xs text-[#6f6f6f] flex items-center gap-1 font-mono">
+            <span className="text-xs text-[#6f6f6f] flex items-center gap-1 font-sans">
               <Clock className="w-3.5 h-3.5 text-[#f28c38]" />
               {s.turnaround}
             </span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">{s.name}</h2>
-          <p className="text-sm font-mono text-[#f28c38] font-bold mt-1">{s.priceRange} (Indicative)</p>
+          <p className="text-sm font-sans text-[#f28c38] font-bold mt-1">{s.priceRange} (Indicative)</p>
           <p className="text-xs text-[#555555] mt-2.5 leading-relaxed font-light">{s.businessOutcome}</p>
         </div>
 
@@ -48,7 +48,7 @@ export const ScopeModal: React.FC = () => {
         <div className="grid sm:grid-cols-2 gap-4 mb-6">
           {/* Included in Taffy Mint */}
           <div className="bg-[#cfe8da]/40 border border-[#b8dcce] rounded-2xl p-5">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#1e3a29] uppercase tracking-wider mb-3 font-mono">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#1e3a29] uppercase tracking-wider mb-3 font-sans">
               <Check className="w-4 h-4 stroke-[2.5]" />
               Explicitly Included
             </div>
@@ -64,7 +64,7 @@ export const ScopeModal: React.FC = () => {
 
           {/* Excluded in Taffy Pink */}
           <div className="bg-[#fde7ea]/50 border border-[#f8ccd3] rounded-2xl p-5">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#6b2432] uppercase tracking-wider mb-3 font-mono">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#6b2432] uppercase tracking-wider mb-3 font-sans">
               <ShieldAlert className="w-4 h-4 stroke-[2.5]" />
               Explicitly Excluded
             </div>
@@ -86,12 +86,12 @@ export const ScopeModal: React.FC = () => {
               <UserCheck className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] text-[#888888] block uppercase font-mono tracking-wider">Lead Specialist</span>
+              <span className="text-[10px] text-[#888888] block uppercase font-sans tracking-wider">Lead Specialist</span>
               <span className="text-xs font-semibold text-[#111111]">{s.leadSpecialist}</span>
             </div>
           </div>
           <div className="text-left sm:text-right">
-            <span className="text-[10px] text-[#888888] block uppercase font-mono tracking-wider">Revision Protocol</span>
+            <span className="text-[10px] text-[#888888] block uppercase font-sans tracking-wider">Revision Protocol</span>
             <span className="text-xs font-semibold text-[#1e3a29]">2 Structured Rounds Included</span>
           </div>
         </div>
