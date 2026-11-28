@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CASE_STUDIES } from '../data/catalog';
-import { ExternalLink, Sparkles, CheckCircle, ArrowRight } from 'lucide-react';
+import { ExternalLink, Sparkles, CheckCircle, ArrowRight, Star } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export const ProofBoard: React.FC = () => {
@@ -11,38 +11,38 @@ export const ProofBoard: React.FC = () => {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-16">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto">
-        <span className="text-[11px] font-mono uppercase text-[#F24E1E] tracking-widest font-semibold block mb-1">
-          Verified Evidence
+        <span className="text-xs font-mono uppercase text-[#b5d49a] tracking-widest font-semibold block mb-1">
+          ✦ Verified Proof & Evidence
         </span>
         <h1 className="text-3xl sm:text-5xl font-serif italic text-white tracking-tight">
-          Proof Board & Before/After
+          Proof Board & <span className="text-[#f28c38]">Before/After</span>
         </h1>
-        <p className="text-sm text-[#888] mt-2">
+        <p className="text-sm text-[#8a8a92] mt-2 font-light">
           We don’t pitch awards or fake mockups. Explore real brand transformations engineered for conversion clarity.
         </p>
       </div>
 
       {/* INTERACTIVE BEFORE/AFTER SLIDER */}
-      <div className="bg-[#141414] border border-[#282828] rounded-2xl p-6 sm:p-8">
+      <div className="bg-[#141417] border border-[#25252e] rounded-3xl p-6 sm:p-8 shadow-xl">
         <div className="flex justify-between items-baseline mb-4">
           <div>
             <h3 className="text-xl font-bold text-white">Visual Conversion Shift</h3>
-            <p className="text-xs text-[#888]">Drag slider to compare amateur DIY template vs. Intent Studios Conversion Redesign</p>
+            <p className="text-xs text-[#8a8a92] mt-0.5 font-light">Drag slider to compare amateur DIY template vs. Intent Studios Conversion Redesign</p>
           </div>
-          <span className="text-xs font-mono text-[#F24E1E] bg-[#F24E1E]/15 border border-[#F24E1E]/30 px-2 py-0.5 rounded">
-            Interactive
+          <span className="text-xs font-mono text-[#f28c38] bg-[#291e16] border border-[#4a3022] px-3 py-1 rounded-full font-semibold">
+            Interactive Slider
           </span>
         </div>
 
         {/* Visual Slider Container */}
-        <div className="relative h-64 sm:h-96 rounded-xl overflow-hidden border border-[#333] select-none bg-black">
+        <div className="relative h-64 sm:h-96 rounded-2xl overflow-hidden border border-[#2e2e38] select-none bg-black">
           {/* AFTER (Full image underneath) */}
           <img 
             src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=1200&q=80" 
             alt="After Intent Studios" 
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute top-4 right-4 bg-[#22c55e] text-black text-[10px] font-mono uppercase font-bold px-2 py-0.5 rounded shadow">
+          <div className="absolute top-4 right-4 bg-[#19261a] text-[#b5d49a] text-[10px] font-mono uppercase font-bold px-3 py-1 rounded-full border border-[#2d442e] shadow-lg">
             Intent Studios Redesign (After)
           </div>
 
@@ -57,17 +57,17 @@ export const ProofBoard: React.FC = () => {
               className="absolute inset-0 w-full h-full object-cover grayscale brightness-50"
               style={{ width: '100%', maxWidth: 'none' }}
             />
-            <div className="absolute top-4 left-4 bg-black/80 text-white text-[10px] font-mono uppercase font-bold px-2 py-0.5 rounded border border-[#444]">
+            <div className="absolute top-4 left-4 bg-black/80 text-[#ffa2b4] text-[10px] font-mono uppercase font-bold px-3 py-1 rounded-full border border-[#4e2537]">
               DIY Cluttered Store (Before)
             </div>
           </div>
 
           {/* Divider Line */}
           <div 
-            className="absolute top-0 bottom-0 w-0.5 bg-white shadow-xl cursor-ew-resize flex items-center justify-center"
+            className="absolute top-0 bottom-0 w-0.5 bg-[#f28c38] shadow-xl cursor-ew-resize flex items-center justify-center"
             style={{ left: `${sliderPosition}%` }}
           >
-            <div className="w-6 h-6 rounded-full bg-white text-black text-[10px] font-bold flex items-center justify-center shadow-lg">
+            <div className="w-7 h-7 rounded-full bg-[#f28c38] text-black text-xs font-bold flex items-center justify-center shadow-lg">
               ↔
             </div>
           </div>
@@ -83,7 +83,7 @@ export const ProofBoard: React.FC = () => {
           />
         </div>
 
-        <p className="text-[11px] text-center text-[#777] mt-3">
+        <p className="text-[11px] text-center text-[#71717a] mt-3 font-mono">
           Drag horizontally across the preview to inspect typographic and layout hierarchy upgrades.
         </p>
       </div>
@@ -94,44 +94,36 @@ export const ProofBoard: React.FC = () => {
 
         <div className="grid md:grid-cols-3 gap-6">
           {CASE_STUDIES.map(cs => (
-            <div key={cs.id} className="bg-[#141414] border border-[#282828] rounded-xl overflow-hidden flex flex-col justify-between">
+            <div key={cs.id} className="bg-[#141417] border border-[#25252e] rounded-3xl overflow-hidden flex flex-col justify-between taffy-card-hover">
               <div>
-                <div className="h-44 overflow-hidden relative">
-                  <img src={cs.image} alt={cs.client} className="w-full h-full object-cover" />
-                  <span className="absolute top-2.5 left-2.5 bg-black/80 backdrop-blur-md text-[10px] font-mono text-white px-2 py-0.5 rounded uppercase">
+                <div className="h-48 overflow-hidden relative">
+                  <img src={cs.image} alt={cs.client} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <span className="absolute top-3 left-3 bg-[#111]/85 backdrop-blur-md text-[10px] font-mono text-white px-2.5 py-0.5 rounded-full uppercase border border-[#333]">
                     {cs.category}
                   </span>
                 </div>
                 <div className="p-5">
-                  <h4 className="text-lg font-bold text-white">{cs.client}</h4>
-                  <p className="text-xs text-[#999] mt-1.5 leading-relaxed">{cs.challenge}</p>
+                  <h4 className="font-bold text-lg text-white">{cs.client}</h4>
+                  <p className="text-xs text-[#8a8a92] mt-1.5 leading-relaxed font-light">{cs.challenge}</p>
                   
-                  <div className="mt-4 pt-3 border-t border-[#222]">
-                    <span className="text-[11px] text-[#777] uppercase font-mono block">Delivered Solution:</span>
-                    <p className="text-xs text-[#ccc] mt-0.5">{cs.delivered}</p>
+                  <div className="mt-3 pt-3 border-t border-[#22222a]">
+                    <span className="text-[11px] font-mono text-[#b5d49a] font-bold block">{cs.outcome}</span>
                   </div>
                 </div>
               </div>
 
               <div className="p-5 pt-0">
-                <div className="bg-[#1c1c1c] border border-[#2c2c2c] rounded-lg p-3 text-center">
-                  <span className="font-mono text-xs text-[#22c55e] font-semibold block">{cs.outcome}</span>
-                </div>
+                <button
+                  onClick={() => setActiveTab('diagnostic')}
+                  className="w-full py-2.5 rounded-full text-xs font-semibold bg-[#1a1a20] hover:bg-[#252530] text-[#d4d4d8] border border-[#2e2e38] transition flex items-center justify-center gap-1"
+                >
+                  <span>Build Similar Plan</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
               </div>
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Bottom CTA */}
-      <div className="text-center pt-6">
-        <button
-          onClick={() => setActiveTab('diagnostic')}
-          className="inline-flex items-center gap-2 bg-[#F24E1E] hover:bg-[#FF6E42] text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition shadow-lg shadow-[#F24E1E]/20"
-        >
-          <span>Audit Your Brand & Launch Like This</span>
-          <ArrowRight className="w-4 h-4" />
-        </button>
       </div>
     </div>
   );

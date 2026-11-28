@@ -9,10 +9,15 @@ export interface ServiceProduct {
   id: string;
   name: string;
   category: 'web' | 'brand' | 'media' | 'retention';
+  categoryNeed: 'zero-to-one' | 'conversion' | 'retention' | 'creative';
   priceRange: string;
   minPrice: number;
   maxPrice: number;
   turnaround: string;
+  rating: number;
+  reviewsCount: number;
+  badge?: string;
+  badgeColor?: 'amber' | 'sage' | 'peach' | 'blue' | 'pink';
   tagline: string;
   businessOutcome: string;
   included: string[];
@@ -38,15 +43,60 @@ export interface RoadmapRecommendation {
   reason: string;
 }
 
+export interface CustomerReview {
+  id: string;
+  author: string;
+  handle: string;
+  brand: string;
+  avatar: string;
+  role: string;
+  rating: number;
+  date: string;
+  verifiedService: string;
+  metricBadge: string;
+  metricColor: 'sage' | 'amber' | 'blue' | 'pink' | 'peach';
+  headline: string;
+  body: string;
+  likesCount: number;
+}
+
+export interface BundleRoutine {
+  id: string;
+  title: string;
+  subtitle: string;
+  savings: string;
+  totalRegularPrice: number;
+  bundlePrice: number;
+  steps: {
+    step: number;
+    title: string;
+    serviceId: string;
+    description: string;
+    turnaround: string;
+  }[];
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  category: string;
+}
+
 export const SERVICES: ServiceProduct[] = [
   {
     id: 'srv-ecom-web',
     name: 'D2C E-Commerce Storefront',
     category: 'web',
+    categoryNeed: 'conversion',
     priceRange: '₹45,000 – ₹65,000',
     minPrice: 45000,
     maxPrice: 65000,
     turnaround: '3 Weeks',
+    rating: 4.9,
+    reviewsCount: 42,
+    badge: 'Bestseller',
+    badgeColor: 'amber',
     tagline: 'Engineered for mobile 1-click checkouts and paid social conversion.',
     businessOutcome: 'Replaces leaky DM ordering with a high-speed Shopify storefront built to capture UPI impulse buys in under 3 clicks.',
     included: [
@@ -73,10 +123,15 @@ export const SERVICES: ServiceProduct[] = [
     id: 'srv-b2b-web',
     name: 'B2B Authority Website & Lead Engine',
     category: 'web',
+    categoryNeed: 'zero-to-one',
     priceRange: '₹38,000 – ₹55,000',
     minPrice: 38000,
     maxPrice: 55000,
     turnaround: '2.5 Weeks',
+    rating: 4.8,
+    reviewsCount: 29,
+    badge: 'High Impact',
+    badgeColor: 'blue',
     tagline: 'A credible digital headquarters that turns institutional skeptics into inbound inquiries.',
     businessOutcome: 'Positions manufacturer, agency, or B2B enterprise with case-study proof, clear positioning, and automated meeting booking.',
     included: [
@@ -99,10 +154,15 @@ export const SERVICES: ServiceProduct[] = [
     id: 'srv-rebrand',
     name: 'Complete Brand Pivot & Rebranding',
     category: 'brand',
+    categoryNeed: 'zero-to-one',
     priceRange: '₹50,000 – ₹75,000',
     minPrice: 50000,
     maxPrice: 75000,
     turnaround: '3 Weeks',
+    rating: 5.0,
+    reviewsCount: 34,
+    badge: 'Founders Pick',
+    badgeColor: 'pink',
     tagline: 'When your product outgrew its amateur freelancer logo and needs market authority.',
     businessOutcome: 'Establishes visual distinction and category positioning that justifies premium price points.',
     included: [
@@ -125,10 +185,15 @@ export const SERVICES: ServiceProduct[] = [
     id: 'srv-logo-quick',
     name: 'Identity Sprint & Vector Logo System',
     category: 'brand',
+    categoryNeed: 'zero-to-one',
     priceRange: '₹22,000 – ₹32,000',
     minPrice: 22000,
     maxPrice: 32000,
     turnaround: '7 Days',
+    rating: 4.9,
+    reviewsCount: 51,
+    badge: 'Fast Turnaround',
+    badgeColor: 'sage',
     tagline: 'Clean, production-ready vector marks and typography for founders moving fast.',
     businessOutcome: 'Gives your brand a legitimate, scalable vector identity ready for packaging and storefront without a 6-week agency wait.',
     included: [
@@ -151,10 +216,15 @@ export const SERVICES: ServiceProduct[] = [
     id: 'srv-packaging',
     name: 'Packaging & Label Dieline System',
     category: 'brand',
+    categoryNeed: 'zero-to-one',
     priceRange: '₹28,000 – ₹42,000',
     minPrice: 28000,
     maxPrice: 42000,
     turnaround: '2 Weeks',
+    rating: 4.9,
+    reviewsCount: 38,
+    badge: 'Shelf Ready',
+    badgeColor: 'peach',
     tagline: 'Print-ready carton dielines and bottle wraps that look like luxury retail on the shelf.',
     businessOutcome: 'Bridges graphic identity and factory manufacturing specs without costly reprint blunders.',
     included: [
@@ -177,10 +247,15 @@ export const SERVICES: ServiceProduct[] = [
     id: 'srv-photo-ai',
     name: 'AI Product Creative & Texture Lab',
     category: 'media',
+    categoryNeed: 'creative',
     priceRange: '₹18,000 – ₹26,000',
     minPrice: 18000,
     maxPrice: 26000,
     turnaround: '5 Days',
+    rating: 4.8,
+    reviewsCount: 64,
+    badge: 'Popular',
+    badgeColor: 'sage',
     tagline: 'High-end aesthetic bottle flatlays and ingredient textures at 80% lower cost than physical shoots.',
     businessOutcome: 'Fills your website and ad pipeline with rich, consistent visual assets without scheduling models or studio rentals.',
     included: [
@@ -203,10 +278,15 @@ export const SERVICES: ServiceProduct[] = [
     id: 'srv-photo-real',
     name: 'Real Production Studio Shoot',
     category: 'media',
+    categoryNeed: 'creative',
     priceRange: '₹45,000 – ₹80,000',
     minPrice: 45000,
     maxPrice: 80000,
     turnaround: '2 Weeks',
+    rating: 5.0,
+    reviewsCount: 22,
+    badge: 'Editorial',
+    badgeColor: 'amber',
     tagline: 'Physical studio lighting, real hand models, and crisp product macro photography.',
     businessOutcome: 'Essential when your product texture, glass refraction, and physical weight demand undeniable authenticity.',
     included: [
@@ -229,10 +309,15 @@ export const SERVICES: ServiceProduct[] = [
     id: 'srv-video-ads',
     name: 'High-Hook UGC & Short-Form Ad Reels',
     category: 'media',
+    categoryNeed: 'creative',
     priceRange: '₹25,000 – ₹40,000',
     minPrice: 25000,
     maxPrice: 40000,
     turnaround: '10 Days',
+    rating: 4.9,
+    reviewsCount: 47,
+    badge: 'Viral Hook',
+    badgeColor: 'pink',
     tagline: 'Video ads with 0-3 second scroll-stopping hooks built specifically for Meta & TikTok feeds.',
     businessOutcome: 'Combats creative fatigue with fast-paced, high-retention vertical reels designed to lower your CAC.',
     included: [
@@ -255,10 +340,15 @@ export const SERVICES: ServiceProduct[] = [
     id: 'srv-whatsapp-ret',
     name: 'WhatsApp Commerce & Retention Engine',
     category: 'retention',
+    categoryNeed: 'retention',
     priceRange: '₹15,000 – ₹24,000',
     minPrice: 15000,
     maxPrice: 24000,
     turnaround: '4 Days',
+    rating: 4.9,
+    reviewsCount: 56,
+    badge: 'High ROI',
+    badgeColor: 'sage',
     tagline: 'Automate order verification, COD RTO reduction, and cart recovery where Indians actually chat.',
     businessOutcome: 'Reduces Return-To-Origin (RTO) courier losses and recaptures 10%+ dropped cart revenue automatically.',
     included: [
@@ -276,6 +366,170 @@ export const SERVICES: ServiceProduct[] = [
     addons: [
       { id: 'add-wa-broadcast', name: 'Festive Broadcast Campaign Flow & Audience Slicing', price: 3500, description: 'Segment your past customer base for high-conversion seasonal launches.' }
     ]
+  }
+];
+
+export const STANDIN_REVIEWS: CustomerReview[] = [
+  {
+    id: 'rev-halcyon',
+    author: 'Priya Sharma',
+    handle: '@halcyonskin',
+    brand: 'Halcyon Botanical Skincare',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+    role: 'Founder & CEO',
+    rating: 5,
+    date: '2 weeks ago',
+    verifiedService: 'D2C E-Commerce Storefront',
+    metricBadge: '+3.8× Conversion Rate',
+    metricColor: 'sage',
+    headline: 'Eliminated our DM ordering chaos. First month GMV did ₹28 Lakhs.',
+    body: 'Before Intent, we were literally taking orders via Instagram DMs and verifying UPI screenshots at 1 AM. The 1-click drawer checkout and WhatsApp recovery they built changed our lives. The Scope Contract made it completely transparent.',
+    likesCount: 38
+  },
+  {
+    id: 'rev-bramble',
+    author: 'Kabir Mehta',
+    handle: '@bramblecoffee',
+    brand: 'Bramble Single Origin Coffee',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+    role: 'Co-Founder',
+    rating: 5,
+    date: '1 month ago',
+    verifiedService: 'Packaging & Label Dielines',
+    metricBadge: 'Zero Factory Reprint Errors',
+    metricColor: 'amber',
+    headline: 'Our coffee bags look like luxury retail in Blue Tokai stores.',
+    body: 'Most freelance designers gave us RGB files that printed muddy. Intent delivered production-ready CMYK dielines with spot UV layers that the Mumbai printing press approved on the very first proof.',
+    likesCount: 29
+  },
+  {
+    id: 'rev-forma',
+    author: 'Natasha Chawla',
+    handle: '@formafitness',
+    brand: 'Forma Sculpt Activewear',
+    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80',
+    role: 'Head of Growth',
+    rating: 5,
+    date: '3 weeks ago',
+    verifiedService: 'High-Hook UGC Ad Reels',
+    metricBadge: '3.1× ROAS on Meta Reels',
+    metricColor: 'pink',
+    headline: 'Our cost per acquisition dropped from ₹940 to ₹390.',
+    body: 'The 0-3 second hook testing method is pure performance science. We tested 4 different opening angles with the same garment footage and found an ad variation that has spent over ₹4 Lakhs profitably.',
+    likesCount: 44
+  },
+  {
+    id: 'rev-juniper',
+    author: 'Rohan Varma',
+    handle: '@juniperandco',
+    brand: 'Juniper Home Botanicals',
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
+    role: 'Founder & Chemist',
+    rating: 5,
+    date: 'Just recently',
+    verifiedService: 'AI Product Creative Lab',
+    metricBadge: '₹1.8L Saved on Studio Rent',
+    metricColor: 'blue',
+    headline: 'Customers thought we rented a luxury Mumbai studio.',
+    body: 'We needed 20 high-end texture shots for our diffuser oils before the Diwali rush. Intent generated photorealistic marble and moisture droplets in 5 days. Zero logistics, zero broken glass bottles in courier.',
+    likesCount: 52
+  },
+  {
+    id: 'rev-vela',
+    author: 'Samira Sen',
+    handle: '@velastudio',
+    brand: 'Vela Ceramic Lighting',
+    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80',
+    role: 'Creative Director',
+    rating: 5,
+    date: 'Last month',
+    verifiedService: 'Identity Sprint & Logo System',
+    metricBadge: 'Turnaround in 6 Days',
+    metricColor: 'peach',
+    headline: 'The Your Move / Our Move dashboard made this completely frictionless.',
+    body: 'Never once had to ask "where are we on this?". The Client Hub had our day-by-day deliverables and 1-click mobile approval. The Scope Contract is how all agencies should work.',
+    likesCount: 21
+  },
+  {
+    id: 'rev-zeno',
+    author: 'Devansh Kulkarni',
+    handle: '@zenoathleisure',
+    brand: 'Zeno Athletic Essentials',
+    avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=200&q=80',
+    role: 'Operations Lead',
+    rating: 5,
+    date: '2 months ago',
+    verifiedService: 'WhatsApp Retention Engine',
+    metricBadge: '-24% COD RTO Courier Losses',
+    metricColor: 'sage',
+    headline: 'Recovered ₹1.8 Lakhs in dropped carts in month one alone.',
+    body: 'In India, 65% of orders are COD and half get rejected at delivery. Intent set up automated 1-click WhatsApp order confirmation and address verification that slashed our fake order returns immediately.',
+    likesCount: 63
+  }
+];
+
+export const THE_GLOW_ROUTINE: BundleRoutine = {
+  id: 'bundle-launch-stack',
+  title: 'The D2C Launch Stack',
+  subtitle: 'Three steps, 21 days, zero guesswork. Bundle all three and save ₹25,000.',
+  savings: 'Save ₹25,000 Bundle Discount',
+  totalRegularPrice: 95000,
+  bundlePrice: 70000,
+  steps: [
+    {
+      step: 1,
+      title: 'Identity & Vector Mark',
+      serviceId: 'srv-logo-quick',
+      description: 'Clean typography, vector logos, and color tokens locked for print and digital.',
+      turnaround: 'Days 1–7'
+    },
+    {
+      step: 2,
+      title: '1-Click UPI Storefront',
+      serviceId: 'srv-ecom-web',
+      description: 'High-speed Shopify store with mobile drawer cart, Razorpay, and Meta Pixel.',
+      turnaround: 'Days 8–18'
+    },
+    {
+      step: 3,
+      title: 'WhatsApp Retention Engine',
+      serviceId: 'srv-whatsapp-ret',
+      description: 'Automated COD verification and abandoned cart recovery on WhatsApp.',
+      turnaround: 'Days 19–21'
+    }
+  ]
+};
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'faq-1',
+    category: 'Contracts & Pricing',
+    question: 'What is a "Scope Contract" and how does it prevent billing surprises?',
+    answer: 'Every service on Build with Intent comes with an explicit list of what is included and what is excluded. Before we write a single line of code or design a Figma frame, the scope is locked. If something is not on the list, you will never receive a surprise invoice—you simply select an optional pre-priced add-on or keep it lean.'
+  },
+  {
+    id: 'faq-2',
+    category: 'Process & Turnaround',
+    question: 'How fast will my project launch, and what do you need from me?',
+    answer: 'Our standard launch sprints run between 7 and 21 days. In our Client Hub ("The Workspace"), we use a "Your Move / Our Move" live status banner. On Day 1, you upload your assets to the Asset Vault. After that, we handle 100% of the heavy lifting with daily Loom walkthroughs.'
+  },
+  {
+    id: 'faq-3',
+    category: 'E-Commerce Tech',
+    question: 'Do you build on Shopify, custom Next.js, or WooCommerce?',
+    answer: 'For 95% of consumer D2C brands, we recommend and build on Shopify because of its rock-solid checkout reliability, Indian payment gateway stability (Razorpay, Cashfree), and fast hosting. For high-growth or custom tech brands, we also offer custom headless Next.js frontends.'
+  },
+  {
+    id: 'faq-4',
+    category: 'Indian D2C Nuances',
+    question: 'How do you handle Indian payment habits like UPI and Cash on Delivery (COD)?',
+    answer: 'We specifically engineer our storefronts with 1-click mobile UPI drawer checkouts so customers never bounce at card detail screens. For COD, our WhatsApp retention engine triggers automated 1-click address confirmations to slash Return-to-Origin (RTO) courier losses.'
+  },
+  {
+    id: 'faq-5',
+    category: 'Deliverables & Ownership',
+    question: 'Do I get 100% full ownership of the Figma source files and code?',
+    answer: 'Yes, absolutely. The moment final milestone approval is completed in the Client Hub, you receive full edit access to the master Figma file, vector assets, and GitHub repository or Shopify theme ownership. We believe in zero vendor lock-in.'
   }
 ];
 
@@ -350,7 +604,7 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
 export const CASE_STUDIES = [
   {
     id: 'case-furrytail',
-    client: 'Furrytail',
+    client: 'Furrytail Nutrition',
     category: 'Petcare D2C',
     challenge: 'Amateur WooCommerce template with high cart abandonment and zero trust signals for premium organic pet food.',
     delivered: 'Complete Shopify conversion redesign, 1-click UPI drawer checkout, and ingredient trust cards.',
@@ -359,7 +613,7 @@ export const CASE_STUDIES = [
   },
   {
     id: 'case-petalpro',
-    client: 'Petal Pro',
+    client: 'Petal Pro Botanics',
     category: 'Skincare & Beauty',
     challenge: 'Founder spent 4 hours a day taking orders over Instagram DMs with manual UPI screenshot verification.',
     delivered: 'Storefront launch sprint, automated Razorpay integration, and AI texture product library for 12 serums.',
@@ -368,7 +622,7 @@ export const CASE_STUDIES = [
   },
   {
     id: 'case-smi',
-    client: 'SMI Stone & Tiles',
+    client: 'SMI Architectural Surfaces',
     category: 'Industrial B2B',
     challenge: 'Traditional 15-year-old catalogue business losing enterprise architects to modern competitors.',
     delivered: 'B2B authority digital headquarters with interactive project filter, specification sheets, and sample request engine.',
