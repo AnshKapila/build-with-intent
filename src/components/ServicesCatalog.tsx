@@ -10,8 +10,8 @@ import {
 import { Sparkle } from './taffy/Sparkle';
 import { Badge } from './taffy/Badge';
 import { Button } from './taffy/Button';
-import { UsabilityRing } from './taffy/UsabilityRing';
 import { SectionHeading } from './taffy/SectionHeading';
+import { InstrumentDial } from './ui/instrument-dial';
 
 export const ServicesCatalog: React.FC = () => {
   const { setSelectedServiceForModal, addToCart, cart, setIsCartOpen, setActiveTab } = useApp();
@@ -44,13 +44,14 @@ export const ServicesCatalog: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-12">
       {/* =========================================================================
-          TOP BANNER: BUILD ME PACKAGE 1 OPTION
+          TOP BANNER: BUILD ME PACKAGE 1 OPTION WITH INSTRUMENT DIAL STATS
           ========================================================================= */}
       <div className="taffy-card p-6 sm:p-10 bg-gradient-to-r from-white via-[#fcfaf7] to-[#f7f3ec] border border-black/8 relative overflow-hidden shadow-xs">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
-          <div className="max-w-2xl space-y-2">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative z-10">
+          <div className="max-w-xl space-y-3">
             <div className="flex items-center gap-2">
               <Badge variant="peach">Recommended Launch Bundle</Badge>
+              <Badge variant="mint">Live Mechanical Dials</Badge>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#111111] tracking-tight">
               Build Me Package 1 <span className="taffy-serif-accent font-normal italic">for my requirements</span>
@@ -58,26 +59,49 @@ export const ServicesCatalog: React.FC = () => {
             <p className="text-xs sm:text-sm text-[#6f6f6f] font-light leading-relaxed">
               Not sure which services you need? Let our business analyzer scan your Instagram DMs and sales channels to sequence your exact 3-phase roadmap. Or load our battle-tested <strong>Package 1 (Shopify + Packaging + WhatsApp Recovery)</strong> in 1 click.
             </p>
+
+            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <Button
+                variant="dark"
+                size="md"
+                onClick={() => setActiveTab('diagnostic')}
+                icon={<Zap className="w-3.5 h-3.5 text-[#f28c38]" />}
+              >
+                Analyze Business & Build My Package
+              </Button>
+
+              <Button
+                variant="light"
+                size="md"
+                onClick={handleLoadPackage1}
+                icon={<ShoppingBag className="w-3.5 h-3.5 text-[#f28c38]" />}
+              >
+                1-Click Load Package 1
+              </Button>
+            </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-            <Button
-              variant="dark"
-              size="md"
-              onClick={() => setActiveTab('diagnostic')}
-              icon={<Zap className="w-3.5 h-3.5 text-[#f28c38]" />}
-            >
-              Analyze Business & Build My Package
-            </Button>
-
-            <Button
-              variant="light"
-              size="md"
-              onClick={handleLoadPackage1}
-              icon={<ShoppingBag className="w-3.5 h-3.5 text-[#f28c38]" />}
-            >
-              1-Click Load Package 1
-            </Button>
+          {/* Instrument Dial Cluster: Hairline dials measuring business usability */}
+          <div className="bg-white/80 backdrop-blur-md border border-black/8 rounded-3xl p-4 shadow-sm flex flex-col items-center">
+            <div className="text-[11px] font-bold text-[#111111] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#3bb273] animate-pulse" />
+              <span>Package 1 Usability Benchmarks</span>
+            </div>
+            
+            <InstrumentDial
+              stats={[
+                { label: 'Storefront', value: 98, min: 0, max: 100, unit: '%', description: 'Sub-2s mobile speed' },
+                { label: 'Impulse Buy', value: 95, min: 0, max: 100, unit: '%', description: '1-click UPI checkout' },
+                { label: 'Retention', value: 92, min: 0, max: 100, unit: '%', description: 'WhatsApp recovery' }
+              ]}
+              variant="gauge"
+              motion="sweep"
+              size={120}
+              gap={12}
+              live={true}
+              replayOnClick={true}
+              bounce={0.25}
+            />
           </div>
         </div>
       </div>
@@ -93,7 +117,7 @@ export const ServicesCatalog: React.FC = () => {
               eyebrow="The Productised Service Store"
               titlePrimary="All 19 Services &"
               titleSerifAccent="Add-ons"
-              description="Every card is a fixed-price digital service with codified inclusions, exclusions, and guaranteed turnaround. No vague agency hourly retainers."
+              description="Every card is a fixed-price digital service with codified inclusions, exclusions, and mechanical usability scoring. No vague agency hourly retainers."
             />
           </div>
 
@@ -162,7 +186,7 @@ export const ServicesCatalog: React.FC = () => {
       </div>
 
       {/* =========================================================================
-          UNIFIED E-COMMERCE PRODUCT CARD GRID
+          UNIFIED E-COMMERCE PRODUCT CARD GRID WITH INSTRUMENT DIAL USABILITY
           ========================================================================= */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredServices.map(service => {
@@ -199,20 +223,35 @@ export const ServicesCatalog: React.FC = () => {
                   {/* Subtle Gradient */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
 
-                  {/* Top Badges: Category & Usability Score Ring */}
-                  <div className="absolute top-3 left-3 right-3 flex items-start justify-between gap-2 pointer-events-none">
+                  {/* Top Badges: Category & Hairline Instrument Dial for Usability */}
+                  <div className="absolute top-2.5 left-2.5 right-2.5 flex items-start justify-between gap-2 pointer-events-none">
                     <Badge variant={badgeVariant}>
                       {categoryLabel}
                     </Badge>
 
-                    {/* Circular Usability Component */}
-                    <div className="bg-white/95 backdrop-blur-md border border-black/8 px-2.5 py-1.5 rounded-2xl shadow-xs">
-                      <UsabilityRing 
-                        score={service.usabilityScore} 
-                        label={service.usabilityLabel}
-                        size={38}
-                        strokeWidth={3.5}
+                    {/* Compact Instrument Dial Usability Gauge */}
+                    <div className="pointer-events-auto bg-white/95 backdrop-blur-md border border-black/8 px-2 py-1 rounded-2xl shadow-xs flex items-center gap-1.5">
+                      <InstrumentDial
+                        stats={[
+                          { label: '', value: service.usabilityScore, min: 0, max: 100, unit: '%' }
+                        ]}
+                        variant="gauge"
+                        motion="sweep"
+                        size={46}
+                        compact
+                        live={true}
+                        replayOnClick={true}
+                        bounce={0.2}
+                        accentColor={service.usabilityScore >= 95 ? '#3bb273' : '#f28c38'}
                       />
+                      <div className="text-[10px] leading-tight font-sans">
+                        <span className="font-extrabold text-[#111111] block">
+                          {service.usabilityScore}%
+                        </span>
+                        <span className="text-[9px] text-[#6f6f6f] block font-medium whitespace-nowrap">
+                          {service.usabilityLabel}
+                        </span>
+                      </div>
                     </div>
                   </div>
 
@@ -304,7 +343,7 @@ export const ServicesCatalog: React.FC = () => {
       </div>
 
       {/* =========================================================================
-          "HOW CAN THIS HELP ME?" PROBLEM-SOLVER MODAL
+          "HOW CAN THIS HELP ME?" PROBLEM-SOLVER MODAL FEATURING INSTRUMENT DIAL
           ========================================================================= */}
       {helpService && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
@@ -321,7 +360,7 @@ export const ServicesCatalog: React.FC = () => {
             <div className="space-y-2 mb-6">
               <div className="flex items-center gap-2">
                 <Badge variant="peach">Strategic Impact Analysis</Badge>
-                <Badge variant="mint">{helpService.usabilityScore}% {helpService.usabilityLabel}</Badge>
+                <Badge variant="mint">Live Hairline Dial</Badge>
               </div>
               <h3 className="text-2xl font-bold text-[#111111]">
                 How "{helpService.name}" Helps Your Brand
@@ -329,6 +368,39 @@ export const ServicesCatalog: React.FC = () => {
               <p className="text-xs text-[#6f6f6f]">
                 Scope Price: <strong className="text-[#111111]">{helpService.priceRange}</strong> · Turnaround: <strong className="text-[#111111]">{helpService.turnaround}</strong>
               </p>
+            </div>
+
+            {/* Mechanical Instrument Dial Feature Section */}
+            <div className="mb-6 p-5 rounded-2xl bg-gradient-to-b from-[#faf8f5] to-[#f4f2ec] border border-black/8 flex flex-col sm:flex-row items-center justify-around gap-4 shadow-inner">
+              <div className="text-center sm:text-left">
+                <span className="text-xs font-bold text-[#111111] uppercase tracking-wider block">
+                  Usability to Business
+                </span>
+                <p className="text-xs text-[#6f6f6f] mt-1 max-w-[220px] font-light leading-snug">
+                  Mechanical dial measuring operational impact, impulse speed, and conversion readiness. Click dial to re-sweep needle.
+                </p>
+              </div>
+
+              <div className="bg-white rounded-2xl p-2.5 shadow-sm border border-black/8">
+                <InstrumentDial
+                  stats={[
+                    {
+                      label: helpService.usabilityLabel,
+                      value: helpService.usabilityScore,
+                      min: 0,
+                      max: 100,
+                      unit: '%',
+                    }
+                  ]}
+                  size={150}
+                  variant="gauge"
+                  motion="sweep"
+                  bounce={0.28}
+                  live={true}
+                  replayOnClick={true}
+                  accentColor={helpService.usabilityScore >= 95 ? '#3bb273' : '#f28c38'}
+                />
+              </div>
             </div>
 
             {/* Core Problem Being Solved */}
