@@ -14,15 +14,15 @@ export const ScopeModal: React.FC = () => {
       {/* Backdrop */}
       <div 
         onClick={() => setSelectedServiceForModal(null)}
-        className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity"
       ></div>
 
-      {/* Modal Box */}
-      <div className="relative bg-[#121215] border border-[#262630] rounded-3xl max-w-2xl w-full p-6 sm:p-8 text-white z-10 shadow-2xl my-8">
+      {/* Modal Box in Taffy Light Mode */}
+      <div className="relative bg-white border border-[rgba(17,17,17,0.09)] rounded-[32px] max-w-2xl w-full p-6 sm:p-8 text-[#111111] z-10 shadow-2xl my-8">
         {/* Close Button */}
         <button 
           onClick={() => setSelectedServiceForModal(null)}
-          className="absolute top-5 right-5 text-[#888] hover:text-white p-2 rounded-full hover:bg-[#202028] transition"
+          className="absolute top-5 right-5 text-[#888] hover:text-[#111111] p-2 rounded-full hover:bg-[#f4f3f0] transition"
           aria-label="Close Modal"
         >
           <X className="w-5 h-5" />
@@ -31,47 +31,47 @@ export const ScopeModal: React.FC = () => {
         {/* Header */}
         <div className="mb-6">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-[11px] font-mono uppercase bg-[#291e16] text-[#f28c38] border border-[#4a3022] px-2.5 py-0.5 rounded-full font-semibold">
+            <span className="text-[11px] font-mono uppercase pill-peach px-3 py-0.5 rounded-full font-semibold">
               Locked Scope Contract
             </span>
-            <span className="text-xs text-[#8a8a92] flex items-center gap-1 font-mono">
+            <span className="text-xs text-[#6f6f6f] flex items-center gap-1 font-mono">
               <Clock className="w-3.5 h-3.5 text-[#f28c38]" />
               {s.turnaround}
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">{s.name}</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">{s.name}</h2>
           <p className="text-sm font-mono text-[#f28c38] font-bold mt-1">{s.priceRange} (Indicative)</p>
-          <p className="text-xs text-[#a1a1aa] mt-2.5 leading-relaxed font-light">{s.businessOutcome}</p>
+          <p className="text-xs text-[#555555] mt-2.5 leading-relaxed font-light">{s.businessOutcome}</p>
         </div>
 
         {/* Scope Contract Columns */}
         <div className="grid sm:grid-cols-2 gap-4 mb-6">
-          {/* Included */}
-          <div className="bg-[#141d16] border border-[#233825] rounded-2xl p-5">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#b5d49a] uppercase tracking-wider mb-3 font-mono">
+          {/* Included in Taffy Mint */}
+          <div className="bg-[#cfe8da]/40 border border-[#b8dcce] rounded-2xl p-5">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#1e3a29] uppercase tracking-wider mb-3 font-mono">
               <Check className="w-4 h-4 stroke-[2.5]" />
               Explicitly Included
             </div>
-            <ul className="space-y-2.5 text-xs text-[#d1d1db]">
+            <ul className="space-y-2.5 text-xs text-[#1e3a29]">
               {s.included.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <span className="text-[#b5d49a] font-bold text-sm leading-none mt-0.5">•</span>
+                  <span className="text-[#3bb273] font-bold text-sm leading-none mt-0.5">•</span>
                   <span className="leading-snug">{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Excluded */}
-          <div className="bg-[#20151a] border border-[#3d1f2a] rounded-2xl p-5">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#ffa2b4] uppercase tracking-wider mb-3 font-mono">
+          {/* Excluded in Taffy Pink */}
+          <div className="bg-[#fde7ea]/50 border border-[#f8ccd3] rounded-2xl p-5">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#6b2432] uppercase tracking-wider mb-3 font-mono">
               <ShieldAlert className="w-4 h-4 stroke-[2.5]" />
               Explicitly Excluded
             </div>
-            <ul className="space-y-2.5 text-xs text-[#9e9eab]">
+            <ul className="space-y-2.5 text-xs text-[#6b2432]">
               {s.excluded.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <span className="text-[#ffa2b4] font-bold text-sm leading-none mt-0.5">×</span>
+                  <span className="text-[#c92a2a] font-bold text-sm leading-none mt-0.5">×</span>
                   <span className="leading-snug">{item}</span>
                 </li>
               ))}
@@ -80,19 +80,19 @@ export const ScopeModal: React.FC = () => {
         </div>
 
         {/* Specialist & Revisions */}
-        <div className="bg-[#16161b] border border-[#24242e] rounded-2xl p-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+        <div className="bg-[#fafaf8] border border-[rgba(17,17,17,0.06)] rounded-2xl p-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-[#291e16] text-[#f28c38] border border-[#4a3022] flex items-center justify-center font-bold text-xs">
+            <div className="w-9 h-9 rounded-full pill-peach flex items-center justify-center font-bold text-xs">
               <UserCheck className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] text-[#71717a] block uppercase font-mono tracking-wider">Lead Specialist</span>
-              <span className="text-xs font-semibold text-white">{s.leadSpecialist}</span>
+              <span className="text-[10px] text-[#888888] block uppercase font-mono tracking-wider">Lead Specialist</span>
+              <span className="text-xs font-semibold text-[#111111]">{s.leadSpecialist}</span>
             </div>
           </div>
           <div className="text-left sm:text-right">
-            <span className="text-[10px] text-[#71717a] block uppercase font-mono tracking-wider">Revision Protocol</span>
-            <span className="text-xs font-semibold text-[#b5d49a]">2 Structured Rounds Included</span>
+            <span className="text-[10px] text-[#888888] block uppercase font-mono tracking-wider">Revision Protocol</span>
+            <span className="text-xs font-semibold text-[#1e3a29]">2 Structured Rounds Included</span>
           </div>
         </div>
 
@@ -100,7 +100,7 @@ export const ScopeModal: React.FC = () => {
         <div className="flex items-center justify-end gap-3 pt-2">
           <button
             onClick={() => setSelectedServiceForModal(null)}
-            className="text-xs text-[#8a8a92] hover:text-white px-4 py-2 transition"
+            className="text-xs text-[#6f6f6f] hover:text-[#111111] px-4 py-2 transition"
           >
             Close
           </button>
@@ -111,9 +111,9 @@ export const ScopeModal: React.FC = () => {
               setSelectedServiceForModal(null);
               setIsCartOpen(true);
             }}
-            className="bg-[#f28c38] hover:bg-[#ff9a47] text-black font-semibold text-xs uppercase tracking-wider px-6 py-2.5 rounded-full transition flex items-center gap-2 shadow-lg shadow-[#f28c38]/20"
+            className="taffy-btn-dark text-xs uppercase tracking-wider px-6 py-3 flex items-center gap-2"
           >
-            <ShoppingBag className="w-4 h-4 text-black" />
+            <ShoppingBag className="w-4 h-4 text-[#f28c38]" />
             <span>{isInCart ? 'In Bag (Open Bag)' : 'Add to Launch Bag'}</span>
           </button>
         </div>

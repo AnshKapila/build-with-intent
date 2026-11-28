@@ -52,25 +52,25 @@ export const CartDrawer: React.FC = () => {
       {/* Backdrop */}
       <div 
         onClick={() => setIsCartOpen(false)}
-        className="absolute inset-0 bg-black/80 backdrop-blur-md transition-opacity"
+        className="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity"
       ></div>
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-[#101013] border-l border-[#24242c] text-white flex flex-col shadow-2xl">
+        <div className="w-screen max-w-md bg-white border-l border-[rgba(17,17,17,0.08)] text-[#111111] flex flex-col shadow-2xl">
           {/* Header */}
-          <div className="p-5 border-b border-[#22222a] flex items-center justify-between bg-[#141418]">
+          <div className="p-5 border-b border-[rgba(17,17,17,0.06)] flex items-center justify-between bg-[#fafaf8]">
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-bold text-base text-white tracking-tight">Your Launch Bag</h3>
-                <span className="text-[11px] font-mono bg-[#19261a] text-[#b5d49a] px-2.5 py-0.5 rounded-full border border-[#2d442e] font-semibold">
+                <h3 className="font-bold text-base text-[#111111] tracking-tight">Your Launch Bag</h3>
+                <span className="text-[11px] font-mono pill-mint px-2.5 py-0.5 rounded-full font-semibold">
                   {cart.length} Services
                 </span>
               </div>
-              <p className="text-xs text-[#8a8a92] mt-0.5 font-light">100% locked Scope Contracts • Zero surprises</p>
+              <p className="text-xs text-[#6f6f6f] mt-0.5 font-light">100% locked Scope Contracts • Zero surprises</p>
             </div>
             <button 
               onClick={() => setIsCartOpen(false)}
-              className="text-[#888] hover:text-white p-1.5 rounded-full hover:bg-[#222228] transition"
+              className="text-[#888] hover:text-[#111111] p-1.5 rounded-full hover:bg-[#f0eee9] transition"
               aria-label="Close Bag"
             >
               <X className="w-5 h-5" />
@@ -79,12 +79,12 @@ export const CartDrawer: React.FC = () => {
 
           {/* Dependency Alert if any */}
           {dependencyWarnings.length > 0 && (
-            <div className="bg-[#291e16] border-b border-[#4a3022] p-3.5 text-xs text-[#f28c38] flex items-start gap-2.5">
+            <div className="bg-[#fef0e3] border-b border-[#fbdac0] p-3.5 text-xs text-[#c96210] flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#f28c38]" />
               <div>
                 <span className="font-semibold block mb-0.5">Sequence Recommendation:</span>
                 {dependencyWarnings.map((w, idx) => (
-                  <p key={idx} className="text-[11.5px] leading-relaxed text-[#f28c38]/90">{w}</p>
+                  <p key={idx} className="text-[11.5px] leading-relaxed text-[#c96210]">{w}</p>
                 ))}
               </div>
             </div>
@@ -93,36 +93,36 @@ export const CartDrawer: React.FC = () => {
           {/* Cart Item List */}
           <div className="flex-1 overflow-y-auto p-5 space-y-4">
             {cart.length === 0 ? (
-              <div className="text-center py-20 text-[#6f6f76]">
-                <div className="w-12 h-12 rounded-full bg-[#16161a] border border-[#26262e] mx-auto flex items-center justify-center text-[#999] mb-3">
+              <div className="text-center py-20 text-[#888888]">
+                <div className="w-12 h-12 rounded-full bg-[#f5f4f0] border border-[rgba(17,17,17,0.06)] mx-auto flex items-center justify-center text-[#999] mb-3">
                   <ShoppingBag className="w-5 h-5 text-[#f28c38]" />
                 </div>
-                <p className="text-sm text-white font-medium">Your launch bag is empty.</p>
-                <p className="text-xs text-[#777] mt-1">Run the diagnostic or pick services from the catalog.</p>
+                <p className="text-sm text-[#111111] font-semibold">Your launch bag is empty.</p>
+                <p className="text-xs text-[#6f6f6f] mt-1">Run the diagnostic or pick services from the catalog.</p>
                 <button
                   onClick={() => {
                     setIsCartOpen(false);
                     setActiveTab('diagnostic');
                   }}
-                  className="mt-4 text-xs font-semibold text-black bg-[#f28c38] hover:bg-[#ff9a47] px-5 py-2 rounded-full transition shadow-md shadow-[#f28c38]/20"
+                  className="mt-4 text-xs font-semibold taffy-btn-dark px-5 py-2.5"
                 >
                   Start Launch Diagnostic
                 </button>
               </div>
             ) : (
               cart.map(({ service, selectedAddonIds }) => (
-                <div key={service.id} className="bg-[#141418] border border-[#24242c] rounded-2xl p-4 transition hover:border-[#383844]">
+                <div key={service.id} className="bg-[#fafaf8] border border-[rgba(17,17,17,0.07)] rounded-2xl p-4 transition hover:border-[rgba(17,17,17,0.15)] shadow-sm">
                   <div className="flex justify-between items-start">
                     <div>
-                      <span className="text-[10px] font-mono uppercase bg-[#1f1f26] text-[#b5d49a] px-2 py-0.5 rounded-full border border-[#2e2e38]">
+                      <span className="text-[10px] font-mono uppercase pill-mint px-2 py-0.5 rounded-full font-semibold">
                         {service.category} • {service.turnaround}
                       </span>
-                      <h4 className="font-semibold text-sm text-white mt-1.5">{service.name}</h4>
+                      <h4 className="font-bold text-sm text-[#111111] mt-1.5">{service.name}</h4>
                       <p className="text-xs font-mono text-[#f28c38] font-bold mt-0.5">{service.priceRange}</p>
                     </div>
                     <button
                       onClick={() => removeFromCart(service.id)}
-                      className="text-[#666] hover:text-[#ff6b6b] p-1.5 rounded-full hover:bg-[#202028] transition"
+                      className="text-[#999] hover:text-[#c92a2a] p-1.5 rounded-full hover:bg-[#f0eee9] transition"
                       title="Remove"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -131,8 +131,8 @@ export const CartDrawer: React.FC = () => {
 
                   {/* Addons Section */}
                   {service.addons.length > 0 && (
-                    <div className="mt-3 pt-3 border-t border-[#202026]">
-                      <span className="text-[10px] font-mono font-semibold text-[#71717a] block mb-2 uppercase tracking-wider">
+                    <div className="mt-3 pt-3 border-t border-[rgba(17,17,17,0.06)]">
+                      <span className="text-[10px] font-mono font-semibold text-[#888888] block mb-2 uppercase tracking-wider">
                         Available Add-ons:
                       </span>
                       <div className="space-y-1.5">
@@ -144,17 +144,17 @@ export const CartDrawer: React.FC = () => {
                               onClick={() => toggleAddon(service.id, addon.id)}
                               className={`flex items-center justify-between p-2 rounded-xl cursor-pointer border text-xs transition ${
                                 isChecked 
-                                  ? 'bg-[#291e16] border-[#4a3022] text-white' 
-                                  : 'bg-[#18181e] border-[#25252e] text-[#888] hover:border-[#333340]'
+                                  ? 'bg-[#fef0e3] border-[#fbdac0] text-[#111111]' 
+                                  : 'bg-white border-[rgba(17,17,17,0.06)] text-[#6f6f6f] hover:border-[rgba(17,17,17,0.15)]'
                               }`}
                             >
                               <div className="flex items-center gap-2">
                                 <div className={`w-3.5 h-3.5 rounded flex items-center justify-center border text-[9px] ${
-                                  isChecked ? 'bg-[#f28c38] border-[#f28c38] text-black font-bold' : 'border-[#444]'
+                                  isChecked ? 'bg-[#f28c38] border-[#f28c38] text-white font-bold' : 'border-[#ccc]'
                                 }`}>
                                   {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
                                 </div>
-                                <span className={isChecked ? 'text-white' : 'text-[#a1a1aa]'}>{addon.name}</span>
+                                <span className={isChecked ? 'text-[#111111] font-medium' : 'text-[#555]'}>{addon.name}</span>
                               </div>
                               <span className="font-mono text-[11px] text-[#f28c38] font-semibold shrink-0">
                                 +₹{addon.price.toLocaleString()}
@@ -172,26 +172,26 @@ export const CartDrawer: React.FC = () => {
 
           {/* Footer & Checkout Area */}
           {cart.length > 0 && (
-            <div className="p-5 border-t border-[#22222a] bg-[#141418] space-y-4">
+            <div className="p-5 border-t border-[rgba(17,17,17,0.06)] bg-[#fafaf8] space-y-4">
               <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-xs text-[#8a8a92]">
+                <div className="flex justify-between items-center text-xs text-[#6f6f6f]">
                   <span>Total Scope Estimate:</span>
-                  <span className="text-white font-mono font-semibold">
+                  <span className="text-[#111111] font-mono font-semibold">
                     ₹{total.min.toLocaleString()} – ₹{total.max.toLocaleString()}
                   </span>
                 </div>
                 {addonTotal > 0 && (
-                  <div className="flex justify-between items-center text-xs text-[#8a8a92]">
+                  <div className="flex justify-between items-center text-xs text-[#6f6f6f]">
                     <span>Selected Add-ons:</span>
-                    <span className="text-[#b5d49a] font-mono font-semibold">
+                    <span className="text-[#1e3a29] font-mono font-semibold">
                       +₹{addonTotal.toLocaleString()}
                     </span>
                   </div>
                 )}
-                <div className="pt-2 border-t border-[#22222a] flex justify-between items-baseline">
+                <div className="pt-2 border-t border-[rgba(17,17,17,0.06)] flex justify-between items-baseline">
                   <div>
-                    <span className="text-sm font-bold text-white block">Grand Total:</span>
-                    <span className="text-[10px] text-[#71717a]">Locked Scope • No Hourly Surprise</span>
+                    <span className="text-sm font-bold text-[#111111] block">Grand Total:</span>
+                    <span className="text-[10px] text-[#888]">Locked Scope • No Hourly Surprise</span>
                   </div>
                   <div className="text-right">
                     <span className="text-lg font-mono font-bold text-[#f28c38]">
@@ -214,7 +214,7 @@ export const CartDrawer: React.FC = () => {
                 <div className="flex gap-2">
                   <button
                     onClick={handleShareUrl}
-                    className="flex-1 bg-[#1a1a20] hover:bg-[#24242c] border border-[#2b2b36] text-[#d4d4d8] py-2.5 px-3 rounded-full text-xs font-medium transition flex items-center justify-center gap-1.5"
+                    className="flex-1 taffy-btn-light py-2.5 px-3 text-xs font-semibold flex items-center justify-center gap-1.5"
                   >
                     <Share2 className="w-3.5 h-3.5 text-[#f28c38]" />
                     <span>{copied ? 'Link Copied!' : 'Copy Plan URL'}</span>
@@ -225,7 +225,7 @@ export const CartDrawer: React.FC = () => {
                       setIsCartOpen(false);
                       setActiveTab('workspace');
                     }}
-                    className="flex-1 bg-[#1a261b] hover:bg-[#223623] border border-[#2d442e] text-[#b5d49a] py-2.5 px-3 rounded-full text-xs font-semibold transition flex items-center justify-center gap-1.5"
+                    className="flex-1 taffy-btn-dark py-2.5 px-3 text-xs font-semibold flex items-center justify-center gap-1.5"
                   >
                     <span>Open Client Hub</span>
                     <ArrowRight className="w-3.5 h-3.5" />

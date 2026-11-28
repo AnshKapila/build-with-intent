@@ -102,10 +102,10 @@ export const CompareLab: React.FC = () => {
         <span className="text-xs font-mono uppercase text-[#f28c38] tracking-widest font-semibold block mb-1">
           ✦ Transparent Package Architecture
         </span>
-        <h1 className="text-3xl sm:text-5xl font-serif italic text-white tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-serif italic text-[#111111] tracking-tight">
           Compare Launch Packages
         </h1>
-        <p className="text-sm text-[#8a8a92] mt-2 font-light">
+        <p className="text-sm text-[#6f6f6f] mt-2 font-light">
           Compare deliverables, turnarounds, and scope boundaries so you pick the exact tier that fits your runway.
         </p>
       </div>
@@ -115,48 +115,48 @@ export const CompareLab: React.FC = () => {
         {tiers.map(t => (
           <div 
             key={t.id}
-            className={`bg-[#141417] rounded-3xl p-6 sm:p-8 flex flex-col justify-between border transition duration-300 relative shadow-xl ${
+            className={`taffy-card p-6 sm:p-8 flex flex-col justify-between transition-all relative ${
               t.badge 
-                ? 'border-[#f28c38] shadow-2xl shadow-[#f28c38]/10 bg-gradient-to-b from-[#191920] to-[#141417]' 
-                : 'border-[#25252e] hover:border-[#383844]'
+                ? 'border-[#f28c38] shadow-[0_24px_60px_-15px_rgba(242,140,56,0.15)] bg-gradient-to-b from-white to-[#fff9f4]' 
+                : 'hover:border-[rgba(17,17,17,0.15)]'
             }`}
           >
             {t.badge && (
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#f28c38] text-black text-[10px] font-bold font-mono uppercase px-3 py-0.5 rounded-full shadow-md">
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 taffy-btn-dark text-[10px] font-bold font-mono uppercase px-4 py-1 shadow-md">
                 {t.badge}
               </span>
             )}
 
             <div>
-              <div className="flex items-center justify-between text-xs font-mono text-[#8a8a92] mb-2">
+              <div className="flex items-center justify-between text-xs font-mono text-[#6f6f6f] mb-2">
                 <span className="uppercase text-[#f28c38] font-semibold">{t.turnaround} Sprint</span>
-                <span className="text-[#b5d49a]">Fixed Scope</span>
+                <span className="text-[#1e3a29] font-medium">Fixed Scope</span>
               </div>
 
-              <h3 className="text-2xl font-bold text-white">{t.name}</h3>
+              <h3 className="text-2xl font-bold text-[#111111]">{t.name}</h3>
               <p className="text-sm font-mono text-[#f28c38] font-bold mt-1">{t.price}</p>
-              <p className="text-xs text-[#9e9eab] mt-3 leading-relaxed font-light">{t.tagline}</p>
+              <p className="text-xs text-[#555555] mt-3 leading-relaxed font-light">{t.tagline}</p>
 
               {/* Included Services Tags */}
-              <div className="mt-4 pt-3 border-t border-[#22222a] flex flex-wrap gap-1.5">
+              <div className="mt-4 pt-3 border-t border-[rgba(17,17,17,0.06)] flex flex-wrap gap-1.5">
                 {t.services.map((srv, idx) => (
-                  <span key={idx} className="text-[10px] font-mono bg-[#1c1c24] text-[#d4d4d8] border border-[#2b2b36] px-2 py-0.5 rounded-full">
+                  <span key={idx} className="text-[10px] font-mono bg-[#f4f3f0] text-[#111111] border border-[rgba(17,17,17,0.06)] px-2.5 py-0.5 rounded-full font-medium">
                     {srv}
                   </span>
                 ))}
               </div>
 
               {/* Feature Matrix Checkmarks */}
-              <div className="mt-6 pt-4 border-t border-[#22222a] space-y-2.5">
+              <div className="mt-6 pt-4 border-t border-[rgba(17,17,17,0.06)] space-y-2.5">
                 {t.features.map((feat, idx) => (
                   <div key={idx} className="flex items-center justify-between text-xs">
-                    <span className={feat.included ? 'text-[#e4e4e7]' : 'text-[#666] line-through'}>
+                    <span className={feat.included ? 'text-[#111111] font-medium' : 'text-[#999999] line-through'}>
                       {feat.name}
                     </span>
                     {feat.included ? (
-                      <Check className="w-4 h-4 text-[#b5d49a] shrink-0" />
+                      <Check className="w-4 h-4 text-[#3bb273] shrink-0" />
                     ) : (
-                      <X className="w-4 h-4 text-[#555] shrink-0" />
+                      <X className="w-4 h-4 text-[#bbb] shrink-0" />
                     )}
                   </div>
                 ))}
@@ -164,20 +164,20 @@ export const CompareLab: React.FC = () => {
             </div>
 
             {/* Bottom Card Action */}
-            <div className="mt-8 pt-4 border-t border-[#22222a]">
-              <p className="text-[11px] text-[#71717a] mb-4 italic leading-relaxed">
+            <div className="mt-8 pt-4 border-t border-[rgba(17,17,17,0.06)]">
+              <p className="text-[11px] text-[#888888] mb-4 italic leading-relaxed">
                 "{t.recommendedFor}"
               </p>
 
               <button
                 onClick={() => handleSelectTier(t.id)}
-                className={`w-full py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
+                className={`w-full py-3.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                   t.badge 
-                    ? 'bg-[#f28c38] hover:bg-[#ff9a47] text-black shadow-lg shadow-[#f28c38]/20' 
-                    : 'bg-[#1c1c24] hover:bg-[#252530] text-white border border-[#2e2e3a]'
+                    ? 'taffy-btn-dark' 
+                    : 'taffy-btn-light'
                 }`}
               >
-                <ShoppingBag className="w-3.5 h-3.5" />
+                <ShoppingBag className="w-3.5 h-3.5 text-[#f28c38]" />
                 <span>Select & Add to Bag</span>
               </button>
             </div>
