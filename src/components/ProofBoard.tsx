@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { CASE_STUDIES } from '../data/catalog';
-import { ExternalLink, Sparkles, CheckCircle, ArrowRight, Star } from 'lucide-react';
+import { CheckCircle, ArrowRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { SectionHeading } from './taffy/SectionHeading';
+import { Badge } from './taffy/Badge';
+import { Button } from './taffy/Button';
 
 export const ProofBoard: React.FC = () => {
   const { setActiveTab } = useApp();
@@ -10,17 +13,13 @@ export const ProofBoard: React.FC = () => {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-16">
       {/* Header */}
-      <div className="text-center max-w-2xl mx-auto">
-        <span className="text-xs font-sans uppercase text-[#1e3a29] tracking-widest font-semibold block mb-1">
-          ✦ Verified Proof & Evidence
-        </span>
-        <h1 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
-          Proof Board & <span className="text-[#f28c38]">Before/After</span>
-        </h1>
-        <p className="text-sm text-[#6f6f6f] mt-2 font-light">
-          We don’t pitch awards or fake mockups. Explore real brand transformations engineered for conversion clarity.
-        </p>
-      </div>
+      <SectionHeading
+        eyebrow="Verified Evidence"
+        titlePrimary="Results you can see,"
+        titleSerifAccent="post by post"
+        description="We don’t pitch awards or fake mockups. Explore real brand transformations engineered for conversion clarity."
+        showSparkle
+      />
 
       {/* INTERACTIVE BEFORE/AFTER SLIDER IN TAFFY LIGHT CARD */}
       <div className="taffy-card p-6 sm:p-8">
@@ -29,20 +28,18 @@ export const ProofBoard: React.FC = () => {
             <h3 className="text-xl font-bold text-[#111111]">Visual Conversion Shift</h3>
             <p className="text-xs text-[#6f6f6f] mt-0.5 font-light">Drag slider to compare amateur DIY template vs. Intent Studios Conversion Redesign</p>
           </div>
-          <span className="text-xs font-sans pill-peach px-3 py-1 rounded-full font-semibold">
-            Interactive Slider
-          </span>
+          <Badge variant="peach">Interactive Slider</Badge>
         </div>
 
         {/* Visual Slider Container */}
-        <div className="relative h-64 sm:h-96 rounded-2xl overflow-hidden border border-[rgba(17,17,17,0.1)] select-none bg-black">
+        <div className="relative h-64 sm:h-96 rounded-2xl overflow-hidden border border-black/10 select-none bg-black">
           {/* AFTER (Full image underneath) */}
           <img 
             src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=1200&q=80" 
             alt="After Intent Studios" 
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute top-4 right-4 bg-white/95 text-[#1e3a29] text-[10px] font-sans uppercase font-bold px-3 py-1 rounded-full border border-[rgba(17,17,17,0.08)] shadow-lg">
+          <div className="absolute top-4 right-4 bg-white/95 text-[#1b4332] text-[10px] uppercase font-bold px-3 py-1 rounded-full border border-black/8 shadow-lg">
             Intent Studios Redesign (After)
           </div>
 
@@ -57,7 +54,7 @@ export const ProofBoard: React.FC = () => {
               className="absolute inset-0 w-full h-full object-cover grayscale brightness-50"
               style={{ width: '100%', maxWidth: 'none' }}
             />
-            <div className="absolute top-4 left-4 bg-black/80 text-white text-[10px] font-sans uppercase font-bold px-3 py-1 rounded-full border border-white/20">
+            <div className="absolute top-4 left-4 bg-black/80 text-white text-[10px] uppercase font-bold px-3 py-1 rounded-full border border-white/20">
               DIY Cluttered Store (Before)
             </div>
           </div>
@@ -72,54 +69,73 @@ export const ProofBoard: React.FC = () => {
             </div>
           </div>
 
-          {/* Hidden Range Input overlay */}
           <input 
-            type="range"
-            min="5"
-            max="95"
+            type="range" 
+            min="0" 
+            max="100" 
             value={sliderPosition}
-            onChange={e => setSliderPosition(Number(e.target.value))}
+            onChange={(e) => setSliderPosition(Number(e.target.value))}
             className="absolute inset-0 opacity-0 cursor-ew-resize w-full h-full"
+            aria-label="Before after comparison slider"
           />
         </div>
-
-        <p className="text-[11px] text-center text-[#888888] mt-3 font-sans">
-          Drag horizontally across the preview to inspect typographic and layout hierarchy upgrades.
-        </p>
       </div>
 
-      {/* CASE STUDIES ARCHIVE */}
+      {/* Case Studies Grid */}
       <div className="space-y-6">
-        <h3 className="text-2xl font-bold text-[#111111] tracking-tight">Recent Client Engagements</h3>
+        <div className="flex items-center justify-between">
+          <h2 className="text-xl font-bold text-[#111111]">Featured Launch Sprint Studies</h2>
+          <span className="text-xs text-[#888]">{CASE_STUDIES.length} Verified Records</span>
+        </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {CASE_STUDIES.map(cs => (
-            <div key={cs.id} className="taffy-card overflow-hidden flex flex-col justify-between taffy-card-hover group">
-              <div>
-                <div className="h-48 overflow-hidden relative">
-                  <img src={cs.image} alt={cs.client} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-[10px] font-sans text-[#111111] px-2.5 py-0.5 rounded-full uppercase border border-[rgba(17,17,17,0.06)] font-semibold shadow-sm">
-                    {cs.category}
-                  </span>
+        <div className="grid md:grid-cols-2 gap-6">
+          {CASE_STUDIES.map(study => (
+            <div 
+              key={study.id}
+              className="taffy-card overflow-hidden flex flex-col justify-between taffy-card-hover"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden bg-black/10">
+                <img 
+                  src={study.image} 
+                  alt={study.client} 
+                  className="w-full h-full object-cover" 
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                <div className="absolute top-3 left-3">
+                  <Badge variant="mint">{study.category}</Badge>
                 </div>
-                <div className="p-6">
-                  <h4 className="font-bold text-lg text-[#111111]">{cs.client}</h4>
-                  <p className="text-xs text-[#555555] mt-1.5 leading-relaxed font-light">{cs.challenge}</p>
-                  
-                  <div className="mt-3 pt-3 border-t border-[rgba(17,17,17,0.06)]">
-                    <span className="text-[11px] font-sans text-[#1e3a29] font-bold block">{cs.outcome}</span>
+                <div className="absolute bottom-3 left-3 right-3 text-white flex justify-between items-baseline">
+                  <div>
+                    <span className="font-bold text-base block">{study.client}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="p-6 pt-0">
-                <button
-                  onClick={() => setActiveTab('diagnostic')}
-                  className="w-full py-2.5 rounded-full text-xs font-semibold taffy-btn-light transition flex items-center justify-center gap-1"
-                >
-                  <span>Build Similar Plan</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="space-y-2 text-xs">
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-[#692231] block">Initial Bottleneck:</span>
+                      <p className="text-[#555]">{study.challenge}</p>
+                    </div>
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-[#1b4332] block">Engineered Solution:</span>
+                      <p className="text-[#111]">{study.outcome}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-black/6 flex items-center justify-between">
+                  <span className="text-xs font-bold text-[#f28c38]">Verified Launch</span>
+                  <Button
+                    variant="light"
+                    size="sm"
+                    onClick={() => setActiveTab('diagnostic')}
+                    icon={<ArrowRight className="w-3.5 h-3.5 text-[#f28c38]" />}
+                  >
+                    Build Similar Package
+                  </Button>
+                </div>
               </div>
             </div>
           ))}

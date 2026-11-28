@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { ShoppingBag, Compass, Sparkles, Layers, Menu, X, ArrowUpRight } from 'lucide-react';
+import { ShoppingBag, Compass, Layers, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Sparkle } from './taffy/Sparkle';
+import { Button } from './taffy/Button';
 
 export const Navbar: React.FC = () => {
   const { activeTab, setActiveTab, cart, setIsCartOpen, calculateTotal } = useApp();
@@ -9,94 +11,105 @@ export const Navbar: React.FC = () => {
   const itemCount = cart.length;
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-[rgba(17,17,17,0.06)] shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-        {/* Brand Logo - Clean Taffy Wordmark Style */}
+    <header className="sticky top-0 z-50 pt-3 px-4 sm:px-6 pointer-events-none">
+      <div className="max-w-6xl mx-auto flex items-center justify-between pointer-events-auto">
+        {/* Brand Logo - Taffy Style */}
         <div 
           onClick={() => {
             setActiveTab('storefront');
             setMobileMenuOpen(false);
           }}
-          className="flex items-center gap-3 cursor-pointer group select-none"
+          className="flex items-center gap-2.5 cursor-pointer group select-none bg-white/90 backdrop-blur-md border border-black/8 px-3.5 py-2 rounded-full shadow-xs hover:border-black/20 transition-all"
         >
-          <div className="w-9 h-9 rounded-full bg-[#111111] text-white flex items-center justify-center transition-transform group-hover:scale-105 shadow-sm">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f28c38" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-              <polyline points="2 17 12 22 22 17"></polyline>
-              <polyline points="2 12 12 17 22 12"></polyline>
-            </svg>
+          <div className="w-6 h-6 rounded-full bg-[#111111] text-white flex items-center justify-center transition-transform group-hover:scale-110 shadow-xs">
+            <Sparkle className="w-3.5 h-3.5 text-[#f28c38]" size={14} />
           </div>
-          <span className="font-bold text-[#111111] text-lg tracking-tight font-sans">
+          <span className="font-extrabold text-[#111111] text-sm tracking-tight font-sans">
             Intent<span className="text-[#f28c38]">.</span>
           </span>
         </div>
 
-        {/* Desktop Navigation Links (Exact Taffy Pill Bar) */}
-        <div className="hidden lg:flex items-center gap-1 bg-[#f4f3f0] border border-[rgba(17,17,17,0.06)] p-1 rounded-full shadow-inner">
+        {/* Center Floating Navigation Pill (Exact Taffy Links Pill) */}
+        <nav className="hidden md:flex items-center gap-1 taffy-nav-pill">
           <button
             onClick={() => setActiveTab('storefront')}
-            className={`px-4 py-2 rounded-full text-xs font-medium transition-all ${
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
               activeTab === 'storefront' 
-                ? 'bg-white text-[#111111] font-semibold shadow-sm' 
+                ? 'bg-white text-[#111111] shadow-xs' 
                 : 'text-[#6f6f6f] hover:text-[#111111]'
             }`}
           >
-            Services
+            Overview
           </button>
+          
+          <button
+            onClick={() => setActiveTab('services')}
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
+              activeTab === 'services' 
+                ? 'bg-white text-[#111111] shadow-xs' 
+                : 'text-[#6f6f6f] hover:text-[#111111]'
+            }`}
+          >
+            Services & Store
+          </button>
+
           <button
             onClick={() => setActiveTab('proof')}
-            className={`px-4 py-2 rounded-full text-xs font-medium transition-all ${
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
               activeTab === 'proof' 
-                ? 'bg-white text-[#111111] font-semibold shadow-sm' 
+                ? 'bg-white text-[#111111] shadow-xs' 
                 : 'text-[#6f6f6f] hover:text-[#111111]'
             }`}
           >
             Results
           </button>
+
           <button
             onClick={() => setActiveTab('compare')}
-            className={`px-4 py-2 rounded-full text-xs font-medium transition-all ${
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
               activeTab === 'compare' 
-                ? 'bg-white text-[#111111] font-semibold shadow-sm' 
+                ? 'bg-white text-[#111111] shadow-xs' 
                 : 'text-[#6f6f6f] hover:text-[#111111]'
             }`}
           >
             Pricing
           </button>
+
           <button
             onClick={() => setActiveTab('diagnostic')}
-            className={`px-4 py-2 rounded-full text-xs font-medium flex items-center gap-1.5 transition-all ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all ${
               activeTab === 'diagnostic' 
-                ? 'bg-[#111111] text-white font-semibold shadow-sm' 
+                ? 'bg-[#111111] text-white shadow-xs' 
                 : 'text-[#6f6f6f] hover:text-[#111111]'
             }`}
           >
-            <Compass className="w-3.5 h-3.5 text-[#f28c38]" />
-            Free Audit
+            <Compass className="w-3 h-3 text-[#f28c38]" />
+            <span>Free Audit</span>
           </button>
+
           <button
             onClick={() => setActiveTab('workspace')}
-            className={`px-4 py-2 rounded-full text-xs font-medium flex items-center gap-1.5 transition-all ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all ${
               activeTab === 'workspace' 
-                ? 'pill-mint font-semibold shadow-sm' 
-                : 'text-[#1e3a29] hover:bg-[#cfe8da]/50'
+                ? 'pill-mint shadow-xs' 
+                : 'text-[#1b4332] hover:bg-[#cfe8da]/50'
             }`}
           >
-            <Layers className="w-3.5 h-3.5" />
-            Client Hub
+            <Layers className="w-3 h-3 text-[#1b4332]" />
+            <span>Client Hub</span>
           </button>
-        </div>
+        </nav>
 
         {/* Right Actions: Bag & CTA Button in Taffy Style */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           {/* Cart Bag Trigger */}
           <button
             onClick={() => setIsCartOpen(true)}
-            className="flex items-center gap-2 bg-[#f4f3f0] hover:bg-[#eae8e3] border border-[rgba(17,17,17,0.06)] px-3.5 py-2.5 rounded-full text-xs font-medium text-[#111111] transition-all"
+            className="flex items-center gap-1.5 bg-white/90 backdrop-blur-md hover:bg-white border border-black/8 px-3 py-2 rounded-full text-xs font-semibold text-[#111111] transition-all shadow-xs cursor-pointer"
             aria-label="Open Cart Bag"
           >
-            <ShoppingBag className="w-4 h-4 text-[#f28c38]" />
-            <span className="hidden md:inline font-sans text-[11px] font-semibold">
+            <ShoppingBag className="w-3.5 h-3.5 text-[#f28c38]" />
+            <span className="hidden sm:inline font-sans text-xs">
               {itemCount === 0 ? 'Bag' : `₹${(total.min / 1000).toFixed(0)}k–${(total.max / 1000).toFixed(0)}k`}
             </span>
             {itemCount > 0 && (
@@ -107,62 +120,70 @@ export const Navbar: React.FC = () => {
           </button>
 
           {/* Primary CTA Button */}
-          <button
+          <Button
+            variant="dark"
+            size="sm"
             onClick={() => setActiveTab('diagnostic')}
-            className="hidden sm:inline-flex items-center gap-1.5 taffy-btn-dark px-5 py-2.5 text-xs uppercase tracking-wider font-semibold"
+            className="hidden sm:inline-flex"
+            icon={<ArrowUpRight className="w-3.5 h-3.5 text-[#f28c38]" />}
           >
-            <span>Book a call</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#f28c38]" />
-          </button>
+            Build My Package
+          </Button>
 
           {/* Mobile Hamburger Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-[#4a4a4a] hover:text-[#111111] rounded-full bg-[#f4f3f0] border border-[rgba(17,17,17,0.06)]"
+            className="md:hidden p-2 text-[#4a4a4a] hover:text-[#111111] rounded-full bg-white/90 backdrop-blur-md border border-black/8 shadow-xs cursor-pointer"
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Dropdown Menu */}
+      {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-[rgba(17,17,17,0.08)] px-4 py-4 space-y-2 shadow-lg">
+        <div className="md:hidden mt-2 bg-white/95 backdrop-blur-md border border-black/8 rounded-3xl p-4 space-y-2 shadow-xl pointer-events-auto max-w-sm mx-auto">
           <button
             onClick={() => { setActiveTab('storefront'); setMobileMenuOpen(false); }}
-            className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-medium ${activeTab === 'storefront' ? 'bg-[#f4f3f0] text-[#111111] font-semibold' : 'text-[#6f6f6f]'}`}
+            className={`w-full text-left px-4 py-2.5 rounded-2xl text-xs font-semibold ${activeTab === 'storefront' ? 'bg-[#f5f3ef] text-[#111111]' : 'text-[#6f6f6f]'}`}
           >
-            Services
+            Overview
+          </button>
+          <button
+            onClick={() => { setActiveTab('services'); setMobileMenuOpen(false); }}
+            className={`w-full text-left px-4 py-2.5 rounded-2xl text-xs font-semibold ${activeTab === 'services' ? 'bg-[#f5f3ef] text-[#111111]' : 'text-[#6f6f6f]'}`}
+          >
+            All 19 Services & Add-ons
           </button>
           <button
             onClick={() => { setActiveTab('proof'); setMobileMenuOpen(false); }}
-            className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-medium ${activeTab === 'proof' ? 'bg-[#f4f3f0] text-[#111111] font-semibold' : 'text-[#6f6f6f]'}`}
+            className={`w-full text-left px-4 py-2.5 rounded-2xl text-xs font-semibold ${activeTab === 'proof' ? 'bg-[#f5f3ef] text-[#111111]' : 'text-[#6f6f6f]'}`}
           >
-            Results
+            Results & Proof
           </button>
           <button
             onClick={() => { setActiveTab('compare'); setMobileMenuOpen(false); }}
-            className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-medium ${activeTab === 'compare' ? 'bg-[#f4f3f0] text-[#111111] font-semibold' : 'text-[#6f6f6f]'}`}
+            className={`w-full text-left px-4 py-2.5 rounded-2xl text-xs font-semibold ${activeTab === 'compare' ? 'bg-[#f5f3ef] text-[#111111]' : 'text-[#6f6f6f]'}`}
           >
-            Pricing Plans
+            Pricing & Sprints
           </button>
           <button
             onClick={() => { setActiveTab('diagnostic'); setMobileMenuOpen(false); }}
-            className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-between ${activeTab === 'diagnostic' ? 'bg-[#111111] text-white' : 'pill-peach'}`}
+            className={`w-full text-left px-4 py-2.5 rounded-2xl text-xs font-bold flex items-center justify-between ${activeTab === 'diagnostic' ? 'bg-[#111111] text-white' : 'pill-peach'}`}
           >
             <span>Free Brand Audit</span>
             <Compass className="w-4 h-4 text-[#f28c38]" />
           </button>
           <button
             onClick={() => { setActiveTab('workspace'); setMobileMenuOpen(false); }}
-            className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-semibold pill-mint flex items-center justify-between`}
+            className="w-full text-left px-4 py-2.5 rounded-2xl text-xs font-bold pill-mint flex items-center justify-between"
           >
-            <span>Client Hub (Workspace)</span>
-            <Layers className="w-4 h-4" />
+            <span>Client Operations Hub</span>
+            <Layers className="w-4 h-4 text-[#1b4332]" />
           </button>
         </div>
       )}
-    </nav>
+    </header>
   );
 };

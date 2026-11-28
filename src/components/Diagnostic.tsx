@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { DIAGNOSTIC_QUESTIONS, SERVICES } from '../data/catalog';
-import { Compass, Sparkles, Check, ArrowRight, ArrowLeft, Terminal, AlertCircle, ShoppingBag, RefreshCw } from 'lucide-react';
+import { Compass, Sparkles, Check, ArrowRight, ArrowLeft, Terminal, ShoppingBag } from 'lucide-react';
+import { SectionHeading } from './taffy/SectionHeading';
+import { Badge } from './taffy/Badge';
+import { Button } from './taffy/Button';
 
 export const Diagnostic: React.FC = () => {
   const { 
@@ -55,25 +58,20 @@ export const Diagnostic: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-10">
       {/* Header */}
-      <div className="text-center mb-10">
-        <div className="inline-flex items-center gap-1.5 text-xs font-sans uppercase pill-peach px-3.5 py-1 rounded-full mb-3 font-semibold">
-          <Compass className="w-3.5 h-3.5 text-[#f28c38]" />
-          D2C Launch Diagnostic & Profile Scanner
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
-          Where Is Your Brand <span className="text-[#f28c38]">Leaking Orders?</span>
-        </h1>
-        <p className="text-sm text-[#555555] mt-2 max-w-xl mx-auto font-light leading-relaxed">
-          Answer 5 strategic questions and audit your Instagram to calculate your exact 3-phase launch roadmap.
-        </p>
-      </div>
+      <SectionHeading
+        eyebrow="D2C Launch Diagnostic"
+        titlePrimary="Where is your brand"
+        titleSerifAccent="leaking orders?"
+        description="Answer 5 strategic questions and audit your Instagram to calculate your exact 3-phase launch roadmap."
+        showSparkle
+      />
 
       {!showRoadmap ? (
         <div className="space-y-6">
           {/* Diagnostic Progress Stepper */}
-          <div className="taffy-card p-4 flex items-center justify-between text-xs font-sans text-[#6f6f6f]">
+          <div className="taffy-card p-4 flex items-center justify-between text-xs text-[#6f6f6f]">
             <span className="text-[#111111] font-semibold">
               Category {currentStepIndex + 1} of {DIAGNOSTIC_QUESTIONS.length}: <span className="text-[#f28c38] uppercase font-bold">{currentQ.category}</span>
             </span>
@@ -97,9 +95,9 @@ export const Diagnostic: React.FC = () => {
                 {currentQ.question}
               </h3>
               {currentQ.isMulti && (
-                <span className="pill-blue text-[10px] font-semibold px-2.5 py-0.5 rounded-full shrink-0 self-start sm:self-auto">
-                  Multiple Choice (Select all that apply)
-                </span>
+                <Badge variant="sky">
+                  Multiple Choice
+                </Badge>
               )}
             </div>
             <p className="text-xs text-[#6f6f6f] mb-6 leading-relaxed font-light">
@@ -131,15 +129,15 @@ export const Diagnostic: React.FC = () => {
                     onClick={handleToggle}
                     className={`flex items-center justify-between p-4 rounded-2xl cursor-pointer border transition-all ${
                       isSelected 
-                        ? 'bg-[#fef0e3] border-[#f28c38] text-[#111111] shadow-sm' 
-                        : 'bg-[#fafaf8] border-[rgba(17,17,17,0.06)] text-[#555555] hover:border-[rgba(17,17,17,0.15)]'
+                        ? 'bg-[#fef0e3] border-[#f28c38] text-[#111111] shadow-xs' 
+                        : 'bg-white border-black/8 text-[#555555] hover:border-black/20'
                     }`}
                   >
                     <div>
                       <span className={`text-sm font-semibold block ${isSelected ? 'text-[#111111]' : 'text-[#333333]'}`}>
                         {opt.label}
                       </span>
-                      {opt.hint && <span className="text-xs text-[#888888] mt-0.5 block font-sans">{opt.hint}</span>}
+                      {opt.hint && <span className="text-xs text-[#888888] mt-0.5 block">{opt.hint}</span>}
                     </div>
                     <div className={`w-5 h-5 ${isMulti ? 'rounded-md' : 'rounded-full'} border flex items-center justify-center shrink-0 transition-all ${
                       isSelected ? 'bg-[#f28c38] border-[#f28c38] text-white font-bold' : 'border-[#ccc] bg-white'
@@ -153,12 +151,12 @@ export const Diagnostic: React.FC = () => {
 
             {/* Category 1 Extra: Simulated Instagram Scanner */}
             {currentStepIndex === 0 && (
-              <div className="mt-8 pt-6 border-t border-[rgba(17,17,17,0.06)]">
+              <div className="mt-8 pt-6 border-t border-black/6">
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-bold text-[#111111] uppercase tracking-wider font-sans">
+                  <label className="text-xs font-bold text-[#111111] uppercase tracking-wider">
                     Audit Instagram Bio & DM Leaks
                   </label>
-                  <span className="text-[10px] text-[#1e3a29] font-sans pill-mint px-2 py-0.5 rounded-full font-bold">In-Browser Terminal</span>
+                  <Badge variant="mint">In-Browser Terminal</Badge>
                 </div>
                 
                 <div className="flex gap-2">
@@ -167,61 +165,65 @@ export const Diagnostic: React.FC = () => {
                     value={instagramHandle}
                     onChange={e => setInstagramHandle(e.target.value)}
                     placeholder="@yourbrand or instagram.com/brand"
-                    className="flex-1 bg-[#fafaf8] border border-[rgba(17,17,17,0.1)] rounded-full px-4 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#f28c38]"
+                    className="flex-1 bg-[#f5f3ef] border border-black/8 rounded-full px-4 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#f28c38]"
                   />
-                  <button
+                  <Button
+                    variant="dark"
+                    size="sm"
                     onClick={handleRunScan}
                     disabled={isScanning}
-                    className="taffy-btn-dark text-xs font-semibold px-5 py-2.5 flex items-center gap-1.5 shrink-0"
+                    icon={<Terminal className="w-3.5 h-3.5 text-[#f28c38]" />}
                   >
-                    <Terminal className="w-4 h-4 text-[#f28c38]" />
                     {isScanning ? 'Scanning...' : 'Run Audit'}
-                  </button>
+                  </Button>
                 </div>
 
-                {/* Terminal Output */}
-                {(isScanning || scanLogs.length > 0) && (
-                  <div className="mt-3 bg-[#111114] border border-[#222228] rounded-2xl p-4 font-sans text-xs text-[#3bb273] space-y-1 shadow-md">
-                    {scanLogs.map((log, idx) => (
-                      <div key={idx} className="leading-relaxed">
-                        {log}
+                {/* Scan Terminal Console Output */}
+                {scanLogs.length > 0 && (
+                  <div className="mt-4 p-4 rounded-2xl bg-[#111111] text-[#e0ded8] text-xs font-mono space-y-1.5 shadow-inner">
+                    {scanLogs.map((log, i) => (
+                      <div key={i} className="flex items-start gap-2">
+                        <span className="text-[#3bb273]">❯</span>
+                        <span className={log.includes('AUDIT VERDICT') ? 'text-[#f28c38] font-bold' : ''}>{log}</span>
                       </div>
                     ))}
-                    {isScanning && <div className="text-[#888] animate-pulse">_</div>}
+                    {isScanning && <div className="text-xs text-[#888] animate-pulse">Running diagnostic checks...</div>}
                   </div>
                 )}
               </div>
             )}
 
-            {/* Stepper Buttons */}
-            <div className="mt-8 pt-6 border-t border-[rgba(17,17,17,0.06)] flex items-center justify-between">
-              <button
+            {/* Step Navigation Controls */}
+            <div className="mt-8 pt-6 border-t border-black/6 flex items-center justify-between">
+              <Button
+                variant="light"
+                size="md"
+                onClick={() => setCurrentStepIndex(prev => Math.max(0, prev - 1))}
                 disabled={currentStepIndex === 0}
-                onClick={() => setCurrentStepIndex(prev => prev - 1)}
-                className={`flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-full transition ${
-                  currentStepIndex === 0 ? 'opacity-30 cursor-not-allowed text-[#999]' : 'taffy-btn-light'
-                }`}
+                icon={<ArrowLeft className="w-3.5 h-3.5" />}
+                iconPosition="left"
               >
-                <ArrowLeft className="w-4 h-4" />
-                Back
-              </button>
+                Previous
+              </Button>
 
               {currentStepIndex < DIAGNOSTIC_QUESTIONS.length - 1 ? (
-                <button
-                  onClick={() => setCurrentStepIndex(prev => prev + 1)}
-                  className="taffy-btn-dark px-6 py-2.5 text-xs font-semibold flex items-center gap-1.5"
+                <Button
+                  variant="dark"
+                  size="md"
+                  onClick={() => setCurrentStepIndex(prev => Math.min(DIAGNOSTIC_QUESTIONS.length - 1, prev + 1))}
+                  icon={<ArrowRight className="w-3.5 h-3.5 text-[#f28c38]" />}
                 >
-                  <span>Next Question</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                  Next Category
+                </Button>
               ) : (
-                <button
+                <Button
+                  variant="accent"
+                  size="md"
                   onClick={handleFinishDiagnostic}
-                  className="taffy-btn-dark px-6 py-3 text-xs font-bold uppercase tracking-wider flex items-center gap-2"
+                  icon={<Sparkles className="w-3.5 h-3.5 text-white" />}
                 >
-                  <Sparkles className="w-4 h-4 text-[#f28c38]" />
-                  <span>Generate Custom Launch Roadmap</span>
-                </button>
+                  Generate My 3-Phase Roadmap
+                </Button>
               )}
             </div>
           </div>
@@ -230,32 +232,36 @@ export const Diagnostic: React.FC = () => {
         /* ROADMAP OUTPUT CONTAINER */
         <div className="space-y-8">
           <div className="taffy-card p-6 sm:p-8">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-[rgba(17,17,17,0.06)]">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-black/6">
               <div>
-                <span className="text-[11px] font-sans uppercase pill-mint px-2.5 py-0.5 rounded-full font-semibold">
-                  Diagnostic Verified
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111] mt-1.5">Your 3-Phase D2C Launch Roadmap</h2>
-                <p className="text-xs text-[#6f6f6f] mt-0.5 font-light">Deterministic sequencing based on your channel friction and brand maturity.</p>
+                <Badge variant="mint">Diagnostic Verified</Badge>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111] mt-1.5">
+                  Your 3-Phase D2C Launch Roadmap
+                </h2>
+                <p className="text-xs text-[#6f6f6f] mt-0.5 font-light">
+                  Deterministic sequencing based on your channel friction and brand maturity.
+                </p>
               </div>
 
               <div className="flex items-center gap-2">
-                <button
+                <Button
+                  variant="light"
+                  size="sm"
                   onClick={() => setShowRoadmap(false)}
-                  className="text-xs text-[#6f6f6f] hover:text-[#111111] taffy-btn-light px-4 py-2"
                 >
                   Edit Answers
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="dark"
+                  size="sm"
                   onClick={() => {
                     syncRoadmapToCart();
                     setIsCartOpen(true);
                   }}
-                  className="taffy-btn-dark text-xs font-bold px-5 py-2.5 flex items-center gap-2"
+                  icon={<ShoppingBag className="w-3.5 h-3.5 text-[#f28c38]" />}
                 >
-                  <ShoppingBag className="w-4 h-4 text-[#f28c38]" />
-                  <span>Sync Roadmap to Bag</span>
-                </button>
+                  Sync Roadmap to Bag
+                </Button>
               </div>
             </div>
 
@@ -270,10 +276,10 @@ export const Diagnostic: React.FC = () => {
                 };
 
                 return (
-                  <div key={phaseNum} className="border border-[rgba(17,17,17,0.07)] bg-[#fafaf8] rounded-2xl p-5 shadow-sm">
-                    <h3 className="text-sm font-bold text-[#111111] font-sans uppercase tracking-wider mb-3 flex items-center justify-between">
+                  <div key={phaseNum} className="border border-black/8 bg-[#fafaf8] rounded-2xl p-5 shadow-xs">
+                    <h3 className="text-sm font-bold text-[#111111] uppercase tracking-wider mb-3 flex items-center justify-between">
                       <span>{phaseTitles[phaseNum]}</span>
-                      <span className="text-[10px] text-[#1e3a29] pill-mint px-2.5 py-0.5 rounded-full font-semibold">Sprint {phaseNum}</span>
+                      <Badge variant="mint">Sprint {phaseNum}</Badge>
                     </h3>
 
                     {phaseRecs.length === 0 ? (
@@ -287,25 +293,21 @@ export const Diagnostic: React.FC = () => {
                           return (
                             <div 
                               key={rec.serviceId}
-                              className="bg-white border border-[rgba(17,17,17,0.06)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm"
+                              className="bg-white border border-black/6 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
                             >
                               <div className="space-y-1">
                                 <div className="flex items-center gap-2">
-                                  <span className={`text-[10px] font-sans uppercase font-bold px-2.5 py-0.5 rounded-full ${
-                                    rec.tier === 'BUY_NOW' ? 'pill-mint' :
-                                    rec.tier === 'BUY_LATER' ? 'pill-peach' :
-                                    'bg-[#e8e6e2] text-[#6f6f6f]'
-                                  }`}>
+                                  <Badge variant={rec.tier === 'BUY_NOW' ? 'mint' : rec.tier === 'BUY_LATER' ? 'peach' : 'neutral'}>
                                     {rec.tier === 'BUY_NOW' ? 'BUY NOW' : rec.tier === 'BUY_LATER' ? 'BUY LATER' : 'SKIP FOR NOW'}
-                                  </span>
+                                  </Badge>
                                   <span className="text-sm font-bold text-[#111111]">{s.name}</span>
                                 </div>
                                 <p className="text-xs text-[#6f6f6f] leading-snug">{rec.reason}</p>
                               </div>
 
                               <div className="text-right shrink-0">
-                                <span className="font-sans text-xs text-[#f28c38] font-bold block">{s.priceRange}</span>
-                                <span className="text-[11px] text-[#888888] font-sans">{s.turnaround}</span>
+                                <span className="text-xs text-[#f28c38] font-bold block">{s.priceRange}</span>
+                                <span className="text-[11px] text-[#888888]">{s.turnaround}</span>
                               </div>
                             </div>
                           );
