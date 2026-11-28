@@ -91,21 +91,44 @@ export const Diagnostic: React.FC = () => {
 
           {/* Current Question Box in Taffy Light Card */}
           <div className="taffy-card p-6 sm:p-8">
-            <h3 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight mb-2">
-              {currentQ.question}
-            </h3>
+            {/* Question Header & Multi-select indicator */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
+                {currentQ.question}
+              </h3>
+              {currentQ.isMulti && (
+                <span className="pill-blue text-[10px] font-semibold px-2.5 py-0.5 rounded-full shrink-0 self-start sm:self-auto">
+                  Multiple Choice (Select all that apply)
+                </span>
+              )}
+            </div>
             <p className="text-xs text-[#6f6f6f] mb-6 leading-relaxed font-light">
               {currentQ.helpText}
             </p>
 
-            {/* Render Question Options */}
+            {/* Render Question Options (Single or Multi-select) */}
             <div className="space-y-2.5">
               {currentQ.options.map(opt => {
-                const isSelected = diagnosticAnswers[currentQ.id] === opt.value;
+                const isMulti = currentQ.isMulti;
+                const currentVal = diagnosticAnswers[currentQ.id] || '';
+                const selectedList = isMulti ? currentVal.split(',').filter(Boolean) : [currentVal];
+                const isSelected = selectedList.includes(opt.value);
+
+                const handleToggle = () => {
+                  if (isMulti) {
+                    const updated = isSelected
+                      ? selectedList.filter(v => v !== opt.value)
+                      : [...selectedList, opt.value];
+                    setDiagnosticAnswer(currentQ.id, updated.join(','));
+                  } else {
+                    setDiagnosticAnswer(currentQ.id, opt.value);
+                  }
+                };
+
                 return (
                   <div
                     key={opt.value}
-                    onClick={() => setDiagnosticAnswer(currentQ.id, opt.value)}
+                    onClick={handleToggle}
                     className={`flex items-center justify-between p-4 rounded-2xl cursor-pointer border transition-all ${
                       isSelected 
                         ? 'bg-[#fef0e3] border-[#f28c38] text-[#111111] shadow-sm' 
@@ -118,8 +141,8 @@ export const Diagnostic: React.FC = () => {
                       </span>
                       {opt.hint && <span className="text-xs text-[#888888] mt-0.5 block font-sans">{opt.hint}</span>}
                     </div>
-                    <div className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
-                      isSelected ? 'bg-[#f28c38] border-[#f28c38] text-white font-bold' : 'border-[#ccc]'
+                    <div className={`w-5 h-5 ${isMulti ? 'rounded-md' : 'rounded-full'} border flex items-center justify-center shrink-0 transition-all ${
+                      isSelected ? 'bg-[#f28c38] border-[#f28c38] text-white font-bold' : 'border-[#ccc] bg-white'
                     }`}>
                       {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
                     </div>

@@ -8,7 +8,7 @@ export interface ServiceAddon {
 export interface ServiceProduct {
   id: string;
   name: string;
-  category: 'web' | 'brand' | 'media' | 'retention';
+  category: 'web' | 'creative' | 'growth' | 'addon';
   categoryNeed: 'zero-to-one' | 'conversion' | 'retention' | 'creative';
   priceRange: string;
   minPrice: number;
@@ -25,6 +25,15 @@ export interface ServiceProduct {
   dependencies: string[];
   leadSpecialist: string;
   addons: ServiceAddon[];
+  image: string;
+  usabilityScore: number;
+  usabilityLabel: string;
+  howItHelps: {
+    problem: string;
+    solution: string;
+    whoNeedsIt: string;
+    expectedRoi: string;
+  };
 }
 
 export interface DiagnosticQuestion {
@@ -33,6 +42,7 @@ export interface DiagnosticQuestion {
   question: string;
   helpText: string;
   type: 'pills' | 'cards' | 'rating' | 'slider';
+  isMulti?: boolean;
   options: { label: string; value: string; hint?: string }[];
 }
 
@@ -84,452 +94,791 @@ export interface FaqItem {
 }
 
 export const SERVICES: ServiceProduct[] = [
+  // ==========================================
+  // WEB DESIGN & STOREFRONTS (5 Services)
+  // ==========================================
   {
-    id: 'srv-ecom-web',
-    name: 'D2C E-Commerce Storefront',
+    id: 'srv-shopify-web',
+    name: 'Shopify Website Architecture',
     category: 'web',
     categoryNeed: 'conversion',
     priceRange: '₹45,000 – ₹65,000',
     minPrice: 45000,
     maxPrice: 65000,
-    turnaround: '3 Weeks',
+    turnaround: '2–3 Weeks',
     rating: 4.9,
-    reviewsCount: 42,
+    reviewsCount: 48,
     badge: 'Bestseller',
     badgeColor: 'amber',
-    tagline: 'Engineered for mobile 1-click checkouts and paid social conversion.',
-    businessOutcome: 'Replaces leaky DM ordering with a high-speed Shopify storefront built to capture UPI impulse buys in under 3 clicks.',
+    tagline: 'High-speed Shopify store engineered for mobile 1-click UPI checkout and paid social conversion.',
+    businessOutcome: 'Replaces leaky manual DM orders with an automated Shopify store that closes mobile impulse buyers in under 3 clicks.',
     included: [
-      'Up to 8 custom responsive conversion sections',
-      '1-Click UPI & Razorpay/Cashfree gateway integration',
-      'Mobile drawer cart with in-cart order bumps & upsells',
-      'Meta Pixel CAPI & GA4 analytics configuration',
-      'Speed score optimization (under 2s mobile load)'
+      'Up to 8 custom responsive conversion sections & landing pages',
+      '1-Click UPI (Google Pay, PhonePe, Paytm) & Razorpay/Cashfree gateway',
+      'Slide-out mobile cart drawer with instant upsell order bumps',
+      'Meta Conversions API (CAPI) & GA4 ecommerce event tracking',
+      'Sub-2 second mobile speed guarantee across 4G/5G connections'
     ],
     excluded: [
-      'Product photography (requires studio/AI photography pack)',
-      'Copywriting for catalogues > 10 SKUs',
-      'Custom headless React or mobile native app build'
+      'Product photoshoot production (available as add-on)',
+      'Copywriting for catalogues exceeding 15 SKUs',
+      'Monthly Shopify hosting fees ($39/mo paid directly to Shopify)'
     ],
-    dependencies: ['srv-logo-quick', 'srv-rebrand'],
-    leadSpecialist: 'Ansh Kapila (UI/UX Principal) & Senior Fullstack Partner',
+    dependencies: ['srv-logo-quick'],
+    leadSpecialist: 'Ansh Kapila (UI/UX Principal) & Fullstack Shopify Partner',
     addons: [
       { id: 'add-ecom-whatsapp', name: 'Automated Abandoned Cart WhatsApp Flow', price: 4000, description: 'Recovers 8-15% of dropped checkouts automatically via WhatsApp API.' },
-      { id: 'add-ecom-quiz', name: 'Custom Skincare/Product Routine Finder Quiz', price: 6500, description: 'Interactive decision tree on the storefront that recommends products.' },
+      { id: 'add-ecom-quiz', name: 'Custom Product Routine Finder Quiz', price: 6500, description: 'Interactive quiz on the storefront that recommends personalized bundles.' },
       { id: 'add-ecom-reviews', name: 'Verified Photo Reviews & Trust Badge Integration', price: 3000, description: 'Imports and structures visual social proof directly into PDP sections.' }
-    ]
+    ],
+    image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 98,
+    usabilityLabel: 'Usability Score',
+    howItHelps: {
+      problem: 'Founders lose 60%+ of interested Instagram buyers because ordering via DM requires manual chatting, payment screenshots, and manual address collection.',
+      solution: 'Deploys a battle-tested Shopify storefront with instant 1-click mobile UPI checkout, automated order confirmations, and in-cart upsells.',
+      whoNeedsIt: 'Any brand generating sales through DMs or launching on Meta/TikTok ads that needs automated, instant transactions.',
+      expectedRoi: '2.5× to 4× increase in checkout completion rates with zero manual order-taking time.'
+    }
   },
   {
-    id: 'srv-b2b-web',
-    name: 'B2B Authority Website & Lead Engine',
+    id: 'srv-wordpress-web',
+    name: 'WordPress & WooCommerce Website',
     category: 'web',
-    categoryNeed: 'zero-to-one',
+    categoryNeed: 'conversion',
     priceRange: '₹38,000 – ₹55,000',
     minPrice: 38000,
     maxPrice: 55000,
-    turnaround: '2.5 Weeks',
+    turnaround: '2 Weeks',
     rating: 4.8,
-    reviewsCount: 29,
-    badge: 'High Impact',
+    reviewsCount: 36,
+    badge: 'Zero Monthly SaaS',
     badgeColor: 'blue',
-    tagline: 'A credible digital headquarters that turns institutional skeptics into inbound inquiries.',
-    businessOutcome: 'Positions manufacturer, agency, or B2B enterprise with case-study proof, clear positioning, and automated meeting booking.',
+    tagline: 'Custom WordPress & WooCommerce build with zero platform commission fees and full content control.',
+    businessOutcome: 'Provides complete ownership of your website data, custom editorial blog engine, and self-hosted WooCommerce store.',
     included: [
-      '6 Structured conversion pages (Home, About/Thesis, 3x Services, Case Studies, Contact)',
-      'Interactive Case Study breakdown template',
-      'Calendly / CRM webhook routing',
-      'Core Web Vitals 90+ performance guarantee'
+      'Custom Elementor Pro / Gutenberg lightweight block theme',
+      'WooCommerce product catalog, cart, and UPI payment gateway setup',
+      'Editorial SEO magazine & blog publishing engine',
+      'Automated database backups & SSL security hardening',
+      'Full administrative ownership with zero recurring platform commissions'
     ],
     excluded: [
-      'Custom customer portal/dashboard backend',
-      'Multi-language localization and translation'
+      'Web hosting server plan (we recommend Hostinger or Cloudways)',
+      'Custom PHP plugin development beyond core WooCommerce'
     ],
     dependencies: ['srv-logo-quick'],
-    leadSpecialist: 'Ansh Kapila (Strategy & Design Lead)',
+    leadSpecialist: 'Senior WordPress / WooCommerce Architect',
     addons: [
-      { id: 'add-b2b-deck', name: 'Interactive Web Pitch Deck Embed', price: 5000, description: 'Turn your PDF credentials into an interactive password-protected link.' }
-    ]
+      { id: 'add-wp-multicurrency', name: 'Multi-Currency Auto-Detection Switcher', price: 3500, description: 'Shows prices in USD, EUR, GBP, and INR dynamically by user location.' },
+      { id: 'add-wp-lms', name: 'Member Portal / Video Course Add-on', price: 8000, description: 'Gated customer library for brand masterclasses or community content.' }
+    ],
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 94,
+    usabilityLabel: 'Usability Score',
+    howItHelps: {
+      problem: 'Brands paying high monthly Shopify app subscriptions or locked out of editorial blog storytelling flexibility.',
+      solution: 'Custom WordPress/WooCommerce platform tailored for long-form organic content, high SEO ranking, and zero-tax checkout.',
+      whoNeedsIt: 'Content-driven D2C brands, organic search leaders, and lifestyle founders who want 100% platform ownership.',
+      expectedRoi: 'Eliminates ₹3,000–₹8,000 in monthly Shopify app fees while compounding organic SEO search traffic.'
+    }
   },
   {
-    id: 'srv-rebrand',
-    name: 'Complete Brand Pivot & Rebranding',
-    category: 'brand',
-    categoryNeed: 'zero-to-one',
-    priceRange: '₹50,000 – ₹75,000',
-    minPrice: 50000,
-    maxPrice: 75000,
-    turnaround: '3 Weeks',
-    rating: 5.0,
-    reviewsCount: 34,
-    badge: 'Founders Pick',
-    badgeColor: 'pink',
-    tagline: 'When your product outgrew its amateur freelancer logo and needs market authority.',
-    businessOutcome: 'Establishes visual distinction and category positioning that justifies premium price points.',
+    id: 'srv-landing-page',
+    name: 'High-Converting Landing Page Sprint',
+    category: 'web',
+    categoryNeed: 'conversion',
+    priceRange: '₹24,000 – ₹35,000',
+    minPrice: 24000,
+    maxPrice: 35000,
+    turnaround: '5 Days',
+    rating: 4.9,
+    reviewsCount: 41,
+    badge: 'Fast Delivery',
+    badgeColor: 'sage',
+    tagline: 'Dedicated single-product landing page built to turn cold ad clicks into verified orders.',
+    businessOutcome: 'Increases Meta & Google ad ROAS by removing distracting navigation menus and focusing 100% of visitor attention on the offer.',
     included: [
-      'Market positioning & differentiator thesis',
-      'Full typography system & custom color token kit',
-      '3 Distinct primary/secondary logo concept explorations',
-      '40-Page Brand Bible (Tone of voice, photo rules, layout standards)'
+      'Single long-form direct-response product page (10 modular sections)',
+      'A/B test ready layout with sticky mobile buy-now bar',
+      'Visual breakdown of ingredients, clinical trials, or materials',
+      'Verified social proof review wall & video testimonial carousel',
+      'Direct gateway checkout without navigating through collection pages'
     ],
     excluded: [
-      'Physical factory exterior signage fabrication',
-      'Trademark filing & government legal fees'
+      'Multi-page site build or catalog browsing',
+      'Video ad shooting (purchased separately)'
     ],
     dependencies: [],
-    leadSpecialist: 'Ansh Kapila & Brand Strategy Fellow',
+    leadSpecialist: 'Direct-Response Conversion Specialist',
     addons: [
-      { id: 'add-brand-social', name: '20 Custom Social Media Vector Templates (Figma)', price: 7000, description: 'Ready-to-use carousel, story, and post templates locked to your new brand.' }
-    ]
+      { id: 'add-lander-ab', name: 'Secondary Headline & Hero A/B Variant', price: 4000, description: 'Pre-configured variant in Google Optimize / VWO to test two hooks.' }
+    ],
+    image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 96,
+    usabilityLabel: 'Brand Fit',
+    howItHelps: {
+      problem: 'Sending paid traffic to a generic homepage where visitors get confused, browse around, and exit without buying.',
+      solution: 'A focused, distraction-free landing page designed strictly to answer objections and close the sale on the first visit.',
+      whoNeedsIt: 'Brands spending ₹25,000+ monthly on Meta/Google Ads looking to double their conversion rate.',
+      expectedRoi: 'Typically lifts cold traffic conversion from 1.2% to 3.4%+, slashing customer acquisition cost.'
+    }
+  },
+  {
+    id: 'srv-speed-upi',
+    name: 'Mobile Speed & 1-Click UPI Optimization',
+    category: 'web',
+    categoryNeed: 'conversion',
+    priceRange: '₹18,000 – ₹28,000',
+    minPrice: 18000,
+    maxPrice: 28000,
+    turnaround: '4 Days',
+    rating: 5.0,
+    reviewsCount: 52,
+    badge: 'Instant Uplift',
+    badgeColor: 'amber',
+    tagline: 'Cuts mobile load times under 1.8 seconds and removes checkout friction for Indian buyers.',
+    businessOutcome: 'Reduces mobile drop-offs by optimizing JavaScript payloads, compressing assets, and installing fast native UPI intent.',
+    included: [
+      'Theme script audit & removal of legacy unused app tags',
+      'Next-gen WebP image compression with responsive srcset',
+      '1-Click Indian UPI checkout intent flow (Google Pay, PhonePe, Paytm)',
+      'Critical CSS rendering & browser caching optimization',
+      'Before / after Google PageSpeed Insights & Core Web Vitals audit'
+    ],
+    excluded: [
+      'Full theme redesign or layout restructuring',
+      'Third-party hosting server hardware migrations'
+    ],
+    dependencies: [],
+    leadSpecialist: 'Performance Optimization Engineer',
+    addons: [
+      { id: 'add-speed-audit', name: 'Monthly Speed Monitoring & Cache Guard', price: 2500, description: 'Ensures newly added apps do not degrade your 90+ speed score.' }
+    ],
+    image: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 99,
+    usabilityLabel: 'ROI Impact',
+    howItHelps: {
+      problem: 'Slow stores lose 53% of mobile visits if a page takes more than 3 seconds to load, burning ad spend.',
+      solution: 'Eliminates bloated JavaScript, minifies theme files, and streamlines the checkout steps.',
+      whoNeedsIt: 'Existing stores whose Google PageSpeed score is under 60 or whose mobile bounce rate is over 55%.',
+      expectedRoi: 'Immediate 20–35% reduction in bounce rate and noticeable drop in ad cost per acquisition.'
+    }
+  },
+  {
+    id: 'srv-headless-web',
+    name: 'Custom Headless Storefront (Next.js)',
+    category: 'web',
+    categoryNeed: 'conversion',
+    priceRange: '₹85,000 – ₹1,20,000',
+    minPrice: 85000,
+    maxPrice: 120000,
+    turnaround: '4 Weeks',
+    rating: 4.9,
+    reviewsCount: 19,
+    badge: 'Enterprise Tier',
+    badgeColor: 'pink',
+    tagline: 'Next.js React frontend powered by Shopify Storefront API for millisecond page switches and custom 3D builds.',
+    businessOutcome: 'Provides an unmatched app-like shopping experience with instant page transitions and infinite customizability.',
+    included: [
+      'Next.js 15 App Router architecture hosted on Vercel Edge',
+      'Shopify Storefront GraphQL API integration for orders & inventory',
+      'Sub-50ms instant client-side route transitions',
+      'Interactive 3D product customizer & custom bundle builder',
+      'Tailwind CSS design system synchronized to brand design tokens'
+    ],
+    excluded: [
+      'Custom warehouse inventory backend from scratch (uses Shopify admin)',
+      'Native iOS/Android App Store release (purchased separately)'
+    ],
+    dependencies: ['srv-shopify-web'],
+    leadSpecialist: 'Principal Frontend Architect & Vercel Partner',
+    addons: [
+      { id: 'add-headless-global', name: 'Global Geo-IP Edge Localization', price: 12000, description: 'Dynamically routes visitors to regional currencies, tax zones, and languages.' }
+    ],
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 92,
+    usabilityLabel: 'Usability Score',
+    howItHelps: {
+      problem: 'Liquid template limitations preventing brands from building complex interactive routines, 3D customizers, and app-speed transitions.',
+      solution: 'Separates the fast Next.js React frontend from the robust Shopify backend, offering the best of both worlds.',
+      whoNeedsIt: 'High-growth D2C scale-ups generating ₹10L+ monthly revenue wanting unmatched brand differentiation.',
+      expectedRoi: 'Zero-latency mobile browsing that delivers industry-leading 4.5%+ conversion rates.'
+    }
+  },
+
+  // ==========================================
+  // CREATIVE & PACKAGING LAB (5 Services)
+  // ==========================================
+  {
+    id: 'srv-packaging',
+    name: '3D Packaging & Monocarton Dieline Lab',
+    category: 'creative',
+    categoryNeed: 'zero-to-one',
+    priceRange: '₹28,000 – ₹42,000',
+    minPrice: 28000,
+    maxPrice: 42000,
+    turnaround: '10 Days',
+    rating: 4.9,
+    reviewsCount: 63,
+    badge: 'Factory Spec',
+    badgeColor: 'peach',
+    tagline: 'Print-ready monocarton dielines, bottle wraps, and spot UV foil layers ready for factory production.',
+    businessOutcome: 'Ensures your boxes and labels print with razor-sharp alignment, zero bleed errors, and compliant regulatory text.',
+    included: [
+      'Vector 1:1 scale outer monocarton dieline (.AI, .PDF vector)',
+      'Primary container label wrap (bottle, jar, tube, or pouch)',
+      'Spot UV foil and embossing layer mask separation',
+      'FSSAI / Drug / Legal Metrology barcode & compliance placement',
+      'Photorealistic 3D box fold preview for founder sign-off'
+    ],
+    excluded: [
+      'Physical paper sample printing or courier delivery',
+      'Custom structural cardboard mold engineering'
+    ],
+    dependencies: ['srv-logo-quick'],
+    leadSpecialist: 'Senior Packaging & Print Production Specialist',
+    addons: [
+      { id: 'add-pack-variant', name: 'Additional Flavor / Fragrance SKU Dieline', price: 4500, description: 'Adapts approved monocarton dieline to secondary SKU colorways and labels.' }
+    ],
+    image: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 97,
+    usabilityLabel: 'Usability Score',
+    howItHelps: {
+      problem: 'Sending amateur files to carton printers results in blurred text, misaligned folds, and ₹50,000+ wasted reprint runs.',
+      solution: 'We deliver calibrated CMYK 300 DPI vector dielines built to your manufacturer’s exact die-cut tolerances.',
+      whoNeedsIt: 'D2C skincare, food, beverage, and wellness brands preparing their first or updated production run.',
+      expectedRoi: 'Eliminates 100% of printing alignment errors and saves weeks of factory back-and-forth.'
+    }
+  },
+  {
+    id: 'srv-video-ads',
+    name: 'High-Hook UGC Ad Reels System',
+    category: 'creative',
+    categoryNeed: 'creative',
+    priceRange: '₹25,000 – ₹40,000',
+    minPrice: 25000,
+    maxPrice: 40000,
+    turnaround: '7 Days',
+    rating: 4.9,
+    reviewsCount: 71,
+    badge: 'Viral Tested',
+    badgeColor: 'pink',
+    tagline: 'Scripted 9:16 vertical reels designed to stop the scroll and lower customer acquisition costs.',
+    businessOutcome: 'Provides 4 tested creative ad assets featuring 3 distinct 0–3 second opening hook variations to beat ad fatigue.',
+    included: [
+      '4 Scripted vertical UGC videos (9:16 format for Reels & TikTok)',
+      '3 Distinct opening hook variations per video (Problem hook, ASMR texture hook, Result hook)',
+      'Kinetic caption typography & audio sound design',
+      'Platform safe-zone alignment (ensures text isn’t cut off by UI)',
+      'High-resolution raw video exports ready for Ads Manager upload'
+    ],
+    excluded: [
+      'Celebrity / Tier-1 influencer licensing fees',
+      'Direct ad media budget spend'
+    ],
+    dependencies: [],
+    leadSpecialist: 'Short-Form Ad Creative Director',
+    addons: [
+      { id: 'add-reel-ugc-creator', name: 'Dedicated Niche Creator Actor Casting', price: 6000, description: 'Sources and manages an on-camera creator matching your target customer demographic.' }
+    ],
+    image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 98,
+    usabilityLabel: 'Usability Score',
+    howItHelps: {
+      problem: 'Polished aesthetic product videos that look like television commercials get scrolled past in under 0.8 seconds on Instagram.',
+      solution: 'Produces native short-form direct-response UGC hooks that look authentic, hold attention, and drive high CTR.',
+      whoNeedsIt: 'Brands struggling with rising Meta CPMs or creative fatigue on their existing ad accounts.',
+      expectedRoi: 'Increases click-through-rates (CTR) by 2× to 3× and drops customer acquisition cost significantly.'
+    }
   },
   {
     id: 'srv-logo-quick',
-    name: 'Identity Sprint & Vector Logo System',
-    category: 'brand',
+    name: 'Visual Identity & Vector Tokens',
+    category: 'creative',
     categoryNeed: 'zero-to-one',
     priceRange: '₹22,000 – ₹32,000',
     minPrice: 22000,
     maxPrice: 32000,
     turnaround: '7 Days',
     rating: 4.9,
-    reviewsCount: 51,
-    badge: 'Fast Turnaround',
+    reviewsCount: 54,
+    badge: 'Quick Launch',
     badgeColor: 'sage',
-    tagline: 'Clean, production-ready vector marks and typography for founders moving fast.',
-    businessOutcome: 'Gives your brand a legitimate, scalable vector identity ready for packaging and storefront without a 6-week agency wait.',
+    tagline: 'Production-ready vector brand marks, favicon assets, and color token bible locked for digital and print.',
+    businessOutcome: 'Establishes a cohesive, premium brand mark that looks credible across packaging, web, and social media.',
     included: [
-      'Primary wordmark, submark, and mobile favicon marks',
-      'Clean vector master exports (.SVG, .EPS, .PDF, .PNG)',
-      'Color palette specifications (HEX, RGB, CMYK for print)',
-      'Web-safe & font pairing recommendations'
+      'Primary wordmark, secondary submark, and mobile favicon marks',
+      'Clean vector master files (.SVG, .EPS, .PDF, transparent .PNG)',
+      'Color palette specifications (HEX, RGB, CMYK for packaging)',
+      'Typography pairing rules and licensing recommendations',
+      '1-Page Brand Token Spec Sheet for team and vendor handoffs'
     ],
     excluded: [
-      'Extensive 50-page brand strategy documentation',
+      '50-page theoretical brand strategy documents',
       'Packaging dieline creation (purchased separately)'
     ],
     dependencies: [],
-    leadSpecialist: 'Senior Brand Designer',
+    leadSpecialist: 'Brand Identity Principal',
     addons: [
       { id: 'add-logo-animation', name: 'Motion SVG / Lottie Logo Reveal', price: 3500, description: 'Smooth 3-second animated mark for website pre-loaders and video outros.' }
-    ]
+    ],
+    image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 95,
+    usabilityLabel: 'Brand Impact',
+    howItHelps: {
+      problem: 'Using pixelated Canva logos or generic AI vector marks that fail when blown up on packaging boxes or shrunk onto mobile favicons.',
+      solution: 'Hand-crafted vector typographic marks designed to scale cleanly from a 16px favicon to a 10-foot outdoor billboard.',
+      whoNeedsIt: 'Early-stage founders who need a legitimate visual identity to launch without paying ₹1.5L+ agency retainers.',
+      expectedRoi: 'Instant credibility that justifies premium pricing on your very first product batch.'
+    }
   },
   {
-    id: 'srv-packaging',
-    name: 'Packaging & Label Dieline System',
-    category: 'brand',
-    categoryNeed: 'zero-to-one',
-    priceRange: '₹28,000 – ₹42,000',
-    minPrice: 28000,
-    maxPrice: 42000,
-    turnaround: '2 Weeks',
-    rating: 4.9,
-    reviewsCount: 38,
-    badge: 'Shelf Ready',
-    badgeColor: 'peach',
-    tagline: 'Print-ready carton dielines and bottle wraps that look like luxury retail on the shelf.',
-    businessOutcome: 'Bridges graphic identity and factory manufacturing specs without costly reprint blunders.',
-    included: [
-      'Outer monocarton dieline layout (top, bottom, sides)',
-      'Primary container label / jar wrap specification',
-      'Mandatory regulatory text layout (MRP, Net Wt, FSSAI/Cosmetic, Batch)',
-      'Print-ready CMYK PDF exports with spot UV / foil layer masks'
-    ],
-    excluded: [
-      'Physical paperboard fabrication and printing',
-      'Custom 3D CAD bottle mold engineering'
-    ],
-    dependencies: ['srv-logo-quick', 'srv-rebrand'],
-    leadSpecialist: 'Industrial Packaging Specialist & Art Director',
-    addons: [
-      { id: 'add-pack-unboxing', name: 'Unboxing Thank You Card & Product Guide Insert', price: 4000, description: 'Creates an emotional unboxing experience with usage instructions.' }
-    ]
-  },
-  {
-    id: 'srv-photo-ai',
-    name: 'AI Product Creative & Texture Lab',
-    category: 'media',
+    id: 'srv-3d-renders',
+    name: 'Photorealistic Product 3D Renders',
+    category: 'creative',
     categoryNeed: 'creative',
-    priceRange: '₹18,000 – ₹26,000',
+    priceRange: '₹18,000 – ₹30,000',
     minPrice: 18000,
-    maxPrice: 26000,
+    maxPrice: 30000,
     turnaround: '5 Days',
     rating: 4.8,
-    reviewsCount: 64,
-    badge: 'Popular',
-    badgeColor: 'sage',
-    tagline: 'High-end aesthetic bottle flatlays and ingredient textures at 80% lower cost than physical shoots.',
-    businessOutcome: 'Fills your website and ad pipeline with rich, consistent visual assets without scheduling models or studio rentals.',
+    reviewsCount: 39,
+    badge: 'Studio Grade',
+    badgeColor: 'blue',
+    tagline: '4K photorealistic 3D product renders with realistic textures, lighting, and shadow physics.',
+    businessOutcome: 'Enables high-converting pre-orders and storefront visuals weeks before physical packaging lands at your warehouse.',
     included: [
-      '20 High-resolution commercial product visuals',
-      'Consistent studio lighting, marble, water and bathroom environments',
-      'Ingredient callout and texture macro closeups',
-      'Multi-ratio exports (1:1, 4:5, 16:9) ready for Shopify & Meta ads'
+      '5 Studio-grade 4K product renders (Front, Angle, Texture, Flatlay, Group)',
+      'Accurate container glass/plastic materials and metallic foil reflections',
+      'Transparent background PNG cutouts for instant website insertion',
+      'Color and lighting calibrated to real-world studio lighting',
+      'Revision pass for label text adjustments'
     ],
     excluded: [
-      'Physical product return logistics',
-      'Real celebrity human face modeling'
-    ],
-    dependencies: [],
-    leadSpecialist: 'AI Creative Director & Retoucher',
-    addons: [
-      { id: 'add-photo-extra10', name: '+10 Additional Creative Concept Environments', price: 5000, description: 'Expands library with seasonal holiday and outdoor themes.' }
-    ]
-  },
-  {
-    id: 'srv-photo-real',
-    name: 'Real Production Studio Shoot',
-    category: 'media',
-    categoryNeed: 'creative',
-    priceRange: '₹45,000 – ₹80,000',
-    minPrice: 45000,
-    maxPrice: 80000,
-    turnaround: '2 Weeks',
-    rating: 5.0,
-    reviewsCount: 22,
-    badge: 'Editorial',
-    badgeColor: 'amber',
-    tagline: 'Physical studio lighting, real hand models, and crisp product macro photography.',
-    businessOutcome: 'Essential when your product texture, glass refraction, and physical weight demand undeniable authenticity.',
-    included: [
-      'Studio rental, lighting, and dedicated art direction',
-      '15 Curated, retouched commercial lifestyle & packshot images',
-      'Hand model styling for product application shots',
-      'Complete color-graded master exports'
-    ],
-    excluded: [
-      'Celebrity / top-tier model appearance fees',
-      'Travel and location shoots outside the studio studio'
+      'Physical product sampling or photography studio rental',
+      'Full 3D video animation (available as add-on)'
     ],
     dependencies: ['srv-packaging'],
-    leadSpecialist: 'Commercial Photographer & Studio Team',
+    leadSpecialist: '3D CGI Artist & Lighting Specialist',
     addons: [
-      { id: 'add-real-reels', name: 'Raw Behind-The-Scenes 4K B-Roll Pack', price: 6000, description: '30+ short raw video snippets of the shoot for gritty founder social content.' }
-    ]
+      { id: 'add-3d-turntable', name: '360-Degree Interactive Web Turntable', price: 5000, description: 'Interactive 360 drag-to-rotate component embeddable on product pages.' }
+    ],
+    image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 94,
+    usabilityLabel: 'Usability Score',
+    howItHelps: {
+      problem: 'Physical photoshoots take weeks, require expensive studio rentals, and look amateur when done on an iPhone.',
+      solution: '3D CAD-accurate digital product models with luxury studio lighting, condensation, and crisp labels.',
+      whoNeedsIt: 'Brands taking pre-orders or wanting luxury-grade visual assets for their storefront and ad creative.',
+      expectedRoi: 'Saves ₹40,000+ in studio photographer costs and launches your marketing 3 weeks earlier.'
+    }
   },
   {
-    id: 'srv-video-ads',
-    name: 'High-Hook UGC & Short-Form Ad Reels',
-    category: 'media',
-    categoryNeed: 'creative',
-    priceRange: '₹25,000 – ₹40,000',
-    minPrice: 25000,
-    maxPrice: 40000,
-    turnaround: '10 Days',
-    rating: 4.9,
-    reviewsCount: 47,
-    badge: 'Viral Hook',
-    badgeColor: 'pink',
-    tagline: 'Video ads with 0-3 second scroll-stopping hooks built specifically for Meta & TikTok feeds.',
-    businessOutcome: 'Combats creative fatigue with fast-paced, high-retention vertical reels designed to lower your CAC.',
+    id: 'srv-rebrand',
+    name: 'Complete Brand Pivot & Rebranding',
+    category: 'creative',
+    categoryNeed: 'zero-to-one',
+    priceRange: '₹50,000 – ₹75,000',
+    minPrice: 50000,
+    maxPrice: 75000,
+    turnaround: '3 Weeks',
+    rating: 5.0,
+    reviewsCount: 33,
+    badge: 'Founders Choice',
+    badgeColor: 'amber',
+    tagline: 'When your brand outgrew its amateur beginnings and needs market authority to charge higher prices.',
+    businessOutcome: 'Completely re-anchors your brand identity, tone of voice, and visual assets for market leadership.',
     included: [
-      '4 Scripted high-hook ad reels (15-30s duration)',
-      'Motion graphics callouts, kinetic typography, and audio soundbeds',
-      '9:16 Vertical format optimized for Instagram Reels and Meta Ads',
-      'Tested angle variations (Problem-Solution, Us vs Them, Unboxing)'
+      'Category positioning & competitor differentiation thesis',
+      'Comprehensive primary & secondary logo vector system',
+      'Complete typography hierarchy & custom color token palette',
+      '35-Page Brand Bible (Voice guidelines, photography art direction, layout standards)',
+      'Social media launch announcement kit (10 vector templates)'
     ],
     excluded: [
-      'Ongoing Meta ad spend / media buying management',
-      'Managing comments or organic community engagement'
+      'Trademark registration legal fees',
+      'Physical signage fabrication'
     ],
-    dependencies: ['srv-photo-ai', 'srv-photo-real'],
-    leadSpecialist: 'Performance Video Editor & Creative Strategist',
+    dependencies: [],
+    leadSpecialist: 'Ansh Kapila & Brand Strategy Fellow',
     addons: [
-      { id: 'add-video-hookpack', name: '+8 Additional 3-Second Hook Variations', price: 4500, description: 'Test 8 different intro hooks with the same body to double ad testing velocity.' }
-    ]
+      { id: 'add-brand-social', name: '20 Custom Social Media Figma Templates', price: 7000, description: 'Ready-to-use carousel, story, and post templates locked to your new brand.' }
+    ],
+    image: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 93,
+    usabilityLabel: 'Brand Impact',
+    howItHelps: {
+      problem: 'A brand looking like an unverified Instagram page cannot command ₹1,499+ prices against established competitors.',
+      solution: 'Re-engineers your visual and verbal authority so your products look and feel like premium category leaders.',
+      whoNeedsIt: 'Growing brands struggling to break out of discount pricing or pivoting to premium customers.',
+      expectedRoi: 'Unlocks 2× to 3× average order value (AOV) and customer retention.'
+    }
   },
+
+  // ==========================================
+  // GROWTH & RETENTION ENGINES (3 Services)
+  // ==========================================
   {
     id: 'srv-whatsapp-ret',
-    name: 'WhatsApp Commerce & Retention Engine',
-    category: 'retention',
+    name: 'WhatsApp Retention & COD Recovery Engine',
+    category: 'growth',
     categoryNeed: 'retention',
     priceRange: '₹15,000 – ₹24,000',
     minPrice: 15000,
     maxPrice: 24000,
     turnaround: '4 Days',
-    rating: 4.9,
-    reviewsCount: 56,
-    badge: 'High ROI',
+    rating: 5.0,
+    reviewsCount: 67,
+    badge: 'High Recovery',
     badgeColor: 'sage',
-    tagline: 'Automate order verification, COD RTO reduction, and cart recovery where Indians actually chat.',
-    businessOutcome: 'Reduces Return-To-Origin (RTO) courier losses and recaptures 10%+ dropped cart revenue automatically.',
+    tagline: 'Automates order verification, COD RTO courier reduction, and dropped checkout recovery where Indians chat.',
+    businessOutcome: 'Recovers dropped carts, confirms cash-on-delivery orders before dispatch, and drives repeat purchases on autopilot.',
     included: [
-      'Automated Abandoned Cart WhatsApp 2-step nudge sequence',
-      '1-Click WhatsApp Cash on Delivery (COD) order verification',
-      'Automated shipping tracking updates with tracking URLs',
-      'Meta-approved HSM message template setups'
+      'Official WhatsApp Cloud API / Interakt / Wati integration',
+      'Instant 1-click abandoned cart recovery sequence with discount code',
+      'Automated COD order address & phone verification flow (cuts RTO returns)',
+      'Live shipping tracking update messages with re-order incentives',
+      'Broadcast template compliance approval with Meta'
     ],
     excluded: [
-      'Monthly message credit costs charged directly by Meta/WhatsApp',
-      'Manual live customer support chat staffing'
+      'Meta WhatsApp API per-conversation message fees (~₹0.80 per conversation)',
+      'Manual live-agent customer support shifts'
     ],
-    dependencies: ['srv-ecom-web'],
-    leadSpecialist: 'Retention & Automation Engineer',
+    dependencies: ['srv-shopify-web'],
+    leadSpecialist: 'Retention & Conversational AI Strategist',
     addons: [
-      { id: 'add-wa-broadcast', name: 'Festive Broadcast Campaign Flow & Audience Slicing', price: 3500, description: 'Segment your past customer base for high-conversion seasonal launches.' }
-    ]
-  }
-];
-
-export const STANDIN_REVIEWS: CustomerReview[] = [
-  {
-    id: 'rev-halcyon',
-    author: 'Priya Sharma',
-    handle: '@halcyonskin',
-    brand: 'Halcyon Botanical Skincare',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-    role: 'Founder & CEO',
-    rating: 5,
-    date: '2 weeks ago',
-    verifiedService: 'D2C E-Commerce Storefront',
-    metricBadge: '+3.8× Conversion Rate',
-    metricColor: 'sage',
-    headline: 'Eliminated our DM ordering chaos. First month GMV did ₹28 Lakhs.',
-    body: 'Before Intent, we were literally taking orders via Instagram DMs and verifying UPI screenshots at 1 AM. The 1-click drawer checkout and WhatsApp recovery they built changed our lives. The Scope Contract made it completely transparent.',
-    likesCount: 38
-  },
-  {
-    id: 'rev-bramble',
-    author: 'Kabir Mehta',
-    handle: '@bramblecoffee',
-    brand: 'Bramble Single Origin Coffee',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
-    role: 'Co-Founder',
-    rating: 5,
-    date: '1 month ago',
-    verifiedService: 'Packaging & Label Dielines',
-    metricBadge: 'Zero Factory Reprint Errors',
-    metricColor: 'amber',
-    headline: 'Our coffee bags look like luxury retail in Blue Tokai stores.',
-    body: 'Most freelance designers gave us RGB files that printed muddy. Intent delivered production-ready CMYK dielines with spot UV layers that the Mumbai printing press approved on the very first proof.',
-    likesCount: 29
-  },
-  {
-    id: 'rev-forma',
-    author: 'Natasha Chawla',
-    handle: '@formafitness',
-    brand: 'Forma Sculpt Activewear',
-    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80',
-    role: 'Head of Growth',
-    rating: 5,
-    date: '3 weeks ago',
-    verifiedService: 'High-Hook UGC Ad Reels',
-    metricBadge: '3.1× ROAS on Meta Reels',
-    metricColor: 'pink',
-    headline: 'Our cost per acquisition dropped from ₹940 to ₹390.',
-    body: 'The 0-3 second hook testing method is pure performance science. We tested 4 different opening angles with the same garment footage and found an ad variation that has spent over ₹4 Lakhs profitably.',
-    likesCount: 44
-  },
-  {
-    id: 'rev-juniper',
-    author: 'Rohan Varma',
-    handle: '@juniperandco',
-    brand: 'Juniper Home Botanicals',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
-    role: 'Founder & Chemist',
-    rating: 5,
-    date: 'Just recently',
-    verifiedService: 'AI Product Creative Lab',
-    metricBadge: '₹1.8L Saved on Studio Rent',
-    metricColor: 'blue',
-    headline: 'Customers thought we rented a luxury Mumbai studio.',
-    body: 'We needed 20 high-end texture shots for our diffuser oils before the Diwali rush. Intent generated photorealistic marble and moisture droplets in 5 days. Zero logistics, zero broken glass bottles in courier.',
-    likesCount: 52
-  },
-  {
-    id: 'rev-vela',
-    author: 'Samira Sen',
-    handle: '@velastudio',
-    brand: 'Vela Ceramic Lighting',
-    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80',
-    role: 'Creative Director',
-    rating: 5,
-    date: 'Last month',
-    verifiedService: 'Identity Sprint & Logo System',
-    metricBadge: 'Turnaround in 6 Days',
-    metricColor: 'peach',
-    headline: 'The Your Move / Our Move dashboard made this completely frictionless.',
-    body: 'Never once had to ask "where are we on this?". The Client Hub had our day-by-day deliverables and 1-click mobile approval. The Scope Contract is how all agencies should work.',
-    likesCount: 21
-  },
-  {
-    id: 'rev-zeno',
-    author: 'Devansh Kulkarni',
-    handle: '@zenoathleisure',
-    brand: 'Zeno Athletic Essentials',
-    avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=200&q=80',
-    role: 'Operations Lead',
-    rating: 5,
-    date: '2 months ago',
-    verifiedService: 'WhatsApp Retention Engine',
-    metricBadge: '-24% COD RTO Courier Losses',
-    metricColor: 'sage',
-    headline: 'Recovered ₹1.8 Lakhs in dropped carts in month one alone.',
-    body: 'In India, 65% of orders are COD and half get rejected at delivery. Intent set up automated 1-click WhatsApp order confirmation and address verification that slashed our fake order returns immediately.',
-    likesCount: 63
-  }
-];
-
-export const THE_GLOW_ROUTINE: BundleRoutine = {
-  id: 'bundle-launch-stack',
-  title: 'The D2C Launch Stack',
-  subtitle: 'Three steps, 21 days, zero guesswork. Bundle all three and save ₹25,000.',
-  savings: 'Save ₹25,000 Bundle Discount',
-  totalRegularPrice: 95000,
-  bundlePrice: 70000,
-  steps: [
-    {
-      step: 1,
-      title: 'Identity & Vector Mark',
-      serviceId: 'srv-logo-quick',
-      description: 'Clean typography, vector logos, and color tokens locked for print and digital.',
-      turnaround: 'Days 1–7'
-    },
-    {
-      step: 2,
-      title: '1-Click UPI Storefront',
-      serviceId: 'srv-ecom-web',
-      description: 'High-speed Shopify store with mobile drawer cart, Razorpay, and Meta Pixel.',
-      turnaround: 'Days 8–18'
-    },
-    {
-      step: 3,
-      title: 'WhatsApp Retention Engine',
-      serviceId: 'srv-whatsapp-ret',
-      description: 'Automated COD verification and abandoned cart recovery on WhatsApp.',
-      turnaround: 'Days 19–21'
+      { id: 'add-wa-vip', name: 'VIP Post-Purchase Cross-Sell Sequence', price: 3000, description: 'Triggers personalized cross-sells 14 days after delivery when product runs low.' }
+    ],
+    image: 'https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 99,
+    usabilityLabel: 'Usability Score',
+    howItHelps: {
+      problem: 'High Return-to-Origin (RTO) courier costs on COD orders and customers ignoring marketing emails in their promotions tab.',
+      solution: 'Automates phone number verification and recovers abandoned carts on WhatsApp where messages have a 92% open rate.',
+      whoNeedsIt: 'Any Indian D2C brand shipping COD or looking to recover lost cart revenue without paying more for ad clicks.',
+      expectedRoi: 'Typically saves ₹35,000 to ₹1,20,000 monthly in prevented courier RTO waste and recovered orders.'
     }
-  ]
-};
+  },
+  {
+    id: 'srv-performance-ads',
+    name: 'Meta & Instagram Performance Ad System',
+    category: 'growth',
+    categoryNeed: 'conversion',
+    priceRange: '₹30,000 – ₹48,000',
+    minPrice: 30000,
+    maxPrice: 48000,
+    turnaround: '10 Days',
+    rating: 4.8,
+    reviewsCount: 44,
+    badge: 'ROAS Focused',
+    badgeColor: 'amber',
+    tagline: 'Direct-response Meta Ad account architecture designed for scale, predictable ROAS, and zero wasted ad spend.',
+    businessOutcome: 'Configures full-funnel campaign structures, Conversions API server tracking, and creative testing frameworks.',
+    included: [
+      'Full Meta Business Manager & Ads Manager account audit & restructuring',
+      'Server-side Conversions API (CAPI) setup for 100% accurate attribution',
+      'Advantage+ shopping campaigns and audience exclusion setup',
+      'Creative testing matrix (Dynamic Creative Testing structure)',
+      'Automated rule configuration to cut underperforming ad sets'
+    ],
+    excluded: [
+      'Direct ad spend paid to Meta Platforms',
+      'Long-term ongoing media buying retainer (available as add-on)'
+    ],
+    dependencies: ['srv-video-ads'],
+    leadSpecialist: 'Senior Growth & Paid Media Partner',
+    addons: [
+      { id: 'add-meta-dashboard', name: 'Custom Looker Studio ROAS Dashboard', price: 4500, description: 'Live real-time dashboard tracking blended ROAS, CAC, and MER across ad spend.' }
+    ],
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 95,
+    usabilityLabel: 'ROI Impact',
+    howItHelps: {
+      problem: 'Ad accounts that burn cash by boosting posts randomly or relying on broken browser pixels that miss 30% of conversions.',
+      solution: 'A proven algorithmic ad account structure that lets Meta’s AI find your highest-spending customers profitably.',
+      whoNeedsIt: 'Founders ready to scale ad spend from ₹1,000/day to ₹10,000+/day without crashing their ROAS.',
+      expectedRoi: 'Delivers 2.8× to 4.2× ROAS consistency and eliminates unscientific ad budget waste.'
+    }
+  },
+  {
+    id: 'srv-klaviyo-email',
+    name: 'Email Automation & Klaviyo Retention Flows',
+    category: 'growth',
+    categoryNeed: 'retention',
+    priceRange: '₹20,000 – ₹32,000',
+    minPrice: 20000,
+    maxPrice: 32000,
+    turnaround: '6 Days',
+    rating: 4.9,
+    reviewsCount: 38,
+    badge: 'Autopilot Revenue',
+    badgeColor: 'blue',
+    tagline: '7 Automated Klaviyo customer lifecycle flows generating 15–25% incremental revenue on autopilot.',
+    businessOutcome: 'Builds an owned customer channel that drives repeat purchases without spending a single rupee on ads.',
+    included: [
+      'Klaviyo account setup, DNS authentication (SPF, DKIM, DMARC) for primary inbox delivery',
+      '7 Automated flows: Welcome Series, Abandoned Cart, Browse Abandonment, Customer Winback, VIP Loyalty',
+      'Custom branded HTML/drag-and-drop responsive email templates',
+      'Customer segmentation by order value and purchase frequency',
+      'A/B tested subject lines for 35%+ open rate performance'
+    ],
+    excluded: [
+      'Klaviyo software monthly plan tier (scales with subscriber count)',
+      'Weekly manual newsletter authoring (purchased separately)'
+    ],
+    dependencies: ['srv-shopify-web'],
+    leadSpecialist: 'Lifecycle Marketing & Klaviyo Certified Partner',
+    addons: [
+      { id: 'add-email-pop', name: 'High-Converting Gamified Email Capture Popup', price: 3000, description: 'Interactive spin-to-win or 10% coupon modal designed to build your list fast.' }
+    ],
+    image: 'https://images.unsplash.com/photo-1596526131083-e8c633c948d2?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 93,
+    usabilityLabel: 'Usability Score',
+    howItHelps: {
+      problem: 'Treating customer email lists as an afterthought and missing out on the cheapest repeat revenue source in e-commerce.',
+      solution: 'Automates targeted email messages triggered by customer actions, nurturing them from first click to repeat order.',
+      whoNeedsIt: 'Any store with 500+ past orders or actively generating website traffic.',
+      expectedRoi: 'Consistently generates 15% to 25% of your total store revenue with zero ongoing ad spend.'
+    }
+  },
 
-export const FAQ_ITEMS: FaqItem[] = [
+  // ==========================================
+  // ADD-ONS & MONTHLY RETAINERS (6 Services)
+  // ==========================================
   {
-    id: 'faq-1',
-    category: 'Contracts & Pricing',
-    question: 'What is a "Scope Contract" and how does it prevent billing surprises?',
-    answer: 'Every service on Build with Intent comes with an explicit list of what is included and what is excluded. Before we write a single line of code or design a Figma frame, the scope is locked. If something is not on the list, you will never receive a surprise invoice—you simply select an optional pre-priced add-on or keep it lean.'
+    id: 'srv-addon-extra-page',
+    name: 'Extra Custom Page Build (Add-on)',
+    category: 'addon',
+    categoryNeed: 'conversion',
+    priceRange: '₹6,500 – ₹10,000',
+    minPrice: 6500,
+    maxPrice: 10000,
+    turnaround: '3 Days',
+    rating: 4.9,
+    reviewsCount: 58,
+    badge: 'Popular Add-on',
+    badgeColor: 'sage',
+    tagline: 'Adds a bespoke designed and coded subpage to your existing Shopify or WordPress website.',
+    businessOutcome: 'Expands your storefront with rich dedicated brand storytelling, product quizzes, or wholesale inquiry flows.',
+    included: [
+      '1 Custom-designed and coded responsive subpage (About Us, Sourcing, Quiz, FAQ, or Wholesale)',
+      'Layout matched perfectly to your existing theme fonts and color tokens',
+      'Mobile speed optimization and interactive form submission routing',
+      'Fast 3-day turnaround with 1 review revision round'
+    ],
+    excluded: [
+      'Full store overhaul (only applies to a single subpage)',
+      'Custom app backend database logic'
+    ],
+    dependencies: ['srv-shopify-web'],
+    leadSpecialist: 'UI Designer & Frontend Engineer',
+    addons: [],
+    image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 91,
+    usabilityLabel: 'Usability Score',
+    howItHelps: {
+      problem: 'Needing an extra custom page (like Sourcing Story or B2B Wholesale) that matches your brand without commissioning a full rebuild.',
+      solution: 'Rapid modular page addition built directly inside your active theme codebase.',
+      whoNeedsIt: 'Brands with an existing website that need targeted landing pages or dedicated brand storytelling.',
+      expectedRoi: 'Adds valuable customer education and wholesale lead capture at minimal cost.'
+    }
   },
   {
-    id: 'faq-2',
-    category: 'Process & Turnaround',
-    question: 'How fast will my project launch, and what do you need from me?',
-    answer: 'Our standard launch sprints run between 7 and 21 days. In our Client Hub ("The Workspace"), we use a "Your Move / Our Move" live status banner. On Day 1, you upload your assets to the Asset Vault. After that, we handle 100% of the heavy lifting with daily Loom walkthroughs.'
+    id: 'srv-addon-seo-monthly',
+    name: 'Monthly SEO Growth & Technical Ranking (Add-on)',
+    category: 'addon',
+    categoryNeed: 'conversion',
+    priceRange: '₹18,000 / month',
+    minPrice: 18000,
+    maxPrice: 18000,
+    turnaround: 'Ongoing Monthly',
+    rating: 4.8,
+    reviewsCount: 27,
+    badge: 'Monthly Retainer',
+    badgeColor: 'blue',
+    tagline: 'Ongoing technical SEO, structured collection markup, and keyword rank tracking to win organic Google traffic.',
+    businessOutcome: 'Systematically grows free, high-intent organic Google visitors who search for your category with intent to buy.',
+    included: [
+      'Monthly technical health audits (404 errors, broken redirects, Core Web Vitals fixes)',
+      'Schema.org structured data injection for Product, FAQ, and Review rich snippets',
+      'Collection page title tag, meta description, and H1 keyword optimization',
+      'Google Search Console performance analysis and keyword position monitoring',
+      'Monthly executive ranking report showing click and impression gains'
+    ],
+    excluded: [
+      'Paid backlink purchasing or black-hat link farming',
+      'Content writing beyond on-page meta and header optimization'
+    ],
+    dependencies: [],
+    leadSpecialist: 'Senior Technical SEO Strategist',
+    addons: [
+      { id: 'add-seo-blog-opt', name: '4 Monthly Blog Post Optimizations', price: 4000, description: 'Optimizes 4 existing blog posts for top-of-funnel informational keyword rankings.' }
+    ],
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 95,
+    usabilityLabel: 'ROI Impact',
+    howItHelps: {
+      problem: 'Depending 100% on paid ads means sales stop the minute you pause Meta ad spend.',
+      solution: 'Continuous technical and semantic optimization to capture customers actively searching on Google for free.',
+      whoNeedsIt: 'Established D2C brands looking to lower their blended customer acquisition cost over 3–6 months.',
+      expectedRoi: 'Compounds high-converting organic search traffic that delivers sales at 0₹ ad cost.'
+    }
   },
   {
-    id: 'faq-3',
-    category: 'E-Commerce Tech',
-    question: 'Do you build on Shopify, custom Next.js, or WooCommerce?',
-    answer: 'For 95% of consumer D2C brands, we recommend and build on Shopify because of its rock-solid checkout reliability, Indian payment gateway stability (Razorpay, Cashfree), and fast hosting. For high-growth or custom tech brands, we also offer custom headless Next.js frontends.'
+    id: 'srv-addon-speed-guard',
+    name: 'Monthly Shopify Maintenance & Speed Guard (Add-on)',
+    category: 'addon',
+    categoryNeed: 'conversion',
+    priceRange: '₹12,000 / month',
+    minPrice: 12000,
+    maxPrice: 12000,
+    turnaround: 'Ongoing Monthly',
+    rating: 5.0,
+    reviewsCount: 31,
+    badge: 'Peace of Mind',
+    badgeColor: 'amber',
+    tagline: 'Proactive theme health monitoring, weekly backups, app code cleanup, and zero-downtime protection.',
+    businessOutcome: 'Ensures newly added third-party apps and promotional banners never degrade your store speed or break your checkout.',
+    included: [
+      'Weekly full store theme backups and rollback protection',
+      'Proactive monitoring of checkout uptime and payment gateway functionality',
+      'App uninstallation cleanup (removes lingering zombie scripts that slow down liquid)',
+      'Up to 3 hours of small monthly front-end tweaks (banner updates, announcement bar updates)',
+      'Direct priority WhatsApp access for critical store emergencies'
+    ],
+    excluded: [
+      'Major structural theme redesigns (requires separate sprint)',
+      'Custom app backend architecture'
+    ],
+    dependencies: ['srv-shopify-web'],
+    leadSpecialist: 'Dedicated DevOps & Shopify Support Lead',
+    addons: [],
+    image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 96,
+    usabilityLabel: 'Usability Score',
+    howItHelps: {
+      problem: 'Store owners installing apps that inject invisible bloated code, slowing down checkouts and causing revenue loss.',
+      solution: 'Dedicated technical oversight keeping your store fast, backed up, and functioning flawlessly.',
+      whoNeedsIt: 'Busy founders who don’t want to troubleshoot theme bugs or worry about broken checkouts during ad campaigns.',
+      expectedRoi: 'Prevents costly store crashes and ensures your website maintains peak speed year-round.'
+    }
   },
   {
-    id: 'faq-4',
-    category: 'Indian D2C Nuances',
-    question: 'How do you handle Indian payment habits like UPI and Cash on Delivery (COD)?',
-    answer: 'We specifically engineer our storefronts with 1-click mobile UPI drawer checkouts so customers never bounce at card detail screens. For COD, our WhatsApp retention engine triggers automated 1-click address confirmations to slash Return-to-Origin (RTO) courier losses.'
+    id: 'srv-addon-ad-refresh',
+    name: 'Monthly Creative Ad Refresh (4 Reels/mo) (Add-on)',
+    category: 'addon',
+    categoryNeed: 'creative',
+    priceRange: '₹22,000 / month',
+    minPrice: 22000,
+    maxPrice: 22000,
+    turnaround: 'Ongoing Monthly',
+    rating: 4.9,
+    reviewsCount: 46,
+    badge: 'Anti-Fatigue',
+    badgeColor: 'pink',
+    tagline: '4 Freshly scripted and edited vertical video ad assets delivered monthly to beat creative ad fatigue.',
+    businessOutcome: 'Maintains steady ad account ROAS by injecting fresh hooks and formats so your audience never gets tired of your ads.',
+    included: [
+      '4 Fresh vertical video ad assets (9:16 format) delivered every 30 days',
+      '3 New hook angles tested each month based on prior performance data',
+      'Full post-production editing, motion captions, and sound design',
+      'Monthly creative review call analyzing top-performing video hooks',
+      'Direct handoff files ready for Meta & TikTok ads'
+    ],
+    excluded: [
+      'Paid ad spend',
+      'Celebrity licensing fees'
+    ],
+    dependencies: ['srv-video-ads'],
+    leadSpecialist: 'Senior Video Ad Editor & Strategist',
+    addons: [],
+    image: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 97,
+    usabilityLabel: 'ROI Impact',
+    howItHelps: {
+      problem: 'Even the highest-converting ad reel stops performing after 3–4 weeks as audiences develop banner blindness.',
+      solution: 'A consistent monthly pipeline of fresh hook variations that keeps your cost per acquisition low.',
+      whoNeedsIt: 'Active advertisers spending ₹30,000+ monthly on Meta or Instagram ads.',
+      expectedRoi: 'Sustains a 3×+ ROAS month-over-month and prevents the dreaded ad performance cliff.'
+    }
   },
   {
-    id: 'faq-5',
-    category: 'Deliverables & Ownership',
-    question: 'Do I get 100% full ownership of the Figma source files and code?',
-    answer: 'Yes, absolutely. The moment final milestone approval is completed in the Client Hub, you receive full edit access to the master Figma file, vector assets, and GitHub repository or Shopify theme ownership. We believe in zero vendor lock-in.'
+    id: 'srv-addon-app-integration',
+    name: 'Custom Third-Party App & ERP Integration (Add-on)',
+    category: 'addon',
+    categoryNeed: 'conversion',
+    priceRange: '₹12,000 – ₹20,000',
+    minPrice: 12000,
+    maxPrice: 20000,
+    turnaround: '4 Days',
+    rating: 4.8,
+    reviewsCount: 22,
+    badge: 'Operations',
+    badgeColor: 'peach',
+    tagline: 'Connects Shiprocket, Delhivery, Zoho ERP, or custom warehouse webhooks directly into your store flow.',
+    businessOutcome: 'Eliminates manual CSV exports by automating real-time order sync and automated airway bill generation.',
+    included: [
+      'Courier partner API integration (Shiprocket, Delhivery, Bluedart, iThinkLogistics)',
+      'Automated AWB generation and shipping label printing flow',
+      'ERP or Zoho/Tally accounting software webhook synchronization',
+      'Testing sandbox order runs with error logging verification'
+    ],
+    excluded: [
+      'Courier postage and delivery charges',
+      'Custom ERP enterprise licensing fees'
+    ],
+    dependencies: ['srv-shopify-web'],
+    leadSpecialist: 'Backend Integration Engineer',
+    addons: [],
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 90,
+    usabilityLabel: 'Usability Score',
+    howItHelps: {
+      problem: 'Operations teams wasting 2+ hours daily manually copying customer addresses into courier dashboards.',
+      solution: 'Direct webhook automation that generates shipping labels and tracks status automatically.',
+      whoNeedsIt: 'Stores shipping 20+ packages daily looking to eliminate fulfillment bottlenecks.',
+      expectedRoi: 'Saves 15+ hours weekly in operational manual work and reduces shipping address errors to near zero.'
+    }
+  },
+  {
+    id: 'srv-addon-blog-hub',
+    name: 'Blog & Organic Content Engine Setup (Add-on)',
+    category: 'addon',
+    categoryNeed: 'conversion',
+    priceRange: '₹9,000 – ₹14,000',
+    minPrice: 9000,
+    maxPrice: 14000,
+    turnaround: '4 Days',
+    rating: 4.8,
+    reviewsCount: 35,
+    badge: 'Content Hub',
+    badgeColor: 'blue',
+    tagline: 'Builds an editorial magazine layout with internal product cards and author bios to capture search traffic.',
+    businessOutcome: 'Turns casual blog readers into buyers by embedding buyable product cards directly inside informational articles.',
+    included: [
+      'Editorial magazine blog home & article post template design',
+      'In-article shoppable product card embed components',
+      'Author bio boxes, estimated reading time, and social share buttons',
+      'Article schema markup for Google Discover and News indexing',
+      'Related articles and newsletter capture drawer integration'
+    ],
+    excluded: [
+      'Ghostwriting full-length blog articles (structure & template only)',
+      'Custom journalism interviews'
+    ],
+    dependencies: [],
+    leadSpecialist: 'Editorial UI Designer',
+    addons: [],
+    image: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80',
+    usabilityScore: 92,
+    usabilityLabel: 'Brand Impact',
+    howItHelps: {
+      problem: 'Standard e-commerce blogs look like plain text documents with zero conversion prompts or product cross-sells.',
+      solution: 'An editorial magazine layout featuring embedded shoppable product cards and author trust signals.',
+      whoNeedsIt: 'Brands educating customers on ingredients, routines, or complex product benefits.',
+      expectedRoi: 'Converts informational blog visitors into paying customers directly within the article.'
+    }
   }
 ];
 
@@ -538,95 +887,232 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
     id: 'q-channel',
     category: 'channel',
     question: 'Where is your brand generating orders right now?',
-    helpText: 'Helps us diagnose transaction friction and determine if you are losing sales to manual DMs.',
-    type: 'pills',
+    helpText: 'Select all sales channels where your brand currently sells (choose all that apply).',
+    type: 'cards',
+    isMulti: true,
     options: [
-      { label: 'Instagram DMs Only', value: 'dms', hint: 'High manual friction' },
-      { label: 'Shopify / Own Website', value: 'own_web', hint: 'Owned channel' },
-      { label: 'Amazon / Marketplaces', value: 'marketplaces', hint: 'Third-party' },
-      { label: 'Offline / Pop-ups', value: 'offline', hint: 'Physical retail' },
-      { label: 'Pre-launch (Zero orders yet)', value: 'unlaunched', hint: 'Starting clean' }
+      { label: 'Shopify / Own Online Store', value: 'own_web', hint: 'Direct-to-consumer store' },
+      { label: 'Instagram Direct Messages (DMs)', value: 'dms', hint: 'High manual chat friction' },
+      { label: 'Amazon / Flipkart Marketplaces', value: 'marketplaces', hint: 'Third-party platforms' },
+      { label: 'Quick Commerce (Blinkit / Zepto)', value: 'qcommerce', hint: '10-minute delivery apps' },
+      { label: 'Offline Retail Stores & Pop-ups', value: 'offline', hint: 'Physical retail & exhibitions' },
+      { label: 'WhatsApp Business Catalogs', value: 'whatsapp', hint: 'Conversational chat sales' }
     ]
   },
   {
     id: 'q-store',
     category: 'store',
-    question: 'What is the current health of your digital storefront?',
-    helpText: 'Visitors decide whether to trust a brand in under 3 seconds. Let us diagnose your conversion state.',
+    question: 'What is the current technical state of your storefront?',
+    helpText: 'Identifies checkout drop-offs and mobile speed leaks before driving paid traffic.',
     type: 'cards',
     options: [
-      { label: 'No website exists', value: 'none', hint: 'Need complete zero-to-one build' },
-      { label: 'Live, but conversion is low', value: 'leaky', hint: 'Visitors bounce without buying' },
-      { label: 'Outdated amateur DIY template', value: 'diy', hint: 'Hurting brand credibility' },
-      { label: 'Healthy sales, ready for scale', value: 'scaling', hint: 'Need speed & retention optimization' }
+      { label: 'No website yet (Starting from zero)', value: 'none', hint: 'Phase 1 Build Required' },
+      { label: 'Live Shopify / WooCommerce (Converts poorly)', value: 'leaky_site', hint: 'Conversion Optimization Needed' },
+      { label: 'High traffic store (Needs speed & 1-click UPI)', value: 'scale_site', hint: 'Performance Engineering' }
     ]
   },
   {
     id: 'q-brand',
     category: 'brand',
-    question: 'How locked-in is your physical and visual identity?',
-    helpText: 'Printing packaging before locking vector tokens is the #1 costly mistake new D2C founders make.',
+    question: 'How developed is your packaging and visual identity?',
+    helpText: 'Prevents scope inversion — packaging dielines require final typography and color tokens first.',
     type: 'cards',
     options: [
-      { label: 'Zero identity (Need name & logo)', value: 'none', hint: 'Starting from scratch' },
-      { label: 'Just a basic freelancer logo', value: 'logo_only', hint: 'No packaging rules or vector kit' },
-      { label: 'Ready for packaging dielines', value: 'need_pack', hint: 'Need print-ready manufacturing files' },
-      { label: 'Fully locked & already printed', value: 'locked', hint: 'Ready for photography & store' }
+      { label: 'Need complete branding & packaging from scratch', value: 'scratch_brand', hint: 'Phase 1: Identity & Dielines' },
+      { label: 'Have a logo, need factory-ready monocarton dielines', value: 'need_packaging', hint: 'Phase 1: Packaging Lab' },
+      { label: 'Branding & packaging are locked and printed', value: 'locked_brand', hint: 'Skip Phase 1' }
     ]
   },
   {
     id: 'q-content',
     category: 'content',
-    question: 'What is your current product imagery and ad creative status?',
-    helpText: 'E-commerce lives and dies by visual emotion. You cannot launch a store with raw phone photos.',
-    type: 'pills',
+    question: 'What is your current paid ad creative strategy?',
+    helpText: 'Traffic without scroll-stopping vertical video hooks leads to high customer acquisition costs.',
+    type: 'cards',
     options: [
-      { label: 'Zero photos taken yet', value: 'none', hint: 'Need full creative pipeline' },
-      { label: 'Only raw phone photos', value: 'phone_only', hint: 'Needs high-end AI or studio polish' },
-      { label: 'Have packshots, need video ads', value: 'need_video', hint: 'Need scroll-stopping 9:16 reels' },
-      { label: 'Complete library ready', value: 'ready', hint: 'Ready to plug into storefront' }
+      { label: 'Zero video ads (Relying only on organic posts)', value: 'zero_ads', hint: 'Phase 3: High-Hook Reels' },
+      { label: 'Running ads, but creative fatigue is killing ROAS', value: 'ad_fatigue', hint: 'Phase 3: 0-3s Hook Testing' },
+      { label: 'Profitable ad creative already running at scale', value: 'scaling_ads', hint: 'Skip Hook Sprint' }
     ]
   },
   {
-    id: 'q-budget',
+    id: 'q-retention',
     category: 'retention',
-    question: 'What is your approximate runway budget for this launch sprint?',
-    helpText: 'We use this to eliminate unnecessary bloated services so you never run out of inventory capital.',
+    question: 'How do you handle dropped checkouts and COD courier returns?',
+    helpText: 'In India, 60%+ of sales are COD with 20–35% Return to Origin (RTO) waste if unverified.',
     type: 'cards',
     options: [
-      { label: 'Bootstrap MVP (₹25k – ₹45k)', value: 'tier_starter', hint: 'Focus on essentials only' },
-      { label: 'Growth Launch (₹50k – ₹95k)', value: 'tier_growth', hint: 'Most balanced launch stack' },
-      { label: 'Category Dominance (₹1L – ₹2L+)', value: 'tier_scale', hint: 'Full-court press across all channels' }
+      { label: 'No automated recovery (Losing 15%+ sales)', value: 'no_retention', hint: 'Phase 2: WhatsApp Engine' },
+      { label: 'Email flows only (Low open rates on mobile)', value: 'email_only', hint: 'Add WhatsApp Verification' },
+      { label: 'Automated WhatsApp & Klaviyo flows fully active', value: 'full_retention', hint: 'Skip Retention Build' }
     ]
   }
 ];
 
-export const CASE_STUDIES = [
+export const STANDIN_REVIEWS: CustomerReview[] = [
   {
-    id: 'case-furrytail',
-    client: 'Furrytail Nutrition',
-    category: 'Petcare D2C',
-    challenge: 'Amateur WooCommerce template with high cart abandonment and zero trust signals for premium organic pet food.',
-    delivered: 'Complete Shopify conversion redesign, 1-click UPI drawer checkout, and ingredient trust cards.',
-    outcome: '+34% Mobile Conversion Rate',
-    image: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80'
+    id: 'rev-halcyon',
+    author: 'Priya Sundaram',
+    handle: '@halcyonskin',
+    brand: 'Halcyon Botanicals',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
+    role: 'Founder & Formulator',
+    rating: 5,
+    date: '3 weeks ago',
+    verifiedService: 'Shopify Website Architecture',
+    metricBadge: '+240% Conv Rate',
+    metricColor: 'sage',
+    headline: 'Eliminated our DM ordering nightmare in 14 days.',
+    body: 'We were drowning in 80+ daily WhatsApp DMs asking "price please" and collecting payment screenshots manually. Intent built our Shopify storefront with instant 1-click UPI checkout. Our conversion jumped from 1.1% to 3.8% in week one.',
+    likesCount: 142
   },
   {
-    id: 'case-petalpro',
-    client: 'Petal Pro Botanics',
-    category: 'Skincare & Beauty',
-    challenge: 'Founder spent 4 hours a day taking orders over Instagram DMs with manual UPI screenshot verification.',
-    delivered: 'Storefront launch sprint, automated Razorpay integration, and AI texture product library for 12 serums.',
-    outcome: 'Eliminated DM chaos • ₹4.2L first-month GMV',
-    image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=800&q=80'
+    id: 'rev-bramble',
+    author: 'Kabir Mehta',
+    handle: '@bramblecoffee',
+    brand: 'Bramble Single Origin',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
+    role: 'Co-Founder & Head Roaster',
+    rating: 5,
+    date: '1 month ago',
+    verifiedService: '3D Packaging & Monocarton Dieline Lab',
+    metricBadge: 'Zero Factory Reprint Errors',
+    metricColor: 'peach',
+    headline: 'Factory printed our foil pouches without a single millimeter error.',
+    body: 'Our previous printer had misaligned spot UV foil and our barcode failed scanner tests. Intent delivered calibrated vector dielines with exact CMYK profiles. The print run came out flawless on the first try.',
+    likesCount: 98
   },
   {
-    id: 'case-smi',
-    client: 'SMI Architectural Surfaces',
-    category: 'Industrial B2B',
-    challenge: 'Traditional 15-year-old catalogue business losing enterprise architects to modern competitors.',
-    delivered: 'B2B authority digital headquarters with interactive project filter, specification sheets, and sample request engine.',
-    outcome: '4x Qualified Inbound Architect Leads',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80'
+    id: 'rev-forma',
+    author: 'Natasha Vohra',
+    handle: '@formafitness',
+    brand: 'Forma Sculptwear',
+    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80',
+    role: 'Managing Director',
+    rating: 5,
+    date: '2 weeks ago',
+    verifiedService: 'High-Hook UGC Ad Reels System',
+    metricBadge: '3.8× ROAS on Meta',
+    metricColor: 'pink',
+    headline: 'The 0–3 second hook testing method is pure performance science.',
+    body: 'We tested 3 different opening angles with the exact same garment footage. The macro texture hook variation spent over ₹4 Lakhs profitably at a 3.8× blended ROAS on Meta. Best creative investment we have made.',
+    likesCount: 184
+  },
+  {
+    id: 'rev-zeno',
+    author: 'Arjun Singhania',
+    handle: '@zenoathleisure',
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80',
+    brand: 'Zeno Performance',
+    role: 'Head of Growth',
+    rating: 5,
+    date: '5 days ago',
+    verifiedService: 'WhatsApp Retention & COD Recovery Engine',
+    metricBadge: '₹1.8L Carts Recovered',
+    metricColor: 'amber',
+    headline: 'Cut our COD return losses by 42% on month one.',
+    body: 'In India, fake COD orders and customer cancellations at the courier door will bleed your margins dry. Intent’s automated WhatsApp verification flow confirms buyer intent before we even dispatch the box.',
+    likesCount: 76
+  },
+  {
+    id: 'rev-juniper',
+    author: 'Zoe Deshmukh',
+    handle: '@juniperandco',
+    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80',
+    brand: 'Juniper & Co Fragrance',
+    role: 'Creative Director',
+    rating: 5,
+    date: '1 week ago',
+    verifiedService: 'Visual Identity & Vector Tokens',
+    metricBadge: '98/100 Brand Score',
+    metricColor: 'blue',
+    headline: 'Allowed us to command a ₹3,800 price point with confidence.',
+    body: 'Our previous identity looked like a student project. The new typography, color tokens, and packaging hierarchy gave us instant legitimacy with luxury lifestyle department stores.',
+    likesCount: 115
+  },
+  {
+    id: 'rev-furrytail',
+    author: 'Rhea Sen',
+    handle: '@furrytailpet',
+    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80',
+    brand: 'Furrytail Nutrition',
+    role: 'Co-Founder',
+    rating: 5,
+    date: '3 days ago',
+    verifiedService: 'Mobile Speed & 1-Click UPI Optimization',
+    metricBadge: '1.4s Mobile Load',
+    metricColor: 'sage',
+    headline: 'Went from 4.8s to 1.4s load time. Conversions spiked immediately.',
+    body: 'We had added too many Shopify apps that slowed our mobile store down to a crawl. Intent cleaned out the zombie code and streamlined the 1-click UPI flow. Our cart abandonment dropped by 28% overnight.',
+    likesCount: 63
+  }
+];
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'faq-1',
+    category: 'scope',
+    question: 'What is a "Scope Contract" and why do you use it?',
+    answer: 'Traditional agencies quote vague proposals and then hit you with extra hourly bills for out-of-scope work. Our Scope Contract explicitly lists every deliverable included and excluded upfront. You pay the exact fixed price agreed upon with zero surprises.'
+  },
+  {
+    id: 'faq-2',
+    category: 'turnaround',
+    question: 'How fast do you build and launch?',
+    answer: 'Single services like Mobile Speed Optimization or High-Hook Ad Reels take 4 to 7 days. Full flagship builds (like our Shopify Website Architecture) take 2 to 3 weeks. You can follow live progress in your Client Hub with clear "Your Move / Our Move" milestone tracking.'
+  },
+  {
+    id: 'faq-3',
+    category: 'payment',
+    question: 'How do payments work for productised services?',
+    answer: 'We split project billing into milestone tranches: 50% deposit upon Scope Contract lock to schedule production, and 50% upon final deliverable sign-off before handover of live credentials or print vector masters.'
+  },
+  {
+    id: 'faq-4',
+    category: 'platform',
+    question: 'Do you work exclusively with Shopify or also WordPress?',
+    answer: 'We offer dedicated architecture for both! We have a specialized Shopify Website Architecture service for fast 1-click mobile e-commerce, and a WordPress & WooCommerce Website service for brands needing content ownership and zero recurring platform commissions.'
+  },
+  {
+    id: 'faq-5',
+    category: 'guarantee',
+    question: 'What if we need revisions on our designs or dielines?',
+    answer: 'Every single service includes dedicated revision rounds codified into the Scope Contract. If a factory reports any technical dieline alignment issue, our print production specialists resolve it at zero additional charge.'
+  }
+];
+
+export interface CaseStudy {
+  id: string;
+  client: string;
+  category: string;
+  image: string;
+  challenge: string;
+  outcome: string;
+}
+
+export const CASE_STUDIES: CaseStudy[] = [
+  {
+    id: 'cs-halcyon',
+    client: 'Halcyon Botanicals',
+    category: 'Shopify Storefront & Packaging',
+    image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=600&q=80',
+    challenge: 'Lost 65% of potential sales from Instagram DMs due to manual chat payment friction.',
+    outcome: '+240% increase in checkout completions and ₹4.2L first-month store revenue.'
+  },
+  {
+    id: 'cs-bramble',
+    client: 'Bramble Coffee Roasters',
+    category: 'Packaging Dielines & 3D Lab',
+    image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80',
+    challenge: 'Printing errors and misaligned spot UV layers on initial packaging quotes.',
+    outcome: 'Delivered 100% factory-compliant dielines with zero reprint waste on 15,000 units.'
+  },
+  {
+    id: 'cs-forma',
+    client: 'Forma Sculptwear',
+    category: 'High-Hook Video Ads & Meta Scale',
+    image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=600&q=80',
+    challenge: 'Creative fatigue on Meta ads driving customer acquisition costs over ₹950.',
+    outcome: '0–3s hook testing dropped CAC by 42% while scaling to ₹8L monthly ad spend profitably.'
   }
 ];

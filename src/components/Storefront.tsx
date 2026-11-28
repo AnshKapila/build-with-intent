@@ -130,13 +130,13 @@ export const Storefront: React.FC = () => {
               </div>
             </div>
 
-            {/* CTA Button */}
+            {/* Primary Hero CTA Button */}
             <div className="mt-6 flex justify-center">
               <button
                 onClick={() => setActiveTab('diagnostic')}
                 className="taffy-btn-dark px-8 py-4 text-xs font-semibold uppercase tracking-wider flex items-center gap-2 shadow-[0px_10px_24px_rgba(0,0,0,0.18)]"
               >
-                <span>Book a free strategy call</span>
+                <span>Analyze & Build Package</span>
                 <ArrowRight className="w-4 h-4 text-[#f28c38]" />
               </button>
             </div>
@@ -330,7 +330,7 @@ export const Storefront: React.FC = () => {
 
               <button
                 onClick={() => {
-                  const s = SERVICES.find(srv => srv.id === 'srv-ecom-web');
+                  const s = SERVICES.find(srv => srv.id === 'srv-shopify-web');
                   if (s) {
                     addToCart(s);
                     setIsCartOpen(true);
@@ -814,7 +814,7 @@ export const Storefront: React.FC = () => {
                 onClick={() => setActiveTab('diagnostic')}
                 className="w-full sm:w-auto taffy-btn-dark px-8 py-4 text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2"
               >
-                <span>Book a free strategy call</span>
+                <span>Analyze & Build Package</span>
                 <ArrowRight className="w-4 h-4 text-[#f28c38]" />
               </button>
 

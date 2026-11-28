@@ -59,7 +59,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       try { return JSON.parse(saved); } catch (e) { return []; }
     }
     // Default starter item
-    const defaultService = SERVICES.find(s => s.id === 'srv-ecom-web');
+    const defaultService = SERVICES.find(s => s.id === 'srv-shopify-web') || SERVICES[0];
     return defaultService ? [{ service: defaultService, selectedAddonIds: ['add-ecom-whatsapp'] }] : [];
   });
 
@@ -142,37 +142,38 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const recs: RoadmapRecommendation[] = [];
 
     // Rule 1: Brand & Identity
-    if (diagnosticAnswers['q-brand'] === 'none') {
+    if (diagnosticAnswers['q-brand'] === 'scratch_brand' || diagnosticAnswers['q-brand'] === 'none') {
       recs.push({ serviceId: 'srv-rebrand', tier: 'BUY_NOW', phase: 1, reason: 'Zero brand foundations detected. A full identity system must be locked before printing packaging.' });
-    } else if (diagnosticAnswers['q-brand'] === 'logo_only') {
+    } else if (diagnosticAnswers['q-brand'] === 'need_packaging' || diagnosticAnswers['q-brand'] === 'logo_only') {
       recs.push({ serviceId: 'srv-logo-quick', tier: 'BUY_NOW', phase: 1, reason: 'Need vector asset exports & color token kit before packaging dielines can proceed.' });
       recs.push({ serviceId: 'srv-packaging', tier: 'BUY_NOW', phase: 1, reason: 'Essential for getting bottle containers and outer cartons into factory production.' });
     } else {
       recs.push({ serviceId: 'srv-packaging', tier: 'BUY_LATER', phase: 1, reason: 'Identity exists. Verify dielines with print vendor.' });
     }
 
-    // Rule 2: Photography & Content
-    if (diagnosticAnswers['q-content'] === 'none' || diagnosticAnswers['q-content'] === 'phone_only') {
-      recs.push({ serviceId: 'srv-photo-ai', tier: 'BUY_NOW', phase: 2, reason: 'Storefront cannot launch with raw smartphone photos. High-end AI texture flatlays recommended for speed and budget.' });
+    // Rule 2: Photography & 3D Assets
+    if (diagnosticAnswers['q-content'] === 'zero_ads' || diagnosticAnswers['q-content'] === 'none' || diagnosticAnswers['q-content'] === 'phone_only') {
+      recs.push({ serviceId: 'srv-3d-renders', tier: 'BUY_NOW', phase: 2, reason: 'Storefront cannot launch without studio-grade visuals. Photorealistic 3D renders allow pre-orders weeks early.' });
     } else {
-      recs.push({ serviceId: 'srv-video-ads', tier: 'BUY_LATER', phase: 3, reason: 'Photo assets ready. Short-form hook reels sequenced for post-launch traffic.' });
+      recs.push({ serviceId: 'srv-video-ads', tier: 'BUY_LATER', phase: 3, reason: 'Short-form hook reels sequenced for post-launch paid traffic.' });
     }
 
-    // Rule 3: Digital Storefront
-    if (diagnosticAnswers['q-store'] === 'none' || diagnosticAnswers['q-channel'] === 'dms') {
-      recs.push({ serviceId: 'srv-ecom-web', tier: 'BUY_NOW', phase: 2, reason: 'Critical priority. Replaces leaky manual Instagram DM orders with automated 1-click UPI checkout.' });
-    } else if (diagnosticAnswers['q-store'] === 'leaky') {
-      recs.push({ serviceId: 'srv-ecom-web', tier: 'BUY_NOW', phase: 2, reason: 'Storefront conversion overhaul to patch checkout and mobile drop-offs.' });
+    // Rule 3: Digital Storefront (Shopify Website Architecture)
+    const channels = diagnosticAnswers['q-channel'] || '';
+    if (diagnosticAnswers['q-store'] === 'none' || channels.includes('dms') || channels.includes('whatsapp')) {
+      recs.push({ serviceId: 'srv-shopify-web', tier: 'BUY_NOW', phase: 2, reason: 'Critical priority. Replaces leaky manual DMs and WhatsApp chat orders with automated 1-click UPI checkout.' });
+    } else {
+      recs.push({ serviceId: 'srv-speed-upi', tier: 'BUY_NOW', phase: 2, reason: 'Existing store conversion optimization: sub-2s mobile speed and native 1-click UPI flow.' });
     }
 
     // Rule 4: Retention & WhatsApp
     recs.push({ serviceId: 'srv-whatsapp-ret', tier: 'BUY_NOW', phase: 2, reason: 'Essential for Indian D2C: Automates abandoned cart recovery and 1-click COD confirmation.' });
 
-    // Rule 5: Ads vs Budget
-    if (diagnosticAnswers['q-budget'] === 'tier_scale') {
-      recs.push({ serviceId: 'srv-video-ads', tier: 'BUY_NOW', phase: 3, reason: 'Runway supports full-funnel creative testing immediately.' });
+    // Rule 5: Ads Strategy
+    if (diagnosticAnswers['q-content'] === 'ad_fatigue') {
+      recs.push({ serviceId: 'srv-video-ads', tier: 'BUY_NOW', phase: 3, reason: '3 Opening hooks test to beat ad fatigue and lower customer acquisition costs.' });
     } else {
-      recs.push({ serviceId: 'srv-video-ads', tier: 'SKIP', phase: 3, reason: 'Save ad production capital until initial customer organic traction is proven.' });
+      recs.push({ serviceId: 'srv-video-ads', tier: 'BUY_LATER', phase: 3, reason: 'Scale creative testing once conversion funnel is proven.' });
     }
 
     setGeneratedRoadmap(recs);
