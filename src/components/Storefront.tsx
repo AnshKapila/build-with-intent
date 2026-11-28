@@ -1,414 +1,635 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { SERVICES, STANDIN_REVIEWS, THE_GLOW_ROUTINE, FAQ_ITEMS, CustomerReview, ServiceProduct } from '../data/catalog';
+import { SERVICES, STANDIN_REVIEWS, FAQ_ITEMS } from '../data/catalog';
 import { 
-  ArrowRight, Compass, ShieldCheck, Check, Sparkles, SlidersHorizontal, 
-  Eye, ExternalLink, ArrowUpRight, Zap, RefreshCw, Star, Heart, ThumbsUp, 
-  ShoppingBag, CheckCircle2, ChevronDown, ChevronUp, Lock, Clock, PackageCheck, Flame, MessageSquare
+  ArrowRight, Compass, ShieldCheck, Check, Sparkles, 
+  ArrowUpRight, Star, Heart, ShoppingBag, CheckCircle2, 
+  ChevronDown, ChevronUp, Clock, PackageCheck, Flame, Play
 } from 'lucide-react';
 
 export const Storefront: React.FC = () => {
   const { setActiveTab, setSelectedServiceForModal, addToCart, cart, setIsCartOpen, calculateTotal } = useApp();
-  const [selectedNeed, setSelectedNeed] = useState<string>('all');
   const [comparisonMode, setComparisonMode] = useState<'agency' | 'intent'>('intent');
-  const [reviewFilter, setReviewFilter] = useState<string>('all');
   const [openFaq, setOpenFaq] = useState<string | null>('faq-1');
   const [likedReviews, setLikedReviews] = useState<Record<string, boolean>>({});
-  const [bundleAdded, setBundleAdded] = useState(false);
 
   const total = calculateTotal();
-
-  // Filter services by need
-  const filteredServices = selectedNeed === 'all'
-    ? SERVICES
-    : SERVICES.filter(s => s.categoryNeed === selectedNeed || s.category === selectedNeed);
-
-  // Filter reviews
-  const filteredReviews = reviewFilter === 'all'
-    ? STANDIN_REVIEWS
-    : STANDIN_REVIEWS.filter(r => r.verifiedService.toLowerCase().includes(reviewFilter.toLowerCase()));
-
-  const handleAddBundle = () => {
-    // Add all 3 bundle items to cart
-    THE_GLOW_ROUTINE.steps.forEach(step => {
-      const srv = SERVICES.find(s => s.id === step.serviceId);
-      if (srv && !cart.some(item => item.service.id === srv.id)) {
-        addToCart(srv);
-      }
-    });
-    setBundleAdded(true);
-    setTimeout(() => setBundleAdded(false), 3000);
-  };
 
   const toggleReviewLike = (id: string) => {
     setLikedReviews(prev => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const clientLogos = [
+    { name: 'HALCYON', font: 'font-serif tracking-widest' },
+    { name: 'BRAMBLE', font: 'font-mono font-bold tracking-wider' },
+    { name: 'FORMA', font: 'font-sans font-black tracking-widest' },
+    { name: 'JUNIPER & CO', font: 'font-serif italic tracking-wide' },
+    { name: 'VELA STUDIO', font: 'font-sans font-semibold tracking-widest' },
+    { name: 'ZENO', font: 'font-mono font-black tracking-widest' },
+    { name: 'FURRYTAIL', font: 'font-sans font-bold tracking-tight' }
+  ];
+
+  const heroCards = [
+    {
+      handle: '@halcyonskin',
+      views: '41M views',
+      metric: '▶ 2.1M',
+      tag: 'Live',
+      rotation: '-rotate-12 hover:-rotate-6',
+      img: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=400&q=80',
+      category: 'Botanical Skincare'
+    },
+    {
+      handle: '@bramblecoffee',
+      views: '18.6M views',
+      metric: 'Live',
+      tag: 'Live',
+      rotation: '-rotate-6 hover:-rotate-2',
+      img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80',
+      category: 'Single Origin Roast'
+    },
+    {
+      handle: '@formafitness',
+      views: '62M views',
+      metric: '▶ 3.8M',
+      tag: 'Featured',
+      rotation: 'rotate-0 hover:scale-105',
+      img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=400&q=80',
+      category: 'Sculpt Activewear'
+    },
+    {
+      handle: '@juniperandco',
+      views: '3.1M views',
+      metric: '▶ 980K',
+      tag: 'Live',
+      rotation: 'rotate-6 hover:rotate-2',
+      img: 'https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?auto=format&fit=crop&w=400&q=80',
+      category: 'Extrait De Parfum'
+    },
+    {
+      handle: '@velastudio',
+      views: '864K views',
+      metric: '▶ 1.2M',
+      tag: 'Live',
+      rotation: 'rotate-12 hover:rotate-6',
+      img: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=400&q=80',
+      category: 'Ceramic Living'
+    }
+  ];
+
   return (
-    <div className="space-y-28 pb-32">
+    <div className="space-y-32 pb-32">
       {/* =========================================================================
-          HERO SECTION (TAFFY LIGHT MODE + DEWLY E-COMMERCE HYBRID)
+          01 — HERO SECTION (EXACT TAFFY LAYOUT)
           ========================================================================= */}
       <section className="relative pt-12 sm:pt-20 pb-16 overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
           
-          {/* Top Floating Badge Row */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-6 text-center">
-            <span className="inline-flex items-center gap-2 bg-white border border-[rgba(17,17,17,0.08)] px-4 py-1.5 rounded-full text-xs text-[#111111] shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#f28c38] animate-pulse"></span>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-[#111111] font-semibold">D2C Launch Architecture</span>
-              <span className="text-[#ccc]">•</span>
-              <span className="text-[#6f6f6f]">Zero Scope Creep</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full pill-mint text-xs font-mono font-medium">
-              ★ 4.9 from 140+ D2C Brands
-            </span>
-          </div>
-
-          {/* Main Headline with Taffy Instrument Serif Italic Accent (Light Theme) */}
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="font-serif italic text-4xl sm:text-6xl lg:text-7xl text-[#111111] tracking-tight leading-[1.08]">
-              D2C brand architecture <br />
-              <span className="not-italic text-[#111111] font-sans font-bold tracking-tight">that gets you seen <span className="text-[#f28c38] font-serif italic font-normal">& ordered.</span></span>
-            </h1>
-
-            <p className="mt-6 text-base sm:text-lg text-[#555555] max-w-2xl mx-auto leading-relaxed font-sans font-normal">
-              We don’t sell bloated hours or vague proposals. We build high-converting Shopify storefronts, 3D packaging, and WhatsApp engines with <span className="text-[#111111] font-semibold">locked Scope Contracts</span> and 14-day turnarounds.
-            </p>
-
-            {/* CTAs in Taffy Pill Style */}
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <button
-                onClick={() => setActiveTab('diagnostic')}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 taffy-btn-dark px-7 py-3.5 text-xs tracking-wider uppercase"
-              >
-                <Compass className="w-4 h-4 text-[#f28c38]" />
-                <span>Build Launch Roadmap (2 Mins)</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <button
-                onClick={() => {
-                  const el = document.getElementById('shop-catalog');
-                  el?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 taffy-btn-light px-6 py-3.5 text-xs tracking-wider uppercase"
-              >
-                <ShoppingBag className="w-4 h-4 text-[#f28c38]" />
-                <span>Shop 9 Services</span>
-              </button>
+          {/* Eyebrow in Taffy Pill Style */}
+          <div className="flex justify-center mb-6">
+            <div className="inline-flex items-center gap-2 bg-white border border-[rgba(17,17,17,0.08)] px-4 py-1.5 rounded-full text-xs shadow-sm">
+              <span className="font-semibold text-[#111111]">D2C Brand Growth</span>
+              <span className="text-[#ccc]">·</span>
+              <span className="text-[#6f6f6f]">Shopify · 3D Packaging · Meta Reels · WhatsApp</span>
             </div>
           </div>
 
-          {/* Taffy Light Mode Social Reaction & Verified Metrics Card */}
-          <div className="mt-12 max-w-3xl mx-auto taffy-card p-5 relative">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              {/* Client Live Pill */}
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-full overflow-hidden border border-[#eae8e4] shadow-sm">
-                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Halcyon founder" className="w-full h-full object-cover" />
+          {/* Main Headline */}
+          <div className="text-center max-w-4xl mx-auto">
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl text-[#111111] tracking-tight leading-[1.08] font-sans font-bold">
+              D2C brand architecture <br />
+              <span className="font-serif italic font-normal text-[#111111]">
+                that gets you <span className="text-[#f28c38]">seen & ordered</span>
+              </span>
+            </h1>
+
+            <p className="mt-6 text-base sm:text-lg text-[#555555] max-w-2xl mx-auto leading-relaxed font-light">
+              Intent is a productised D2C launch agency. We design, sequence and code high-converting storefronts, 3D packaging and creator ads, then report on every view, follower and sale.
+            </p>
+
+            {/* Rating pill + Reaction Bubble + Primary CTA Button */}
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+              {/* Rating Pill */}
+              <div className="flex items-center gap-2 bg-white border border-[rgba(17,17,17,0.08)] px-4 py-2 rounded-full shadow-sm text-xs">
+                <div className="flex -space-x-1.5 overflow-hidden">
+                  <img className="inline-block h-5 w-5 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" alt="Founder 1" />
+                  <img className="inline-block h-5 w-5 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" alt="Founder 2" />
+                  <img className="inline-block h-5 w-5 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=80&q=80" alt="Founder 3" />
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-[#111111]">@halcyonskin</span>
-                    <span className="text-[10px] font-mono pill-mint px-2 py-0.5 rounded-full font-semibold">Live Store</span>
-                  </div>
-                  <span className="text-[11px] text-[#6f6f6f] font-mono">+3.8× Mobile Conv • ₹28L GMV</span>
-                </div>
+                <span className="font-medium text-[#111111]">4.9 from 140+ brands</span>
               </div>
 
-              {/* Taffy Reaction Pill */}
-              <div className="flex items-center gap-2 bg-[#fafaf8] border border-[rgba(17,17,17,0.06)] px-3.5 py-1.5 rounded-full text-xs shadow-sm">
+              {/* Taffy Reaction Bubble */}
+              <div className="flex items-center gap-2 bg-white border border-[rgba(17,17,17,0.08)] px-3.5 py-2 rounded-full shadow-sm text-xs">
                 <span className="flex -space-x-1">
                   <span>👍</span>
                   <span>❤️</span>
-                  <span>🔥</span>
+                  <span>😂</span>
                   <span>🥰</span>
+                  <span>😮</span>
                 </span>
-                <span className="text-[11px] font-mono text-[#1e3a29] font-semibold">+14.8k orders</span>
-              </div>
-
-              {/* Turnaround Guarantee Pill */}
-              <div className="flex items-center gap-2 text-xs font-mono text-[#111111] font-semibold">
-                <PackageCheck className="w-4 h-4 text-[#f28c38]" />
-                <span>14-Day Delivery Sprints</span>
+                <span className="font-mono text-[11px] font-semibold text-[#1e3a29]">+12.4K</span>
               </div>
             </div>
-          </div>
 
-          {/* Taffy KPI Numbers Strip on Light Canvas */}
-          <div className="mt-14 pt-8 border-t border-[rgba(17,17,17,0.08)] grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
-            <div>
-              <span className="block font-serif italic text-3xl sm:text-4xl text-[#111111]">100%</span>
-              <span className="text-[11px] text-[#6f6f6f] uppercase font-mono tracking-wider mt-1 block font-medium">Locked Scope Contracts</span>
-            </div>
-            <div>
-              <span className="block font-serif italic text-3xl sm:text-4xl text-[#f28c38]">3-Phase</span>
-              <span className="text-[11px] text-[#6f6f6f] uppercase font-mono tracking-wider mt-1 block font-medium">Dependency Sequence</span>
-            </div>
-            <div>
-              <span className="block font-serif italic text-3xl sm:text-4xl text-[#1e3a29]">₹48Cr+</span>
-              <span className="text-[11px] text-[#6f6f6f] uppercase font-mono tracking-wider mt-1 block font-medium">Client Revenue Generated</span>
-            </div>
-            <div>
-              <span className="block font-serif italic text-3xl sm:text-4xl text-[#111111]">0%</span>
-              <span className="text-[11px] text-[#6f6f6f] uppercase font-mono tracking-wider mt-1 block font-medium">Hidden Invoicing Surprises</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION: THE CURATED 3-STEP ROUTINE / BUNDLE (DEWLY "GLOW ROUTINE" IN TAFFY)
-          ========================================================================= */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="taffy-card p-6 sm:p-10 relative overflow-hidden bg-gradient-to-br from-white via-[#fcfbf9] to-[#f9f8f5]">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative z-10">
-            <div>
-              <div className="inline-flex items-center gap-2 pill-peach px-3 py-1 rounded-full text-xs font-mono font-semibold mb-3">
-                <Flame className="w-3.5 h-3.5 text-[#f28c38]" />
-                {THE_GLOW_ROUTINE.savings}
-              </div>
-
-              <h2 className="text-3xl sm:text-4xl font-serif italic text-[#111111] tracking-tight">
-                {THE_GLOW_ROUTINE.title}
-              </h2>
-              <p className="text-sm text-[#555555] max-w-xl mt-2 leading-relaxed font-light">
-                {THE_GLOW_ROUTINE.subtitle}
-              </p>
-            </div>
-
-            {/* Price & Quick Add Button */}
-            <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-3 shrink-0">
-              <div className="text-left lg:text-right">
-                <span className="line-through text-xs font-mono text-[#999999] block">
-                  ₹{THE_GLOW_ROUTINE.totalRegularPrice.toLocaleString()} regular
-                </span>
-                <span className="text-2xl sm:text-3xl font-bold font-mono text-[#111111]">
-                  ₹{THE_GLOW_ROUTINE.bundlePrice.toLocaleString()}
-                </span>
-                <span className="text-[11px] font-mono text-[#1e3a29] block font-semibold">All 3 Services Included</span>
-              </div>
-
+            {/* CTA Button */}
+            <div className="mt-6 flex justify-center">
               <button
-                onClick={handleAddBundle}
-                className="w-full sm:w-auto taffy-btn-dark text-xs uppercase tracking-wider px-6 py-3.5 flex items-center justify-center gap-2"
+                onClick={() => setActiveTab('diagnostic')}
+                className="taffy-btn-dark px-8 py-4 text-xs font-semibold uppercase tracking-wider flex items-center gap-2 shadow-[0px_10px_24px_rgba(0,0,0,0.18)]"
               >
-                {bundleAdded ? (
-                  <>
-                    <CheckCircle2 className="w-4 h-4 text-[#3bb273]" />
-                    <span>Bundle Added to Bag!</span>
-                  </>
-                ) : (
-                  <>
-                    <ShoppingBag className="w-4 h-4 text-[#f28c38]" />
-                    <span>Add Complete Routine to Bag</span>
-                  </>
-                )}
+                <span>Book a free strategy call</span>
+                <ArrowRight className="w-4 h-4 text-[#f28c38]" />
               </button>
             </div>
           </div>
 
-          {/* 3 Steps Visual Breakdown */}
-          <div className="mt-8 pt-8 border-t border-[rgba(17,17,17,0.06)] grid md:grid-cols-3 gap-5 relative z-10">
-            {THE_GLOW_ROUTINE.steps.map(step => (
-              <div key={step.step} className="bg-[#fafaf8] border border-[rgba(17,17,17,0.06)] p-5 rounded-2xl relative shadow-sm">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-mono pill-peach px-2.5 py-0.5 rounded-full font-bold">
-                    Step {step.step}
-                  </span>
-                  <span className="text-[11px] font-mono text-[#6f6f6f] flex items-center gap-1 font-medium">
-                    <Clock className="w-3 h-3 text-[#f28c38]" />
-                    {step.turnaround}
-                  </span>
-                </div>
-                <h3 className="font-bold text-[#111111] text-base">{step.title}</h3>
-                <p className="text-xs text-[#555555] mt-1.5 leading-relaxed">{step.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+          {/* =========================================================================
+              TAFFY'S SIGNATURE 5-CARD HERO MEDIA FAN
+              ========================================================================= */}
+          <div className="mt-16 pt-4 max-w-5xl mx-auto relative select-none">
+            <div className="flex items-center justify-center -space-x-4 sm:-space-x-8 overflow-x-auto sm:overflow-visible pb-6 px-4">
+              {heroCards.map((card, idx) => (
+                <div
+                  key={idx}
+                  className={`relative w-44 sm:w-56 shrink-0 aspect-[9/15] rounded-[24px] overflow-hidden bg-white border border-[rgba(17,17,17,0.09)] shadow-[0px_20px_40px_rgba(0,0,0,0.1)] transition-all duration-300 transform ${card.rotation}`}
+                >
+                  <img 
+                    src={card.img} 
+                    alt={card.handle} 
+                    className="w-full h-full object-cover" 
+                  />
+                  
+                  {/* Subtle Gradient Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
 
-      {/* =========================================================================
-          SECTION: SHOP BY BRAND NEED / CATEGORY FILTER (DEWLY IN TAFFY LIGHT)
-          ========================================================================= */}
-      <section id="shop-catalog" className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase text-[#f28c38] tracking-widest font-semibold mb-1">
-              <span>✦</span>
-              <span>Shop By Growth Challenge</span>
+                  {/* Top Pill on Card */}
+                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between text-[10px] font-mono font-bold text-white">
+                    <span className="bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
+                      {card.metric}
+                    </span>
+                    <span className="bg-[#3bb273] text-white px-2 py-0.5 rounded-full uppercase text-[9px]">
+                      {card.tag}
+                    </span>
+                  </div>
+
+                  {/* Bottom Handle & Views on Card */}
+                  <div className="absolute bottom-4 left-4 right-4 text-white">
+                    <span className="text-[10px] uppercase font-mono text-[#f28c38] font-semibold block tracking-wider">
+                      {card.category}
+                    </span>
+                    <div className="text-sm font-bold truncate mt-0.5">{card.handle}</div>
+                    <div className="text-xs text-white/80 font-mono mt-0.5">{card.views}</div>
+                  </div>
+                </div>
+              ))}
             </div>
-            <h2 className="text-3xl sm:text-4xl font-serif italic text-[#111111]">
-              What is bugging your brand right now?
-            </h2>
-          </div>
 
-          {/* Dewly-Style Need Filter Pills in Taffy Light Mode */}
-          <div className="flex flex-wrap gap-1.5 bg-white border border-[rgba(17,17,17,0.08)] p-1.5 rounded-full shadow-sm self-start md:self-auto">
-            {[
-              { id: 'all', label: 'All Services (9)' },
-              { id: 'zero-to-one', label: '⚡ Zero-to-One Launch' },
-              { id: 'conversion', label: '📈 Conversion & Checkout' },
-              { id: 'retention', label: '🔁 WhatsApp Retention' },
-              { id: 'creative', label: '🎬 Creative & Reels' }
-            ].map(tab => (
-              <button
-                key={tab.id}
-                onClick={() => setSelectedNeed(tab.id)}
-                className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all ${
-                  selectedNeed === tab.id
-                    ? 'bg-[#111111] text-white font-semibold shadow-sm'
-                    : 'text-[#6f6f6f] hover:text-[#111111]'
-                }`}
+            <div className="text-center mt-6">
+              <button 
+                onClick={() => setActiveTab('proof')}
+                className="text-xs font-semibold text-[#111111] hover:text-[#f28c38] underline transition font-mono"
               >
-                {tab.label}
+                See the results →
               </button>
-            ))}
+            </div>
           </div>
-        </div>
-
-        {/* E-Commerce Product Cards Grid (Taffy Pure White Cards) */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredServices.map(service => {
-            const inCart = cart.some(item => item.service.id === service.id);
-
-            // Taffy pastel pill mapping
-            const pillClass = {
-              amber: 'pill-amber',
-              sage: 'pill-mint',
-              pink: 'pill-pink',
-              blue: 'pill-blue',
-              peach: 'pill-peach'
-            }[service.badgeColor || 'amber'];
-
-            return (
-              <div 
-                key={service.id}
-                className="taffy-card p-6 flex flex-col justify-between taffy-card-hover group relative overflow-hidden"
-              >
-                <div>
-                  {/* Top Product Meta: Badge & Rating */}
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className={`text-[11px] font-mono uppercase px-2.5 py-0.5 rounded-full font-semibold ${pillClass}`}>
-                      {service.badge || service.category}
-                    </span>
-
-                    <div className="flex items-center gap-1 text-[11px] font-mono text-[#111111]">
-                      <Star className="w-3.5 h-3.5 text-[#f28c38] fill-[#f28c38]" />
-                      <span className="font-bold">{service.rating}</span>
-                      <span className="text-[#888]">({service.reviewsCount})</span>
-                    </div>
-                  </div>
-
-                  {/* Title & Tagline */}
-                  <h3 className="text-xl font-bold text-[#111111] group-hover:text-[#f28c38] transition-colors leading-snug">
-                    {service.name}
-                  </h3>
-
-                  <div className="flex items-center gap-2 mt-1">
-                    <span className="text-sm font-mono font-bold text-[#111111]">{service.priceRange}</span>
-                    <span className="text-[#ccc]">•</span>
-                    <span className="text-[11px] font-mono text-[#6f6f6f] flex items-center gap-1 font-medium">
-                      <Clock className="w-3 h-3 text-[#f28c38]" />
-                      {service.turnaround}
-                    </span>
-                  </div>
-
-                  <p className="text-xs text-[#555555] mt-3 line-clamp-2 leading-relaxed font-light">
-                    {service.tagline}
-                  </p>
-
-                  {/* Deliverables Checklist (3 bullets) */}
-                  <div className="mt-4 pt-3.5 border-t border-[rgba(17,17,17,0.06)] space-y-2">
-                    {service.included.slice(0, 3).map((inc, idx) => (
-                      <div key={idx} className="flex items-start gap-2 text-xs text-[#333333]">
-                        <Check className="w-3.5 h-3.5 text-[#3bb273] shrink-0 mt-0.5" />
-                        <span className="line-clamp-1">{inc}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Card E-Commerce Actions (Taffy Buttons) */}
-                <div className="mt-6 pt-4 border-t border-[rgba(17,17,17,0.06)] flex items-center gap-2.5">
-                  <button
-                    onClick={() => setSelectedServiceForModal(service)}
-                    className="flex-1 taffy-btn-light text-xs font-semibold py-2.5 text-center"
-                  >
-                    View Scope
-                  </button>
-
-                  <button
-                    onClick={() => {
-                      addToCart(service);
-                      setIsCartOpen(true);
-                    }}
-                    className={`px-4 py-2.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                      inCart 
-                        ? 'pill-mint font-bold' 
-                        : 'taffy-btn-dark'
-                    }`}
-                  >
-                    {inCart ? (
-                      <>
-                        <Check className="w-3.5 h-3.5" />
-                        <span>Added</span>
-                      </>
-                    ) : (
-                      <>
-                        <ShoppingBag className="w-3.5 h-3.5 text-[#f28c38]" />
-                        <span>Add</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-            );
-          })}
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION: STANDIN & PLACEHOLDER REVIEWS (TAFFY LIGHT CARDS)
+          02 — LOGOS ROW (CLIENT BRANDS THAT STOPPED THE SCROLL)
           ========================================================================= */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase text-[#1e3a29] tracking-widest font-semibold mb-1">
-              <span>✦</span>
-              <span>Verified Founder Stories</span>
+        <div className="text-center mb-6">
+          <p className="text-xs font-mono text-[#888888] uppercase tracking-widest font-semibold">
+            Trusted by 140+ high-growth D2C founders & category leaders
+          </p>
+        </div>
+
+        <div className="bg-white border border-[rgba(17,17,17,0.06)] rounded-3xl p-6 shadow-sm flex flex-wrap items-center justify-around gap-8 text-[#555555] opacity-75 grayscale hover:grayscale-0 transition-all">
+          {clientLogos.map((logo, idx) => (
+            <div key={idx} className={`text-base sm:text-lg ${logo.font} text-[#222222] select-none hover:text-[#f28c38] transition-colors cursor-default`}>
+              {logo.name}
             </div>
-            <h2 className="text-3xl sm:text-4xl font-serif italic text-[#111111]">
-              Growth you can measure, <span className="text-[#f28c38]">not just likes.</span>
+          ))}
+        </div>
+      </section>
+
+      {/* =========================================================================
+          04 — RESULTS (GROWTH YOU CAN MEASURE, NOT JUST LIKES)
+          ========================================================================= */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <span className="text-xs font-mono uppercase pill-mint px-3 py-1 rounded-full font-bold mb-3 inline-block">
+            Growth
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
+            Growth you can measure, <br />
+            <span className="font-serif italic font-normal text-[#f28c38]">not just likes</span>
+          </h2>
+          <p className="text-sm text-[#555555] mt-3 font-light leading-relaxed">
+            Every number comes from a real client account and lands in your report each month.
+          </p>
+        </div>
+
+        {/* 4 Large Result Metric Cards */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="taffy-card p-6 text-center">
+            <span className="block font-serif italic text-4xl sm:text-5xl text-[#111111]">2.4B</span>
+            <span className="text-xs font-mono text-[#111111] font-bold uppercase mt-2 block">organic views</span>
+            <span className="text-[11px] text-[#6f6f6f] mt-1 block">across client accounts in 2025</span>
+          </div>
+
+          <div className="taffy-card p-6 text-center">
+            <span className="block font-serif italic text-4xl sm:text-5xl text-[#f28c38]">+140</span>
+            <span className="text-xs font-mono text-[#111111] font-bold uppercase mt-2 block">brands launched</span>
+            <span className="text-[11px] text-[#6f6f6f] mt-1 block">zero scope creep or disputes</span>
+          </div>
+
+          <div className="taffy-card p-6 text-center">
+            <span className="block font-serif italic text-4xl sm:text-5xl text-[#1e3a29]">3.1×</span>
+            <span className="text-xs font-mono text-[#111111] font-bold uppercase mt-2 block">average ROAS</span>
+            <span className="text-[11px] text-[#6f6f6f] mt-1 block">on Meta Reels & paid creator ads</span>
+          </div>
+
+          <div className="taffy-card p-6 text-center">
+            <span className="block font-serif italic text-4xl sm:text-5xl text-[#111111]">100%</span>
+            <span className="text-xs font-mono text-[#111111] font-bold uppercase mt-2 block">Scope Contracts</span>
+            <span className="text-[11px] text-[#6f6f6f] mt-1 block">locked in writing before starting</span>
+          </div>
+        </div>
+
+        {/* Result Chips Strip (Taffy Result Chips) */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
+          <span className="pill-mint px-3.5 py-1.5 rounded-full font-semibold">+212K followers gained</span>
+          <span className="pill-peach px-3.5 py-1.5 rounded-full font-semibold">3.1× ROAS on Reels</span>
+          <span className="pill-blue px-3.5 py-1.5 rounded-full font-semibold">+38% sales from social</span>
+          <span className="pill-lavender px-3.5 py-1.5 rounded-full font-semibold">Zero factory reprint errors</span>
+          <span className="pill-amber px-3.5 py-1.5 rounded-full font-semibold">41M video views @halcyonskin</span>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          05 — SERVICES BENTO GRID (EVERYTHING YOUR BRAND NEEDS, UNDER ONE ROOF)
+          ========================================================================= */}
+      <section id="services" className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div>
+            <span className="text-xs font-mono uppercase pill-peach px-3 py-1 rounded-full font-bold mb-3 inline-block">
+              Services
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
+              Everything your brand needs, <br />
+              <span className="font-serif italic font-normal text-[#f28c38]">under one roof</span>
             </h2>
-            <p className="text-xs text-[#6f6f6f] font-mono mt-1 font-medium">
-              Stand-in proof from 140+ D2C brand launches across India & global markets.
+            <p className="text-sm text-[#555555] max-w-xl mt-3 font-light leading-relaxed">
+              Strategy, 3D packaging, storefront engineering, creator ads and retention from one team that answers for the numbers.
             </p>
           </div>
 
-          {/* Review Filter Pills */}
-          <div className="flex flex-wrap gap-1.5 bg-white border border-[rgba(17,17,17,0.08)] p-1.5 rounded-full shadow-sm self-start md:self-auto">
-            {['all', 'Storefront', 'Packaging', 'Reels', 'Retention'].map(filter => (
+          <button
+            onClick={() => setActiveTab('services')}
+            className="taffy-btn-light px-5 py-2.5 text-xs font-semibold self-start md:self-auto flex items-center gap-1.5"
+          >
+            <span>Explore all 9 services</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#f28c38]" />
+          </button>
+        </div>
+
+        {/* Taffy Bento Grid for Services */}
+        <div className="grid md:grid-cols-3 gap-6">
+          {/* Bento Card 1: Large Featured Storefront (Col Span 2) */}
+          <div className="taffy-card p-6 sm:p-8 md:col-span-2 flex flex-col justify-between taffy-card-hover bg-gradient-to-br from-white to-[#faf8f5]">
+            <div>
+              <div className="flex items-center justify-between text-xs font-mono mb-4">
+                <span className="pill-peach px-3 py-1 rounded-full font-semibold">
+                  3 Weeks · Full Build
+                </span>
+                <span className="text-[#1e3a29] font-bold flex items-center gap-1">
+                  <span className="w-2 h-2 rounded-full bg-[#3bb273]"></span>
+                  ▶ 1.2M Orders Tested
+                </span>
+              </div>
+
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#111111]">
+                D2C E-Commerce Storefront
+              </h3>
+              <p className="text-xs sm:text-sm text-[#555555] mt-2 max-w-xl leading-relaxed font-light">
+                Replaces leaky DM ordering with a high-speed Shopify storefront built to capture 1-click UPI impulse checkouts in under 3 clicks.
+              </p>
+
+              {/* Service Visual Preview / Deliverable Chips */}
+              <div className="mt-6 flex flex-wrap gap-2 text-xs font-mono">
+                <span className="bg-[#fafaf8] border border-[rgba(17,17,17,0.08)] px-3 py-1 rounded-full text-[#111111] font-medium">✓ 1-Click Mobile UPI Checkout</span>
+                <span className="bg-[#fafaf8] border border-[rgba(17,17,17,0.08)] px-3 py-1 rounded-full text-[#111111] font-medium">✓ Sub-2s Mobile Speed Guarantee</span>
+                <span className="bg-[#fafaf8] border border-[rgba(17,17,17,0.08)] px-3 py-1 rounded-full text-[#111111] font-medium">✓ In-Cart Upsell Drawer</span>
+                <span className="bg-[#fafaf8] border border-[rgba(17,17,17,0.08)] px-3 py-1 rounded-full text-[#111111] font-medium">✓ Meta CAPI & GA4 Analytics</span>
+              </div>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-[rgba(17,17,17,0.06)] flex items-center justify-between">
+              <div>
+                <span className="text-xs text-[#888888] block font-mono">Scope Contract Price:</span>
+                <span className="text-base font-bold font-mono text-[#111111]">₹45,000 – ₹65,000</span>
+              </div>
+
               <button
-                key={filter}
-                onClick={() => setReviewFilter(filter)}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition ${
-                  reviewFilter === filter 
-                    ? 'bg-[#111111] text-white font-semibold' 
-                    : 'text-[#6f6f6f] hover:text-[#111111]'
-                }`}
+                onClick={() => {
+                  const s = SERVICES.find(srv => srv.id === 'srv-ecom-web');
+                  if (s) {
+                    addToCart(s);
+                    setIsCartOpen(true);
+                  }
+                }}
+                className="taffy-btn-dark px-5 py-2.5 text-xs font-semibold flex items-center gap-1.5"
               >
-                {filter === 'all' ? 'All Reviews (6)' : filter}
+                <ShoppingBag className="w-3.5 h-3.5 text-[#f28c38]" />
+                <span>Add to Bag</span>
               </button>
-            ))}
+            </div>
           </div>
+
+          {/* Bento Card 2: Hook Testing UGC Ad Reels (Taffy's Exact Hook Test Card!) */}
+          <div className="taffy-card p-6 flex flex-col justify-between taffy-card-hover">
+            <div>
+              <div className="flex items-center justify-between text-xs font-mono mb-4">
+                <span className="pill-pink px-2.5 py-0.5 rounded-full font-semibold">
+                  Hook test · 3 variants
+                </span>
+                <span className="text-[#888]">Week 2</span>
+              </div>
+
+              {/* Hook Testing Results (Directly Inspired by Taffy's Hook UI) */}
+              <div className="space-y-2 mb-4">
+                <div className="p-3 bg-[#fdf2f4] border border-[#f8ccd3] rounded-xl text-xs">
+                  <div className="flex justify-between font-mono font-bold text-[#6b2432]">
+                    <span>“I tried 5 serums so you don’t have to”</span>
+                    <span className="text-[#3bb273]">4.8% CTR (Winner)</span>
+                  </div>
+                </div>
+                <div className="p-2.5 bg-[#fafaf8] border border-[rgba(17,17,17,0.06)] rounded-xl text-[11px] text-[#6f6f6f] flex justify-between font-mono">
+                  <span>“Stop scrolling if your skin feels tight”</span>
+                  <span>3.1% CTR</span>
+                </div>
+                <div className="p-2.5 bg-[#fafaf8] border border-[rgba(17,17,17,0.06)] rounded-xl text-[11px] text-[#6f6f6f] flex justify-between font-mono">
+                  <span>“POV: your morning routine, but faster”</span>
+                  <span>2.2% CTR</span>
+                </div>
+              </div>
+
+              <h3 className="text-xl font-bold text-[#111111]">High-Hook UGC Ad Reels</h3>
+              <p className="text-xs text-[#555555] mt-1 font-light">4 Scripted 9:16 vertical reels built specifically to lower customer acquisition cost on Meta.</p>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-[rgba(17,17,17,0.06)] flex items-center justify-between">
+              <span className="text-sm font-bold font-mono text-[#f28c38]">₹25,000 – ₹40,000</span>
+              <button
+                onClick={() => {
+                  const s = SERVICES.find(srv => srv.id === 'srv-video-ads');
+                  if (s) {
+                    addToCart(s);
+                    setIsCartOpen(true);
+                  }
+                }}
+                className="taffy-btn-dark px-4 py-2 text-xs font-semibold"
+              >
+                + Add
+              </button>
+            </div>
+          </div>
+
+          {/* Bento Card 3: 3D Packaging & Label Dieline System */}
+          <div className="taffy-card p-6 flex flex-col justify-between taffy-card-hover">
+            <div>
+              <div className="flex items-center justify-between text-xs font-mono mb-4">
+                <span className="pill-blue px-2.5 py-0.5 rounded-full font-semibold">
+                  Factory Spec
+                </span>
+                <span className="text-[#6f6f6f]">2 Weeks</span>
+              </div>
+
+              <h3 className="text-xl font-bold text-[#111111]">Packaging & 3D Texture Lab</h3>
+              <p className="text-xs text-[#555555] mt-2 leading-relaxed font-light">
+                Print-ready CMYK carton dielines, bottle wraps, spot UV foil layer masks, and photorealistic AI bottle flatlays.
+              </p>
+
+              <div className="mt-4 space-y-1.5 text-xs text-[#333333]">
+                <div className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#3bb273]" /> Outer monocarton dielines</div>
+                <div className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#3bb273]" /> Bottle & jar container wraps</div>
+                <div className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#3bb273]" /> Spot UV & metallic foil layers</div>
+              </div>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-[rgba(17,17,17,0.06)] flex items-center justify-between">
+              <span className="text-sm font-bold font-mono text-[#111111]">₹28,000 – ₹42,000</span>
+              <button
+                onClick={() => {
+                  const s = SERVICES.find(srv => srv.id === 'srv-packaging');
+                  if (s) {
+                    addToCart(s);
+                    setIsCartOpen(true);
+                  }
+                }}
+                className="taffy-btn-dark px-4 py-2 text-xs font-semibold"
+              >
+                + Add
+              </button>
+            </div>
+          </div>
+
+          {/* Bento Card 4: WhatsApp Retention & COD Recovery */}
+          <div className="taffy-card p-6 flex flex-col justify-between taffy-card-hover">
+            <div>
+              <div className="flex items-center justify-between text-xs font-mono mb-4">
+                <span className="pill-mint px-2.5 py-0.5 rounded-full font-semibold">
+                  ROAS 4.1× ▲
+                </span>
+                <span className="text-[#6f6f6f]">4 Days</span>
+              </div>
+
+              <h3 className="text-xl font-bold text-[#111111]">WhatsApp Retention Engine</h3>
+              <p className="text-xs text-[#555555] mt-2 leading-relaxed font-light">
+                Automate order verification, COD RTO courier reduction, and abandoned cart recovery where Indians actually chat.
+              </p>
+
+              <div className="mt-4 p-3 bg-[#fafaf8] border border-[rgba(17,17,17,0.06)] rounded-xl text-xs font-mono text-[#1e3a29]">
+                ✓ Recovered ₹1.8L dropped carts in month one for @zenoathleisure
+              </div>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-[rgba(17,17,17,0.06)] flex items-center justify-between">
+              <span className="text-sm font-bold font-mono text-[#f28c38]">₹15,000 – ₹24,000</span>
+              <button
+                onClick={() => {
+                  const s = SERVICES.find(srv => srv.id === 'srv-whatsapp-ret');
+                  if (s) {
+                    addToCart(s);
+                    setIsCartOpen(true);
+                  }
+                }}
+                className="taffy-btn-dark px-4 py-2 text-xs font-semibold"
+              >
+                + Add
+              </button>
+            </div>
+          </div>
+
+          {/* Bento Card 5: Brand Pivot & Vector Mark Sprint */}
+          <div className="taffy-card p-6 flex flex-col justify-between taffy-card-hover">
+            <div>
+              <div className="flex items-center justify-between text-xs font-mono mb-4">
+                <span className="pill-amber px-2.5 py-0.5 rounded-full font-semibold">
+                  98/100 Brand Score
+                </span>
+                <span className="text-[#6f6f6f]">7 Days</span>
+              </div>
+
+              <h3 className="text-xl font-bold text-[#111111]">Identity Sprint & Vector Tokens</h3>
+              <p className="text-xs text-[#555555] mt-2 leading-relaxed font-light">
+                Clean, production-ready vector wordmarks, favicon assets, and color token bible locked for print and digital.
+              </p>
+
+              <div className="mt-4 space-y-1.5 text-xs text-[#333333]">
+                <div className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#3bb273]" /> Primary mark, submark, favicon</div>
+                <div className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#3bb273]" /> Clean vector master files (.SVG, .PDF)</div>
+                <div className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#3bb273]" /> Full HEX, RGB & CMYK specifications</div>
+              </div>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-[rgba(17,17,17,0.06)] flex items-center justify-between">
+              <span className="text-sm font-bold font-mono text-[#111111]">₹22,000 – ₹32,000</span>
+              <button
+                onClick={() => {
+                  const s = SERVICES.find(srv => srv.id === 'srv-logo-quick');
+                  if (s) {
+                    addToCart(s);
+                    setIsCartOpen(true);
+                  }
+                }}
+                className="taffy-btn-dark px-4 py-2 text-xs font-semibold"
+              >
+                + Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          WHY BRANDS SWITCH TO INTENT (TAFFY SWITCH MATRIX)
+          ========================================================================= */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6">
+        <div className="text-center mb-8">
+          <span className="text-xs font-mono uppercase text-[#f28c38] tracking-widest font-semibold block mb-1">
+            ✦ Comparison
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
+            Why brands switch <br />
+            <span className="font-serif italic font-normal text-[#f28c38]">to Intent</span>
+          </h2>
+        </div>
+
+        {/* Switcher Toggle in Taffy Light Mode */}
+        <div className="flex justify-center mb-6">
+          <div className="bg-white border border-[rgba(17,17,17,0.08)] p-1 rounded-full inline-flex shadow-sm">
+            <button
+              onClick={() => setComparisonMode('agency')}
+              className={`px-5 py-2 rounded-full text-xs font-semibold transition ${
+                comparisonMode === 'agency' 
+                  ? 'pill-pink shadow-sm font-bold' 
+                  : 'text-[#6f6f6f] hover:text-[#111111]'
+              }`}
+            >
+              The Traditional Agency Trap
+            </button>
+            <button
+              onClick={() => setComparisonMode('intent')}
+              className={`px-5 py-2 rounded-full text-xs font-semibold transition ${
+                comparisonMode === 'intent' 
+                  ? 'pill-mint shadow-sm font-bold' 
+                  : 'text-[#6f6f6f] hover:text-[#111111]'
+              }`}
+            >
+              The Build with Intent Way
+            </button>
+          </div>
+        </div>
+
+        {/* Comparison Content in Taffy Light Cards */}
+        <div className="taffy-card p-6 sm:p-8">
+          {comparisonMode === 'agency' ? (
+            <div className="space-y-4">
+              <div className="flex items-start gap-3 p-4 bg-[#fde7ea] border border-[#f8ccd3] rounded-2xl">
+                <span className="text-[#c92a2a] font-bold text-base leading-none">✕</span>
+                <div>
+                  <h4 className="text-sm font-semibold text-[#111111]">Vague proposals that change after 3 weeks</h4>
+                  <p className="text-xs text-[#555555] mt-0.5">Agencies pitch loose deliverables, then hit you with unexpected invoices for "out of scope" adjustments.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 p-4 bg-[#fde7ea] border border-[#f8ccd3] rounded-2xl">
+                <span className="text-[#c92a2a] font-bold text-base leading-none">✕</span>
+                <div>
+                  <h4 className="text-sm font-semibold text-[#111111]">Scope Inversion: Buying in the wrong order</h4>
+                  <p className="text-xs text-[#555555] mt-0.5">Printing bottle packaging before brand fonts exist, or coding Shopify themes before shooting photos.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 p-4 bg-[#fde7ea] border border-[#f8ccd3] rounded-2xl">
+                <span className="text-[#c92a2a] font-bold text-base leading-none">✕</span>
+                <div>
+                  <h4 className="text-sm font-semibold text-[#111111]">The "Where are we on this?" Communication Void</h4>
+                  <p className="text-xs text-[#555555] mt-0.5">Founders waste hours chasing WhatsApp messages and email threads just to find out whose move it is.</p>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <div className="flex items-start gap-3 p-4 bg-[#cfe8da] border border-[#b8dcce] rounded-2xl">
+                <span className="text-[#1e3a29] font-bold text-base leading-none">✓</span>
+                <div>
+                  <h4 className="text-sm font-semibold text-[#111111]">The Scope Contract on every single service</h4>
+                  <p className="text-xs text-[#2b4c38] mt-0.5">What is explicitly included and excluded is written upfront before you spend a single rupee.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 p-4 bg-[#cfe8da] border border-[#b8dcce] rounded-2xl">
+                <span className="text-[#1e3a29] font-bold text-base leading-none">✓</span>
+                <div>
+                  <h4 className="text-sm font-semibold text-[#111111]">Strict Dependency-Sequenced Launch Roadmap</h4>
+                  <p className="text-xs text-[#2b4c38] mt-0.5">Phase 1 (Brand & Packaging) ➔ Phase 2 (Commerce Engine) ➔ Phase 3 (Scale Velocity). Zero wasted rework.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 p-4 bg-[#cfe8da] border border-[#b8dcce] rounded-2xl">
+                <span className="text-[#1e3a29] font-bold text-base leading-none">✓</span>
+                <div>
+                  <h4 className="text-sm font-semibold text-[#111111]">The "Your Move / Our Move" Client Operations Hub</h4>
+                  <p className="text-xs text-[#2b4c38] mt-0.5">A live status bar showing exactly what we need from you, with 1-click deliverable sign-offs on mobile.</p>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* =========================================================================
+          BRANDS THAT STOPPED THE SCROLL (TAFFY REVIEW CARDS)
+          ========================================================================= */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <span className="text-xs font-mono uppercase pill-pink px-3 py-1 rounded-full font-bold mb-3 inline-block">
+            Reviews
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
+            Brands that stopped <br />
+            <span className="font-serif italic font-normal text-[#f28c38]">the scroll</span>
+          </h2>
+          <p className="text-sm text-[#555555] mt-3 font-light leading-relaxed">
+            Real founders who scaled without bloated agency retainers.
+          </p>
         </div>
 
         {/* Review Cards Grid in Taffy Light Mode */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredReviews.map(rev => {
+          {STANDIN_REVIEWS.map(rev => {
             const isLiked = likedReviews[rev.id];
             
             const metricPillClass = {
@@ -485,107 +706,16 @@ export const Storefront: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION: TRADITIONAL AGENCY VS. INTENT (STRUCTURAL SHIFT)
-          ========================================================================= */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-8">
-          <span className="text-xs font-mono uppercase text-[#f28c38] tracking-widest font-semibold block mb-1">
-            ✦ The Structural Shift
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-serif italic text-[#111111]">
-            Why D2C Brands Fail With Traditional Agencies
-          </h2>
-        </div>
-
-        {/* Switcher Toggle in Taffy Light Mode */}
-        <div className="flex justify-center mb-6">
-          <div className="bg-white border border-[rgba(17,17,17,0.08)] p-1 rounded-full inline-flex shadow-sm">
-            <button
-              onClick={() => setComparisonMode('agency')}
-              className={`px-5 py-2 rounded-full text-xs font-semibold transition ${
-                comparisonMode === 'agency' 
-                  ? 'pill-pink shadow-sm font-bold' 
-                  : 'text-[#6f6f6f] hover:text-[#111111]'
-              }`}
-            >
-              The Traditional Agency Trap
-            </button>
-            <button
-              onClick={() => setComparisonMode('intent')}
-              className={`px-5 py-2 rounded-full text-xs font-semibold transition ${
-                comparisonMode === 'intent' 
-                  ? 'pill-mint shadow-sm font-bold' 
-                  : 'text-[#6f6f6f] hover:text-[#111111]'
-              }`}
-            >
-              The Build with Intent Way
-            </button>
-          </div>
-        </div>
-
-        {/* Comparison Content */}
-        <div className="taffy-card p-6 sm:p-8">
-          {comparisonMode === 'agency' ? (
-            <div className="space-y-4">
-              <div className="flex items-start gap-3 p-4 bg-[#fde7ea] border border-[#f8ccd3] rounded-2xl">
-                <span className="text-[#c92a2a] font-bold text-base leading-none">✕</span>
-                <div>
-                  <h4 className="text-sm font-semibold text-[#111111]">Vague proposals that change after 3 weeks</h4>
-                  <p className="text-xs text-[#555555] mt-0.5">Agencies pitch loose deliverables, then hit you with unexpected invoices for "out of scope" adjustments.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 p-4 bg-[#fde7ea] border border-[#f8ccd3] rounded-2xl">
-                <span className="text-[#c92a2a] font-bold text-base leading-none">✕</span>
-                <div>
-                  <h4 className="text-sm font-semibold text-[#111111]">Scope Inversion: Buying in the wrong order</h4>
-                  <p className="text-xs text-[#555555] mt-0.5">Printing bottle packaging before brand fonts exist, or coding Shopify themes before shooting photos.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 p-4 bg-[#fde7ea] border border-[#f8ccd3] rounded-2xl">
-                <span className="text-[#c92a2a] font-bold text-base leading-none">✕</span>
-                <div>
-                  <h4 className="text-sm font-semibold text-[#111111]">The "Where are we on this?" Communication Void</h4>
-                  <p className="text-xs text-[#555555] mt-0.5">Founders waste hours chasing WhatsApp messages and email threads just to find out whose move it is.</p>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              <div className="flex items-start gap-3 p-4 bg-[#cfe8da] border border-[#b8dcce] rounded-2xl">
-                <span className="text-[#1e3a29] font-bold text-base leading-none">✓</span>
-                <div>
-                  <h4 className="text-sm font-semibold text-[#111111]">The Scope Contract on every single service</h4>
-                  <p className="text-xs text-[#2b4c38] mt-0.5">What is explicitly included and excluded is written upfront before you spend a single rupee.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 p-4 bg-[#cfe8da] border border-[#b8dcce] rounded-2xl">
-                <span className="text-[#1e3a29] font-bold text-base leading-none">✓</span>
-                <div>
-                  <h4 className="text-sm font-semibold text-[#111111]">Strict Dependency-Sequenced Launch Roadmap</h4>
-                  <p className="text-xs text-[#2b4c38] mt-0.5">Phase 1 (Brand & Packaging) ➔ Phase 2 (Commerce Engine) ➔ Phase 3 (Scale Velocity). Zero wasted rework.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 p-4 bg-[#cfe8da] border border-[#b8dcce] rounded-2xl">
-                <span className="text-[#1e3a29] font-bold text-base leading-none">✓</span>
-                <div>
-                  <h4 className="text-sm font-semibold text-[#111111]">The "Your Move / Our Move" Client Operations Hub</h4>
-                  <p className="text-xs text-[#2b4c38] mt-0.5">A live status bar showing exactly what we need from you, with 1-click deliverable sign-offs on mobile.</p>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION: INTERACTIVE FAQ ACCORDION (TAFFY LIGHT CARDS)
+          QUESTIONS, ANSWERED (TAFFY FAQ SECTION)
           ========================================================================= */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-8">
-          <span className="text-xs font-mono uppercase text-[#f28c38] tracking-widest font-semibold block mb-1">
-            ✦ Got Questions?
+          <span className="text-xs font-mono uppercase pill-blue px-3 py-1 rounded-full font-bold mb-3 inline-block">
+            FAQ
           </span>
-          <h2 className="text-3xl font-serif italic text-[#111111]">Frequently Asked Questions</h2>
+          <h2 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
+            Questions, <span className="font-serif italic font-normal text-[#f28c38]">answered</span>
+          </h2>
         </div>
 
         <div className="space-y-3">
@@ -619,36 +749,43 @@ export const Storefront: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          BOTTOM STICKY E-COMMERCE CART BAR (TAFFY LIGHT FLOATING PILL)
+          13 — CLOSING CTA SECTION (YOUR NEXT LAUNCH COULD BE THE ONE THEY STOP FOR)
           ========================================================================= */}
-      {cart.length > 0 && (
-        <div className="fixed bottom-6 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
-          <div className="pointer-events-auto bg-[#111111] text-white rounded-full px-5 py-3 shadow-[0px_16px_36px_rgba(0,0,0,0.25)] flex items-center gap-4">
-            <div className="flex items-center gap-2">
-              <span className="bg-[#f28c38] text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center font-mono">
-                {cart.length}
-              </span>
-              <span className="text-xs font-medium text-[#f5f5f5]">
-                {cart.length === 1 ? '1 service in Roadmap' : `${cart.length} services in Roadmap`}
-              </span>
+      <section className="max-w-5xl mx-auto px-4 sm:px-6">
+        <div className="taffy-card p-8 sm:p-14 text-center bg-gradient-to-b from-white via-[#faf8f4] to-[#f7f5ef] relative overflow-hidden">
+          <div className="max-w-2xl mx-auto space-y-6">
+            <span className="text-xs font-mono uppercase pill-peach px-3.5 py-1 rounded-full font-bold inline-block">
+              Get Started
+            </span>
+
+            <h2 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight leading-tight">
+              Your next launch could be the one <br />
+              <span className="font-serif italic font-normal text-[#f28c38]">they stop for.</span>
+            </h2>
+
+            <p className="text-sm sm:text-base text-[#555555] font-light leading-relaxed">
+              Book a free 20-minute strategy call. We’ll audit your current sales channel friction and sequence the exact roadmap you need to scale profitably.
+            </p>
+
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button
+                onClick={() => setActiveTab('diagnostic')}
+                className="w-full sm:w-auto taffy-btn-dark px-8 py-4 text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2"
+              >
+                <span>Book a free strategy call</span>
+                <ArrowRight className="w-4 h-4 text-[#f28c38]" />
+              </button>
+
+              <button
+                onClick={() => setActiveTab('services')}
+                className="w-full sm:w-auto taffy-btn-light px-6 py-4 text-xs uppercase tracking-wider font-semibold"
+              >
+                <span>Explore All Services</span>
+              </button>
             </div>
-
-            <div className="h-4 w-px bg-[#333]"></div>
-
-            <div className="font-mono text-xs font-bold text-[#b5d49a]">
-              ₹{(total.min / 1000).toFixed(0)}k–{(total.max / 1000).toFixed(0)}k
-            </div>
-
-            <button
-              onClick={() => setIsCartOpen(true)}
-              className="bg-[#f28c38] hover:bg-[#ff9a47] text-white text-xs font-semibold px-4 py-1.5 rounded-full transition flex items-center gap-1.5 shadow-md shadow-[#f28c38]/20"
-            >
-              <span>Review Bag</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
           </div>
         </div>
-      )}
+      </section>
     </div>
   );
 };
